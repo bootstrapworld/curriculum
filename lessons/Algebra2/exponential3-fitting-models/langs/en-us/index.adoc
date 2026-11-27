@@ -10,14 +10,12 @@
 
 [@lesson-intro-table]
 |===
-
 | Lesson Goals
 | Students will be able to...
 @objectives
 
 | Student-facing Lesson Goals
 |
-
 - Let's use Pyret to fit exponential models to our dataset.
 - Let's think about optimizing our models for _speed_ v. _accuracy._
 
@@ -49,13 +47,12 @@
 @objective{exponentials-model-settings}
 
 === Overview
-
 Students extend their sampling techniques to exponential relationships, experimenting in Desmos to come up with plausible models.
 
 === Launch
 @slidebreak{Launch-DN}
 
-Now that you're familiar with @vocab{exponential functions}, let's use them to model this Covid data!
+Now that you're familiar with @vocab{exponential functions}, let's build and exponential model for our Covid data!
 
 @lesson-instruction{
 - Open @starter-file{program-list}, find your saved copy of the @starter-file{alg2-covid-mi} and click "Run".
@@ -67,16 +64,18 @@ Now that you're familiar with @vocab{exponential functions}, let's use them to m
 @slidebreak{Launch}
 
 @QandA{
-@Q{Does your scatter plot show @vocab{exponential growth} or @vocab{exponential decay}?}
+Before we find the best possible model settings, let's think about what value ranges would make sense for the shape of our data.
+
+@Q{Would @vocab{exponential growth} or @vocab{exponential decay} be a better fit for this data? How do you know?}
 @A{The scatter plot shows exponential growth. The "hockey stick" is pointing up, meaning that positive cases are increasing.}
 
-@Q{Can we make any conclusions about the value of @math{b}? Explain.}
+@Q{What do we know must be true about the value of @math{b}? Explain.}
 @A{Because we see exponential _growth_, we know that @math{b} must be greater than one.}
 
-@Q{Can we make any conclusions about the value of @math{k}? Explain.}
-@A{Responses will vary. The horizontal asymptote appears to be at around roughly 90,000 positive cases.}
+@Q{What do we know must be true about the value of @math{k}? Explain.}
+@A{Responses will vary. The horizontal asymptote is positive and appears to be at around roughly 90,000 positive cases.}
 
-@Q{Can we make any conclusions about the value of @math{a}? Explain.}
+@Q{What do you know must be true about the value of @math{a}? Explain.}
 @A{@math{a} must be positive, because the curve is consistently above @math{k}.}
 }
 

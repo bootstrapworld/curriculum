@@ -89,34 +89,47 @@ _For this section, open your copy of the @starter-file{alg2-covid-mi}._
 
 @ifsoln{Answers for eye-balled, best-guess models will vary. One of many options might be @math{a=5.3}, @math{h=60} and @math{k=0}, which you would get the following:}
 
-`fun quadratic1(x): (` @fitbruby{10em}{@ifsoln{14}}{a} `* (sqr( x -` @fitbruby{10em}{@ifsoln{70}}{h} `))) +` @fitbruby{10em}{@ifsoln{0}}{k} `end`
+`fun quadratic1(x): (` @fitbruby{10em}{@ifsoln{5.3}}{a} `* (sqr( x -` @fitbruby{10em}{@ifsoln{60}}{h} `))) +` @fitbruby{10em}{@ifsoln{0}}{k} `end`
 
 @n Return to @starter-file{alg2-covid-mi} and update the definitions for `quadratic1`, `quadratic2`, and `quadratic3`. +
 Then click "Run" to load your updated definition.
 
 @n Use `fit-model` to determine the @math{S}-value of each model using the `MI-table`.
 [.indentedpara]
-_Hint: If you forgot the contract for `fit-model`, look it up in the @dist-link{Contracts.shtml, Contracts Pages}!_
+@ifnotsoln{_Hint: If you forgot the contract for `fit-model`, look it up in the @dist-link{Contracts.shtml, Contracts Pages}!_}
+@teacher{Answers will vary. The reference value provided here is based on the example above.}
 
-@hspace{1em} @math{S} for `quadratic1`: @fitb{9em}{@ifsoln{varies}} @hspace{2em} @math{S} for `quadratic2`: @fitb{9em}{@ifsoln{varies}} @hspace{2em} @math{S} for `quadratic3`: @fitb{}{@ifsoln{varies}}
+@hspace{1em} @math{S} for `quadratic1`: @fitb{5em}{@ifsoln{~48184}} @hspace{1em} @math{S} for `quadratic2`: @fitb{5em}{@ifsoln{varies}} @hspace{1em} @math{S} for `quadratic3`: @fitb{5em}{@ifsoln{varies}} @hspace{1em} @math{S} for `linear`: @fitb{}{~77135}
 
 == What does this model actually mean?
-@teacher{Numerical values below will vary!}
+@teacher{Numerical values below will vary! We've filled them in using the example above for reference.}
 
-After experimenting, the best quadratic model I came up with for this dataset shows that @fitbruby{5em}{@ifsoln{days}}{x-variable} are correlated to @fitbruby{}{@ifsoln{positive COVID cases}}{y-variable} +
-The vertex of the parabola drawn by this model is a @fitbruby{10em}{@ifsoln{minima}}{minima or maxima?} at about @fitbruby{8em}{@ifsoln{(70, 88000)}}{(x, y)}, which predicts that @fitb{}{}
-@fitb{}{@ifsoln{the lowest number of cases would be 88,000 at day 70}} +
+@n After experimenting, the best quadratic model I came up with for this dataset shows that @fitbruby{5em}{@ifsoln{days}}{x-variable} are correlated to @fitbruby{}{@ifsoln{positive COVID cases}}{y-variable} +
+The vertex of the parabola drawn by this model is a @fitbruby{10em}{@ifsoln{minima}}{minima or maxima?} at about @fitbruby{8em}{@ifsoln{(60, 0)}}{(x, y)}, which predicts that @fitb{}{}
+@fitb{}{@ifsoln{the lowest number of cases would be 0 at day 60}} +
 The error in the model is described by an @vocab{S-value} of about 
-@fitbruby{5em}{@ifsoln{22,109}}{S}@fitbruby{11em}{@ifsoln{positive COVID cases}}{units}.  I
+@fitbruby{5em}{@ifsoln{48183.6}}{S}@fitbruby{11em}{@ifsoln{positive COVID cases}}{units}.  I
 @fitbruby{18em}{@ifsoln{disagree}}{strongly agree, agree, disagree, strongly disagree} that this model is a good fit considering that
 @fitbruby{10em}{@ifsoln{positive cases}}{y-variable} in this dataset range from 
-@fitbruby{9em}{@ifsoln{104156}}{lowest y-value} to @fitbruby{9em}{@ifsoln{341925}}{highest y-value}.
+@fitbruby{9em}{@ifsoln{0}}{lowest y-value} to @fitbruby{9em}{@ifsoln{551498}}{highest y-value}.
 
 [.no-flex-section]
 == Are Quadratic Models a Good Fit for This Data?
 
-@n Would you feel good about making predictions based on these models? Why or why not?
+@n Would you feel good about making predictions based on your best quadratic model? Why or why not? @fitb{}{@ifsoln{Sample Response:}}
 
-@blanklines{2}{
-@ifsoln{*Answers will vary.* Sample Response: I don't love the idea that this model dips to have a minima 70 days in...what I'm observing is that it just keeps growing.}
+@blanklines{1}{@ifsoln{Better than from our linear model. I don't love that this model dips to have a minima 70 days in...what I'm observing is that it just keeps growing.}
 }
+
+@star Percent Change &#8192; = &#8192;
+@math{
+\frac{&#8192; \text{Difference} &#8192; \text{between} &#8192; \text{the} &#8192; \text{S-values}&#8192;}
+{\text{S-value} &#8192; \text{for} &#8192; \text{linear} &#8192; \text{model}}
+\times 100 &#8192; = &#8192; }
+@ifnotsoln{@math{\frac{\qquad}{\qquad}}}
+@ifsoln{@math{\frac{28951}{77135} = .375  &#8192; &rarr; &#8192;  37.5 \%}
+} +
+@indented{I expect @fitb{4em}{@ifsoln{37.5}} percent @fitbruby{7em}{@ifsoln{less}}{ more / less }
+error in predictions from my quadratic model than from our linear model!
+}
+
