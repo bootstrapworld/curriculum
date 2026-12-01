@@ -7,9 +7,41 @@
 /* Blanks where students just write a check (in a table) should be short */
 #content td { --fitb-height: 1.5em; }
 
-/* Add extra space to all the autonums, except for the top one */
-#content .autonum { padding-top: 3.5em !important; margin-right: 1em; }
-#content .top .autonum { padding-top: 1em !important;  }
+table+table {
+	border-top: solid 1px black !important;
+	margin-top: 2em! important;
+}
+
+/* equation grid styling */
+#content .equation-grid p {
+  padding-top:			0.25em;
+  display:              grid;
+  grid-template-columns:10fr 1fr 10fr 10fr;
+  gap:                  2.5em 0.75em; /* Row gap, Column gap */
+  row-rule: 			1px solid #ccc; /* Draws a line in the center of the row-gap */
+  align-items: 			center;
+  counter-reset:        eq-counter; /* Initialize the counter */
+}
+
+#content .equation-grid p:before { }
+
+/* Make the first row in our grid (the OG equation) bold */
+#content .equation-grid p > :nth-child(-n + 4) { font-weight: bold !important; }
+#content .equation-grid p > * { line-height: 1.5 !important; }
+
+#content .equation-grid p .stepNum {
+  counter-increment: eq-counter;
+  padding-left: 2em; /* Extra breathing room between equation and number */
+  color: #666;
+}
+/*#content .equation-grid p .stepNum::before { content: counter(eq-counter) ". "; }*/
+#content .equation-grid p .stepNum { text-align: left; width:18em; }
+
+/* mathunicode */
+.equation-grid p .mathunicode, .equation-grid p .MathJax { line-height: unset !important; }
+#content .equation-grid p *:nth-child(4n + 1) { text-align: right;  }
+#content .equation-grid p *:nth-child(4n + 2) { text-align: center; }
+#content .equation-grid p *:nth-child(4n + 3) { text-align: left;   }
 </style>
 ++++
 
@@ -28,57 +60,80 @@ For each of the equations below, consider which moves you _could_ make, then cho
 | Distribution
 |===
 
-[.top]
-@n *@math{6d − 9 = −8}*
+[.FillVerticalSpace, cols="1a,20a", frame="none", grid="none"]
+|===
+| @n
+| [.equation-grid]
+@math{6d − 9}
+@math{=}
+@math{−8}
+@span{.stepNum}{Original Equation}
+@span{}{@ifsoln{@math{6d − 9 + 9}}}
+@math{=}
+@span{}{@ifsoln{@math{−8 + 9}}}
+@span{}{@ifsoln{@span{.stepNum}{Add 9 to both sides}}}
+@span{}{@ifsoln{@math{6d}}}
+@math{=}
+@span{}{@ifsoln{@math{1}}}
+@span{}{@ifsoln{@span{.stepNum}{Additive Inverse and Computation}}}
+@span{}{@ifsoln{@math{6d \div 6}}}
+@math{=}
+@span{}{@ifsoln{@math{1 \div 6}}}
+@span{}{@ifsoln{@span{.stepNum}{Divide both sides by 6}}}
+@span{}{@ifsoln{@math{d}}}
+@math{=}
+@span{}{@ifsoln{@math{\frac{1}{6}}}}
+@span{}{@ifsoln{@span{.stepNum}{Multiplicative Inverse and Computation}}}
+|===
 
-@indented{
-Move: @fitb{12em}{@ifsoln{Additive Inverse}} @hspace{1em}
-Transformed Equation: @fitb{}{@ifsoln{@math{6d − 9 + 9 = −8 + 9} &rarr; @math{6d = 1}}}
+[.FillVerticalSpace, cols="1a,20a", frame="none", grid="none"]
+|===
+| @n
+| [.equation-grid]
+@math{−11}
+@math{=}
+@math{2w − 7}
+@span{.stepNum}{Original Equation}
+@span{}{@ifsoln{@math{−11 + 7}}}
+@math{=}
+@span{}{@ifsoln{@math{2w − 7 + 7}}}
+@span{}{@ifsoln{@span{.stepNum}{Add 7 to both sides}}}
+@span{}{@ifsoln{@math{−4}}}
+@math{=}
+@span{}{@ifsoln{@math{2w}}}
+@span{}{@ifsoln{@span{.stepNum}{Additive Inverse and Computation}}}
+@span{}{@ifsoln{@math{−4 \div 2}}}
+@math{=}
+@span{}{@ifsoln{@math{2w \div 2}}}
+@span{}{@ifsoln{@span{.stepNum}{Divide both sides by 2}}}
+@span{}{@ifsoln{@math{−2}}}
+@math{=}
+@span{}{@ifsoln{@math{w}}}
+@span{}{@ifsoln{@span{.stepNum}{Multiplicative Inverse and Computation}}}
+|===
 
-Move: @fitb{12em}{@ifsoln{Multiplicative Inverse}} @hspace{1em}
-Transformed Equation: @fitb{}{@ifsoln{@math{\frac{1}{6} \times 6d = \frac{1}{6} \times 1} &rarr; @math{1d = \frac{1}{6}}}}
-
-Move: @fitb{12em}{@ifsoln{Multiplicative Identity}} @hspace{1em}
-Transformed Equation: @fitb{}{@ifsoln{@math{d = \frac{1}{6}}}}
-
-Move: @fitb{12em}{} @hspace{1em}
-Transformed Equation: @fitb{}{}
-
-*Solve for @math{d}:* @fitb{}{@ifsoln{@math{d = \frac{1}{6}}}}
-}
-
-@n *@math{−11 = 2w − 7}*
-
-@indented{
-Move: @fitb{12em}{@ifsoln{Additive Inverse}} @hspace{1em}
-Transformed Equation: @fitb{}{@ifsoln{@math{−11 + 7 = 2w − 7 + 7} &rarr; @math{−4 = 2w}}}
-
-Move: @fitb{12em}{@ifsoln{Multiplicative Inverse}} @hspace{1em}
-Transformed Equation: @fitb{}{@ifsoln{@math{−4 \times \frac{1}{2} = 2w \times \frac{1}{2}} &rarr; @math{−2 = 1w}}}
-
-Move: @fitb{12em}{@ifsoln{Multiplicative Identity}} @hspace{1em}
-Transformed Equation: @fitb{}{@ifsoln{@math{−2 = w}}}
-
-Move: @fitb{12em}{} @hspace{1em}
-Transformed Equation: @fitb{}{}
-
-*Solve for @math{w}:* @fitb{}{@ifsoln{@math{w = −2}}}
-}
-
-@n *@math{\frac{r}{4} + 6 = 2}*
-
-@indented{
-Move: @fitb{12em}{@ifsoln{Additive Inverse}} @hspace{1em}
-Transformed Equation: @fitb{}{@ifsoln{@math{\frac{r}{4} + 6 + (−6) = 2 + (−6)} &rarr; @math{\frac{r}{4} = −4}}}
-
-Move: @fitb{12em}{@ifsoln{Multiplicative Inverse}} @hspace{1em}
-Transformed Equation: @fitb{}{@ifsoln{@math{4 \times \frac{r}{4} = 4 \times (−4)} &rarr; @math{1r = −16}}}
-
-Move: @fitb{12em}{@ifsoln{Multiplicative Identity}} @hspace{1em}
-Transformed Equation: @fitb{}{@ifsoln{@math{r = −16}}}
-
-Move: @fitb{12em}{} @hspace{1em}
-Transformed Equation: @fitb{}{}
-
-*Solve for @math{r}:* @fitb{}{@ifsoln{@math{r = −16}}}
-}
+[.FillVerticalSpace, cols="1a,20a", frame="none", grid="none"]
+|===
+| @n
+| [.equation-grid]
+@math{\frac{r}{4} + 6}
+@math{=}
+@math{2}
+@span{.stepNum}{Original Equation}
+@span{}{@ifsoln{@math{\frac{r}{4} + 6 − 6}}}
+@math{=}
+@span{}{@ifsoln{@math{2 − 6}}}
+@span{}{@ifsoln{@span{.stepNum}{Subtract 6 from both sides}}}
+@span{}{@ifsoln{@math{\frac{r}{4}}}}
+@math{=}
+@span{}{@ifsoln{@math{−4}}}
+@span{}{@ifsoln{@span{.stepNum}{Additive Inverse and Computation}}}
+@span{}{@ifsoln{@math{\frac{r}{4} \times 4}}}
+@math{=}
+@span{}{@ifsoln{@math{−4 \times 4}}}
+@span{}{@ifsoln{@span{.stepNum}{Multiply both sides by 4}}}
+@span{}{@ifsoln{@math{r}}}
+@math{=}
+@span{}{@ifsoln{@math{−16}}}
+@span{}{@ifsoln{@span{.stepNum}{Multiplicative Inverse and Computation}}}
+|===
