@@ -309,34 +309,26 @@ div#body {
 
   .vspace { display: inline-block; }
 
-  .fitbruby::before, .fitb::before {
+  .fitb::before {
     content: '\00200b';
   }
-  .fitbruby {
-    margin-bottom: 0.75em;
+  ruby {
+    ruby-position: under;
   }
-  .fitbruby .ruby, .recipe .ruby:after, .data-cycle .ruby:after {
-    position:           absolute;
-    display:            inline-block;
-    bottom:             -11.85px;
-    left:               0;
-    font-size:          9.5px;
-    line-height:        14px;
-    font-weight:        normal;
-    width:              100%;
-    text-align:         center;
-    font-style:         normal;
-    font-family:        @text-font;
-    white-space:        nowrap;
-    user-select:        none;
+  rt {
+    font-size:    9.5px;
+    line-height:  14px;
+    font-weight:  normal;
+    font-style:   normal;
+    font-family:  @text-font;
+    white-space:  nowrap;
+    user-select:  none;
   }
-  /* Rubies are sensitive to line-height, so force
-    the same font and special superscript behavior
-  */
-  .ruby * { font-family: @text-font !important; background: none !important; }
-  .ruby  sup { top: -0.3em; font-size: 7px; }
+  /* rt is sensitive to line-height, so force the same font and special superscript behavior */
+  rt * { font-family: @text-font !important; background: none !important; }
+  rt sup { top: -0.3em; font-size: 7px; }
 
-  .fitb.stretch, .fitbruby.stretch {
+  .fitb.stretch {
     margin-left:        5px;
     vertical-align:     baseline;
     width:              auto;
@@ -389,17 +381,10 @@ body.beta div#body::after {
   the bottom border. Height is derived from line-height so there's exactly
   one number to change.
 
-  vertical-align:baseline (not bottom) on the OUTER box, for both fitb and
-  fitbruby: fitbruby's ruby caption hangs below the box via
-  position:absolute (deliberately, so it doesn't inflate fitbruby's own
-  height past fitb's), and vertical-align:bottom anchors a box to the
-  LINE's bottom rather than its own text baseline -- when a plain fitb
-  (bottom) sat on the same line as a fitbruby (baseline, needed for the
-  reason above), the two anchors disagreed by ~11px, visibly misaligning
-  their blanks. baseline for both keeps every writing-line element
-  level whether or not fitb/fitbruby are mixed on the same line -- verified
-  with no page-height or layout change across the corpus for fitb used on
-  its own.
+  vertical-align:baseline (not bottom) on the OUTER box, so that all
+  writing-line elements stay level on the same line. With native <ruby>,
+  the browser handles placement of <rt> annotation text below the box
+  automatically via ruby-position: under.
 
   --blank-height is the shared, page/section-wide lever -- set it on a
   common ancestor to tighten fitb, fitbruby, AND any .blanklines in
@@ -408,7 +393,7 @@ body.beta div#body::after {
   where a page deliberately wants fitb/fitbruby to diverge from a
   nearby .blanklines.
   */
-.fitb, .fitbruby, .fitb.stretch::after, .fitbruby.stretch::after {
+.fitb, .fitb.stretch::after {
   position:           relative;
   display:            inline-flex;
   align-items:        flex-end;
@@ -426,7 +411,7 @@ body.beta div#body::after {
    anonymous flex item will be as tall as the container (--blank-height)
    and the glyphs would float centered inside a taller box. Set it here.
 */
-.fitb > .solution, .fitbruby > .solution, .fitb::before, .fitbruby::before {
+.fitb > .solution, .fitb::before {
   line-height: 1;
 }
 
@@ -835,7 +820,7 @@ div#body.workbookpage #content .sect1.lesson-section-1 {
 div#body.workbookpage #content .sect1.lesson-section-1 .sectionbody { display: contents; }
 
 div#body.solution-page {
-  .fitbruby, .fitb { font-style: italic; }
+  ruby, .fitb { font-style: italic; }
   .MathJax .solution { font-style: italic; display: inline; }
 }
 
@@ -1167,14 +1152,15 @@ div#body{
     td { padding: 0.2em 0.325em; }
     td p.tableblock { font-size: 1em; }
 
-    .fitbruby { text-align: left !important; }
-    .fitbruby.stretch { margin-left: 0 !important; }
+    ruby { text-align: left !important; }
+    ruby.stretch { margin-left: 0 !important; }
 
-    /* Ruby text in the Data Cycle needs to be slightly larger than normal */
-    .fitbruby .ruby {
+    /* rt in the Data Cycle needs to be slightly larger than normal */
+    rt {
       font-size:  0.75em !important;
       user-select: none;
-      &::after { bottom: 0 !important; color: black; text-align: left !important; }
+      color: black;
+      text-align: left !important;
     }
     .question_type { display: block; font-size: 10px; }
     .question_type.chosen {
@@ -1230,27 +1216,24 @@ div#body{
     /* all paragraph tags are full-width, with no margin. If pushed to a new line, they wrap */
     p { display: flex; flex-wrap: wrap; align-items: baseline;}
 
-    /* All student answers have a bottom-border, and a "ruby" printed in black */
-    p .fitb, p .fitbruby {
+    /* All student answers have a bottom-border */
+    p .fitb {
       word-spacing: 2pt;
       &:after { word-spacing: 0; }
     }
 
-    /* We're using the ruby itself to hang the content, and it's already positioned correctly */
-    .ruby:after { bottom: 0 !important; }
-
-    /* Format fitrubies: mostly left, but a few in the center or on the right */
-    .fitbruby { text-align: left !important; font-family: @code-font; }
+    /* Format rubies: mostly left, but a few in the center or on the right */
+    ruby { text-align: left !important; font-family: @code-font; }
     .recipe_example_inputs, .recipe_variables, .recipe_domain { text-align: center !important; }
 
-    .fitbruby.recipe_name          { min-width: 20%; }
-    .fitbruby.recipe_range         { min-width: 12%; text-align: center !important; }
-    .fitbruby.recipe_example_inputs{ min-width: 20%; white-space: nowrap; }
-    .fitbruby.recipe_variables     { min-width: 30%; white-space: nowrap; }
-    .fitbruby.recipe_cond { flex-grow: unset !important; min-width:  10%; }
+    ruby.recipe_name          { min-width: 20%; }
+    ruby.recipe_range         { min-width: 12%; text-align: center !important; }
+    ruby.recipe_example_inputs{ min-width: 20%; white-space: nowrap; }
+    ruby.recipe_variables     { min-width: 30%; white-space: nowrap; }
+    ruby.recipe_cond { flex-grow: unset !important; min-width:  10%; }
 
     /* Some things should grow to fill the width of their containing line */
-    .recipe_domain, .recipe_purpose, .fitbruby.questions, .fitbruby.answers { flex-grow: 1; }
+    .recipe_domain, .recipe_purpose, ruby.questions, ruby.answers { flex-grow: 1; }
 
     /* Contract and Purpose get lang-specific comment symbols. These go in ::after:
        ::before must stay the in-flow zero-width strut that gives every
@@ -1260,7 +1243,7 @@ div#body{
       padding-left: 1em;
       &::after { color: black; position: absolute; left: 0; line-height: 1; }
     }
-    &.fitbruby.recipe_condition *::before, *::after { color: @font-color; }
+    &ruby.recipe_condition *::before, *::after { color: @font-color; }
     /* If there's a section break between recipes, eat up all vertical space */
     &+div.paragraph:not(.recipe) { margin: auto 0; }
   }
@@ -1272,7 +1255,7 @@ div#body{
     .recipe_purpose, .recipe_contract .recipe_name {
       &::after { content: '#'; }
     }
-    .recipe_name:has(> .solution) { text-align: right !important; min-width: 6em; } /* no whitespace in pyret */
+    ruby.recipe_name:has(.solution) { text-align: right !important; min-width: 6em; } /* no whitespace in pyret */
     /* Indenting for function body and example bodies */
     .recipe_example_line:not(.keyword_only) > .content,
     .recipe_definition_body { margin-left: 2ex; }
@@ -1311,7 +1294,7 @@ div#body{
       }
       /* the last condition ("else") */
       +.recipe:nth-last-child(3) {
-        .fitbruby:first-child {
+        ruby:first-child {
           margin-left: 3em;
           &:before  { content: "else:"; }
         }
@@ -1532,7 +1515,7 @@ div.leftColumn .obeyspaces, div.rightColumn .obeyspaces {
 
 code.pyret-comment { background-color: var(--code-bg) !important; color: @pyret-comment-color; }
 code.racket-comment { background-color: var(--code-bg) !important; color: @wescheme-comment-color; }
-code .ruby { word-spacing: 2px !important; }
+code ruby { word-spacing: 2px !important; }
 
 /************************************************************************************
 * SCREEN MEDIA

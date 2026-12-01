@@ -26,8 +26,8 @@
 
     /* override some asciidoctor and shared.less defaults */
     *:not(pre)>code { background-color: transparent !important; }
-    .contracts-table tbody tr:nth-child(odd) .ruby { color: darkgray !important; }
-    .fitb, .fitbruby {
+    .contracts-table tbody tr:nth-child(odd) rt { color: darkgray !important; }
+    .fitb {
       border-bottom-color: gray !important;
       padding: 0 !important;
       min-width: 7em !important;
@@ -35,9 +35,11 @@
     .contracts-table tr:nth-child(odd) { border: 0; }
     .contracts-table tbody tr:nth-child(even) td { padding-left: 2em !important; }
     tbody tr:first-child td:nth-child(3) code { display: flex; }
-    tbody tr:first-child td:nth-child(3) code .fitbruby {
+    tbody tr:first-child td:nth-child(3) code ruby.contract-type {
       flex-grow: 0.1;
       max-width: 10em;
+    }
+    tbody tr:first-child td:nth-child(3) code ruby.contract-type .fitb {
       min-width: 4.5em !important;
     }
     td code.pyret-comment { background-color: transparent !important; }
@@ -147,7 +149,7 @@
         code.innerHTML = '(' +
           [...contract.domain.map(i => {
             if(i.name && i.name.length) {
-              return `<span class="fitbruby">${i.type}<span class="ruby">${i.name}</span></span>`
+              return `<ruby><span class="fitb">${i.type}</span><rt>${i.name}</rt></ruby>`
             } else {
               return `<span class="fitb">${i.type}</span>`
             }

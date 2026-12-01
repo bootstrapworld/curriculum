@@ -2099,17 +2099,18 @@
                                    [ruby (read-group i directive)])
                               (display
                                 (string-append
+                                  (create-begin-tag "ruby" "")
                                   (if (string=? width "")
-                                      (create-begin-tag "span" ".fitbruby.stretch")
-                                      (create-begin-tag "span" ".fitbruby" #:attribs
+                                      (create-begin-tag "span" ".fitb.stretch")
+                                      (create-begin-tag "span" ".fitb" #:attribs
                                                         (format "style=\"width: ~a\"" width)))
-                                  (string-append
-                                    (fitb-solution-wrap
-                                      (expand-directives:string->string text #:enclosing-directive directive))
-                                    (create-begin-tag "span" ".ruby")
-                                    (expand-directives:string->string ruby #:enclosing-directive directive)
-                                    (create-end-tag "span"))
-                                  (create-end-tag "span")) o))]
+                                  (fitb-solution-wrap
+                                    (expand-directives:string->string text #:enclosing-directive directive))
+                                  (create-end-tag "span")
+                                  (create-begin-tag "rt" "")
+                                  (expand-directives:string->string ruby #:enclosing-directive directive)
+                                  (create-end-tag "rt")
+                                  (create-end-tag "ruby")) o))]
                            [(string=? directive "teacher")
                             (let* ([text (read-group i directive #:multiline? #t)]
                                    [contains-blocks? (or (regexp-match "\n[-*] " text)
@@ -3622,14 +3623,14 @@
                  ; italicized for graded answers, but a contract's type
                  ; name is a display-only label, not an answer, and wasn't
                  ; italic before the fitb-solution-wrap fix below.
-                 (string-append (create-begin-tag "span" ".fitbruby.contract-type"
-                                                  ; #:attribs (format "style=\"width: ~aem\"" w)
-                                                  )
+                 (string-append (create-begin-tag "ruby" ".contract-type")
+                   (create-begin-tag "span" ".fitb")
                    (fitb-solution-wrap type)
-                   (create-begin-tag "span" ".ruby")
-                   name
                    (create-end-tag "span")
-                   (create-end-tag "span")))))]
+                   (create-begin-tag "rt" "")
+                   name
+                   (create-end-tag "rt")
+                   (create-end-tag "ruby")))))]
         [(string? x) x]
         [else (format "~a" x)]))
 
