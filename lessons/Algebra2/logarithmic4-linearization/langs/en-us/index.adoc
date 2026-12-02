@@ -25,6 +25,18 @@
 | Supplemental Materials
 |[.materials-links]
 @opt-material-links
+
+| Preparation
+| 
+@preparation{
+- The exploration in the optional Motown section of this lesson hinges on the same custom-built interactive Desmos activity we introduced in @lesson-link{logarithmic1-exploring-wealth-health}.
+ * Set the pacing so that students are paced to slides 9 and 10, which correspond to the lesson section they'll be working on.
+ * Decide how you will share the link or code with students and, if you are using our Google Slides, add the appropriate link to the slide deck.
+ * If you don't already have a code, or you want to share a new one, you will first want to:
+ *** Open @starter-file{alg2-log-desmos}.
+ *** Make a link or code to share with your students.
+- _If you're a first-time Desmos user, fear not!_ @dist-link{pages/desmos-instructions-alg2.adoc, _Here's what you need to do._}
+}
 |===
 
 == Fitting by Transforming Data
@@ -144,6 +156,85 @@ The resulting logarithmic model can be fit to our original scatter plot, showing
 @A{YES! It's logarithmic so we're talking an unimaginable `pc-gdp`, but a logarithm will keep rising forever.}
 @Q{If so, should we throw away the model?}
 @A{NO! When building a model from data, a Data Scientist's job is to find the model that _best fits the data_. In this case, the best-fit model happens to be logarithmic -- even if it's biologically impossible!}
+}
+
+@opt-section
+== Modeling Motown Hits
+
+=== Overview
+Students have opportunity to apply what they've learned about building logarithmic models to build models for a new dataset about Motown Record's 50 longest-running hits.
+
+=== Launch
+@slidebreak{Launch}
+
+@QandA{
+@Q{What do you think of when you hear the word Motown?}
+@A{Answers will vary, and students might not have any context, but some ideas might include:
+  * Music, Soul Music, Detroit, the Jackson 5, Marvin Gaye, Dancing in the Street...
+  }
+} 
+
+@teacher{
+Depending on how familiar your class seems to be with Motown Music, you might want to offer some context by @link{https://youtube.com/playlist?list=PLvbHNYy-1JCCh8Qcm9Xf03YfijaCYELBI&si=Wijdyj-hYeBnnwh5, playing them some of Motown's most impactful songs} or taking a few minutes to watch a short documentary like @link{https://www.youtube.com/watch?v=-Ya8uFlshMM, Motown Minute #1 - The History of Motown} or @link{https://www.youtube.com/watch?v=nNx7i-H_qFU, 
+How Motown affected American Civil Rights - BBC}
+}
+
+@slidebreak{Launch}
+
+When Berry Gordy, Jr. founded Motown Records in Detroit in 1959, he named it for Motor City (Detroit's Nickname for all the cars that were produced there). Pretty quickly, this Black-owned business grew to be just as important for Detroit's identity as the car industry. As the most successful soul music label, it played a vital role in the racial integration of popular music. 
+
+@slidebreak{Launch}
+
+@lesson-instruction{
+Let's take a look at what we can learn from some data about 50 of Motown Record's longest running hits.
+
+- Open the @starter-file{alg2-motown} and click "Run".
+- Take a few minutes to explore the dataset and complete @printable-exercise{motown-dataset-explore.adoc}.
+}
+
+@slidebreak{Launch}
+
+@QandA{
+@Q{What did you learn about the dataset that was most interesting to you?}
+}
+
+=== Investigate
+@slidebreak{Investigate}
+
+@teacher{
+Pace students to __Slides 9 through 10 of @starter-file{alg2-log-desmos}__.
+}
+
+The songs in this dataset are the 50 that spent the most time on the charts. Let's investigate whether knowing if a song was ranked 10th or 40th for longest running hit might let us approximate how many weeks it spent on the chart.
+
+@lesson-instruction{
+- Complete the first two sections of @printable-exercise{fitting-logarithmic-models.adoc} using @starter-file{alg2-motown}.
+- To complete the last two sections, return to the *Fitting Wealth-v-Health and Exploring Logarithmic Models Desmos file*. You should now have access to *Slide 9: Motown Hits (Exponential Model)* and *Slide 10: Motown Hits (Logarithmic Model)*. 
+- When you're done, turn to @printable-exercise{motown-logarithmic-models.adoc}.
+}
+
+@slidebreak{Investigate}
+@QandA{
+@Q{Of the models you built, which was the best fit for the data?}
+@A{}
+
+@Q{How much better did it fit the data than the next best model?}
+
+@Q{Would you trust predictions made with this model? Why or Why not?}
+}
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+@QandA{
+@Q{Do we know that we found the best possible model or the data?}
+@A{No. We found the best possible linear model and the best possible logarithmic model, but there may be other types of models that would fit better.}
+
+@Q{Why was a logarithmic model the best choice of the model types we tried?}
+@A{The number of weeks decreased a long a curve, rapidly at first and then flattening out.}
+
+@Q{How was the logarithmic model for this dataset different from the logarithmic model you fit to the wealth v. health dataset?}
+@A{This model was logarithmic decay. The other model was logarithmic growth.}
 }
 
 == Additional Exercises
