@@ -15,7 +15,6 @@
 @print-section-heading: lightgray;
 @table-header: #eee;
 @lesson-block-vertical-space: 1em;
-@ruby-height: 13px; /* Note(Emmanuel): use this for positioning and font size! */
 
 /* Spin animation for .quizLinksLoading (see div#body.LessonPlan below).
    @keyframes must live at the top level, not nested inside a selector. */
@@ -56,8 +55,10 @@ div#body {
   .prefix { font-style: italic; color: gray; }
   a       { color:  var(--link-color) !important; }
   p       { margin: 10px 0px; font-size: inherit; }
+/*
   sup     { font-size: smaller; top: -0.15em; left: 2px; position: relative; }
   sub     { font-size: smaller; bottom: -0.35em; }
+*/
   code    {
     border: none;
     font-family: @code-font;
@@ -107,8 +108,10 @@ div#body {
       line-height: 1;
       margin-left: 2px;
     }
+/*
     sup { font-size: 65% !important; }
     sub { font-size: 65% !important; }
+*/
   }
   .MathJax {
     margin: 0 !important;
@@ -312,9 +315,7 @@ div#body {
   .fitb::before {
     content: '\00200b';
   }
-  ruby {
-    ruby-position: under;
-  }
+  ruby { ruby-position: under; }
   rt {
     font-size:    9.5px;
     line-height:  14px;
