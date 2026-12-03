@@ -13,6 +13,7 @@
   print-workbook-info
   print-other-resources
   natlang:also-available-in
+  natlang:optional-prefix
   ; print-teach-remotely
   ; print-standards-js
   ; print-textbooks-js
@@ -134,9 +135,9 @@
       "-- We also offer several teachers-only materials, including an\n"
       "answer key to the student workbook, keys to all the exercises,\n"
       "and pre- and post-tests for teachers who are participating in our\n"
-      "research study. For access to these materials, please fill out the\n"
-      "https://docs.google.com/forms/d/e/1FAIpQLSefQhHo-AA6ruZyICrx51OnJp0sU63b_Y3h05f4KZKHiUbPXw/viewform[password request form].\n"
-      "We'll get back to you soon with the necessary login information.\n") o))
+      "research study. For access to these materials, \n"
+      "https://bootstrapworld.org/my-account/[create an account on our website].\n"
+      "Note: approval may take a day or two.\n") o))
 
 (define (print-link-to-forum o)
   (display
@@ -156,3 +157,9 @@
 
 (define (natlang:also-available-in s)
   (string-append "_(Using another tool? Please select it now: " s ".)_"))
+
+; Prepended to optional content: the heading of every @opt-section section
+; (preproc.rkt), and -- via the matching `optional_prefix` in defines.lua --
+; the title of every slide in such a section or made up entirely of
+; @opt-block content (make-slides.lua). Keep the two in sync.
+(define natlang:optional-prefix "Optional: ")

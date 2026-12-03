@@ -1,0 +1,101 @@
+= Equivalent or Not? Absolute Value & Negate
+
+++++
+<style>
+td > .content > .paragraph > * { vertical-align: middle; }
+</style>
+++++
+
+Translate each Circle of Evaluation into words and evaluate. Decide whether or not each pair is equivalent.
+
+[.FillVerticalSpace, cols="^.^1a, ^.^10a, ^.^1a, ^.^9a, ^.^3a", grid="none", options="header", ]
+|===
+|
+| Expression 1
+|
+| Expression 2
+| Equivalent or Not?
+
+| @n
+| @show{(coe '(negate 4))}
+|@math{=}
+|@show{(coe '(negate -4))}
+| No. 
+
+|
+| The opposite of 4 is -4.
+|
+| The opposite of -4 is 4.
+|
+@math{-4 ≠ 4}
+
+| @n
+
+| @show{(coe '(negate 3))}
+|@math{=}
+|@show{(coe '(abs 3))}
+| @ifsoln{No.}
+
+|
+| @ifsoln{The opposite of 3 is -3.}
+|
+| @ifsoln{The absolute value of 3 is 3.}
+| @ifsoln{@math{-3 ≠ 3}}
+
+| @n
+| @show{(coe '(negate -2))}
+|@math{=}
+|@show{(coe '(negate 2))}
+|@ifsoln{False}
+
+|
+| @ifsoln{The opposite of -2 is 2.}
+|
+| @ifsoln{The opposite of 2 is -2.}
+| @ifsoln{@math{2 ≠ -2}}
+
+| @n
+| @show{(coe '(abs -3))}
+|@math{=}
+|@show{(coe '(abs 3))}
+| @ifsoln{Yes.}
+
+|
+| @ifsoln{The absolute value of -3 is 3.}
+|
+| @ifsoln{The absolute value of 3 is 3.}
+| @ifsoln{@math{3 = 3}}
+|===
+
+For each pair of Circles of Evaluation below, decide whether they're _always_, _sometimes_, or _never_ equivalent. Explain your reasoning.
+
+[.FillVerticalSpace, cols="^.^1a, ^.^5a, ^.^1a, ^.^5a, ^.^10a", grid="none", options="header", ]
+|===
+|
+| Expression 1
+|
+| Expression 2
+| Always, sometimes, or never true?
+
+| @n
+| @show{(coe '(negate m))}
+|@math{=}
+|@show{(coe '(abs m))}
+| @ifsoln{Sometimes Yes. +
+Negating @math{m} can result in a positive value, a negative value, or zero. The absolute value of @math{m} is always positive. If @math{m} is zero or a negative value, then the equation is Yes.}
+
+| @n
+| @show{(coe '(abs m))}
+|@math{=}
+|@show{(coe '(abs -m))}
+| @ifsoln{Always Yes. +
+These both always result in a positive outcome, unless @math{m} is zero -- in which case the equation is still Yes.}
+
+| @n
+| @show{(coe '(abs -m))}
+|@math{=}
+|@show{(coe '(negate -m))}
+| @ifsoln{Sometimes Yes. +
+The absolute value of @math{-m} always results in a positive outcome. Negating @math{-m}, however, can result in a positive outcome, a negative outcome, or zero. If @math{m} is zero or a positive value, then the equation is Yes.}
+
+|===

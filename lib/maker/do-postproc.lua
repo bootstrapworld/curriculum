@@ -103,7 +103,7 @@ local function postproc(fhtml_cached, tipe)
   local add_end_body_id_p = false
   local delete_line_p = false
   local openblock_attribs = false
-  local item_attrib = false
+  local pending_li_p = false
   --
   for x0 in i:lines() do
     local x = x0
@@ -153,6 +153,13 @@ local function postproc(fhtml_cached, tipe)
     --
     if x:find('^<link.*curriculum%.css') then
       x = x:gsub('^<link.*curriculum%.css', '<link rel="stylesheet" href="' .. local_dist_root_dir .. 'lib/curriculum.css')
+      -- Fire the WordPress login-status check as early as possible: a
+      -- plain blocking (non-deferred) script, written here rather than
+      -- alongside page-render.js et al below, so it runs before those
+      -- deferred scripts finish downloading -- some of them are large,
+      -- externally-hosted (unpkg.com), and would otherwise queue the
+      -- login check behind themselves for no functional reason.
+      o:write('<script src="' .. local_dist_root_dir .. 'lib/early-login-check.js"></script>\n')
       add_bootstrap_lesson_p = true
       if file_exists_p(f_codemirror_file) or tipe == 'pathwaynarrative' then
         add_codemirror_p = true
@@ -175,6 +182,22 @@ local function postproc(fhtml_cached, tipe)
     if x:find('<code>', 1, true)   then x = x:gsub('<code>', code_open)             end
     if x:find('<p> </p>', 1, true) then x = x:gsub('<p> </p>', '<p></p>')           end
     --
+    -- A bare <li> is deferred (not written) until we see what's inside it,
+    -- so we know whether it's an @A{} answer -- which gets class="ablockitem"
+    -- so self-guided's CSS can hide it -- or anything else. @Q{} is legal
+    -- without a matching @A{} (e.g. open discussion questions), so a <li>
+    -- can't be assumed to be an answer just because it's the next one after
+    -- some earlier @Q{}'s end marker; that assumption is what let the flag
+    -- leak forward and hide unrelated, unlucky <li> content downstream.
+    if pending_li_p then
+      pending_li_p = false
+      if x:find('<p>%%BEGINABLOCKITEM%%') then
+        o:write('<li class="ablockitem">\n')
+      else
+        o:write('<li>\n')
+      end
+    end
+    --
     if x:find('<p>%%BEGINQBLOCKITEM%%') then
       x = x:gsub('<p>%%BEGINQBLOCKITEM%%', '<p class="qblock">')
     end
@@ -183,18 +206,13 @@ local function postproc(fhtml_cached, tipe)
       x = x:gsub('<p>%%BEGINABLOCKITEM%%', '<p class="ablock">')
     end
     --
-    if item_attrib and (x:find('<li>')) then
-      x = x:gsub('<li>', '<li class="' .. item_attrib .. '">')
-      item_attrib = false
+    if x:find('%%END[QA]BLOCKITEM%%') then
+      x = x:gsub('%%END[QA]BLOCKITEM%%', '')
     end
     --
-    if x:find('%%END[QA]BLOCKITEM%%') then
-      if x:find('%%ENDQBLOCKITEM%%') then
-        item_attrib = 'ablockitem'
-      else
-        item_attrib = false
-      end
-      x = x:gsub('%%END[QA]BLOCKITEM%%', '')
+    if x:match('^%s*<li>%s*$') then
+      pending_li_p = true
+      goto continue
     end
     --
     if x:find('actually%-openblock') then
@@ -335,7 +353,11 @@ local function postproc(fhtml_cached, tipe)
             klass = klass .. ' LessonNotes'
           end
         elseif tipe == 'lessonplan' then
-          klass = klass .. ' LessonPlan'
+          -- hide-answers: @A{} content starts hidden and page-render.js
+          -- removes it once fetchUserHash() confirms a logged-in teacher
+          -- (see core.less); default-hidden avoids a flash of visible
+          -- answers before that async check resolves.
+          klass = klass .. ' LessonPlan hide-answers'
         elseif not memberp(tipe, {'datasheetpage'}) then
           if tipe == 'pathwayresource' then
             klass = klass .. ' TeacherResources'
@@ -402,6 +424,8 @@ local function postproc(fhtml_cached, tipe)
     --
     ::continue::
   end
+  -- Safety net: flush a <li> deferred on the very last line of the file.
+  if pending_li_p then o:write('<li>\n') end
   --
   i:close()
   o:close()
@@ -422,9 +446,12 @@ local function extract_self_guided(fhtml_cached, lesson_title)
   local writing_p = false
   local skip_one_more_line_p = false
   local in_style_p = false
+  local in_panetext_p = false
   local counter = 0
   local page_header = ''
-  local piece_buf = {}  -- buffer lines for the current piece
+  local piece_buf = {}     -- buffer lines for the current piece's left pane
+  local panetext_buf = {}  -- buffer lines diverted to the right pane by
+                           -- @selfguidedpanebreak, for the current piece
 
   -- Fix a buffered piece's lines for split-list artifacts:
   -- If the first content line is a bare <li> (no wrapping <ul>), inject <ul>
@@ -438,8 +465,8 @@ local function extract_self_guided(fhtml_cached, lesson_title)
       if     l:match('^<ul')   then ul_count = ul_count + 1
       elseif l:match('^</ul>') then ul_count = ul_count - 1
       end
-      if     l:match('^<li>')  then li_count = li_count + 1
-      elseif l:match('^</li>') then li_count = li_count - 1
+      if     l:match('^%s*<li>%s*$') then li_count = li_count + 1
+      elseif l:match('^</li>')       then li_count = li_count - 1
       end
     end
 
@@ -454,11 +481,25 @@ local function extract_self_guided(fhtml_cached, lesson_title)
     -- Case 2: piece starts with a bare <li> (continuation of a split list)
     -- Find the first non-empty, non-header line; if it's <li>, inject <ul>
     -- before it and drop everything after the last </li>.
-    local first = nil
-    for idx, l in ipairs(lines) do
-      if l:match('%S') and not l:match('^<h%d') then first = idx; break end
+    local function first_content_idx()
+      for idx, l in ipairs(lines) do
+        if l:match('%S') and not l:match('^<h%d') then return idx end
+      end
+      return nil
     end
-    if first and lines[first]:match('^<li>') then
+    local first = first_content_idx()
+
+    -- Case 2a: piece starts with an orphan </li> instead -- the split
+    -- (e.g. @selfguidedpanebreak) landed between a list item's own close
+    -- tag and its next sibling, whose matching <li> is on the far side of
+    -- the split. That close tag has nothing to close here; drop it before
+    -- re-checking for the bare-<li> case below.
+    if first and lines[first]:match('^</li>') then
+      table.remove(lines, first)
+      first = first_content_idx()
+    end
+
+    if first and lines[first]:match('^%s*<li>%s*$') then
       table.insert(lines, first, '<ul>')
       local last_li = nil
       for idx = #lines, 1, -1 do
@@ -471,6 +512,18 @@ local function extract_self_guided(fhtml_cached, lesson_title)
     end
 
     return lines
+  end
+
+  -- lessonText/paneText are written out as JS template literals (backtick-
+  -- delimited). A literal backtick or `${` in the HTML -- e.g. from an
+  -- author's `\`` escape in the adoc source, meant only to suppress
+  -- Asciidoctor's own monospace formatting -- would otherwise terminate
+  -- (or corrupt) that JS string and break the build.
+  local function escape_for_js_template(s)
+    s = s:gsub('\\', '\\\\')
+    s = s:gsub('`', '\\`')
+    s = s:gsub('%$%{', '\\${')
+    return s
   end
 
   o:write('export const selfGuidedTitle = "' .. lesson_title .. '"\n\n')
@@ -490,17 +543,30 @@ local function extract_self_guided(fhtml_cached, lesson_title)
       if skip_one_more_line_p then
         skip_one_more_line_p = false
         table.insert(piece_buf, page_header)
+      elseif x:match('start_self_guided_panetext') then
+        in_panetext_p = true
       elseif x:match('stop_self_guided_piece') then
         piece_buf = fix_piece(piece_buf)
         for _, l in ipairs(piece_buf) do o:write(l, '\n') end
-        o:write('</div>`\n},\n')
+        o:write('</div>`')
+        if #panetext_buf > 0 then
+          panetext_buf = fix_piece(panetext_buf)
+          o:write(',\npaneText: `\n')
+          for _, l in ipairs(panetext_buf) do o:write(l, '\n') end
+          o:write('`')
+        end
+        o:write('\n},\n')
         piece_buf = {}
+        panetext_buf = {}
+        in_panetext_p = false
         writing_p = false
+      elseif in_panetext_p then
+        table.insert(panetext_buf, escape_for_js_template(x))
       else
-        table.insert(piece_buf, x)
+        table.insert(piece_buf, escape_for_js_template(x))
       end
     elseif x:match('^<h2') then
-      page_header = x
+      page_header = escape_for_js_template(x)
     elseif x:match('end_self_guided') then break -- needed?
     elseif x:match('start_self_guided_piece') then
       writing_p = true

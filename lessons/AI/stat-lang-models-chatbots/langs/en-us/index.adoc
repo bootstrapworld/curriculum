@@ -27,26 +27,22 @@
 
 | Preparation
 | @preparation{
-During this lesson, your students will interact with @starter-file{soekia, "Soekia"}, a student-friendly statistical language model. We encourage you to spend plenty of time interacting with @starter-file{soekia, "Soekia"} prior to the lesson. It is a rich learning tool with a lot of interesting features! 
-
-Decide if you want to distribute the optional handout @opt-printable-exercise{famous-AI-disasters.pdf}. If so, print copies for your students.
+During this lesson, your students will interact with @starter-file{soekia, "Soekia"}, a statistical language model designed for learning about SLM. We encourage you to spend plenty of time interacting with @starter-file{soekia, "Soekia"} prior to the lesson. It is a rich learning tool with a lot of interesting features! 
 }
 |===
 
 == Meet Soekia
 @objective{ai-soekia}
-@objective{ai-slm-temperature}
+
 === Overview
 Students engage with Soekia to discover some of the nuances of a student-friendly statistical language model.
-
 
 === Launch
 @slidebreak{Launch}
 
 You've already learned about how @vocab{statistical language models} rely on probability to generate text and constructed your own language model from the folk song "There Was an Old Lady Who Swallowed a Fly" in our @lesson-link{stat-lang-models-generating-text} lesson.
 
-In this lesson, you will explore Soekia, a learning tool designed specifically for text generation tool designed for student learning. Soekia offers us one example of @vocab{Natural Language Processing}.
-
+In this lesson, you will explore Soekia, a text generation tool designed for students to learn about @vocab{Natural Language Processing}.
 
 @slidebreak{Launch}
 
@@ -54,9 +50,8 @@ In this lesson, you will explore Soekia, a learning tool designed specifically f
 - Open a browser window and make sure it is filling the full width of your screen.
 - Go to @starter-file{soekia}.
 - The blue-colored panel occupying most of your screen is where text generation takes place. This is the level typically visible to the user when using a chatbot. 
-- We're going to tell Soekia to generate a fairy tale by clicking on the ⌲.
+- We're going to tell Soekia to generate a folk song by clicking on the ⌲.
 - Follow along and read the text until Soekia finishes writing.
-- Then complete the first section of @printable-exercise{meet-soekia-1.adoc}. 
 }
 
 @slidebreak{Launch}
@@ -64,160 +59,113 @@ In this lesson, you will explore Soekia, a learning tool designed specifically f
 @QandA{
 @Q{What do you Notice?}
 @A{A new word appears about once a second.}
-@A{Different words appear in different colors.}
-@A{The fairy tale sounds a little strange.}
-@A{We can pause, speed up or just add one word at a time using the play controls beneath the text window.}
-@A{We can ask Soekia to write another paragraph by clicking "@image{images/android-icon.png,15} Resume Automatically".}
-@A{We can manually select the next word from a list if we want.}
-@A{In order to write a new story, we can click on the reset icon ↺ to delete what's been generated.}
-@A{We can copy the text that's been generated to our clipboard using the @image{images/copy-icon.png,15}.}
-@A{We can turn color-coding of the words on and off by clicking on 👁️.}
-@A{We can switch from continuous text generation to {nbsp} "@image{images/single-step-icon.png, 15} single word"  {nbsp} or {nbsp} "⏩︎ fast" text generation mode {nbsp} ⏩︎.
+@A{The words seem to come from our Old Lady corpus.}
+@A{The words are highlighted in different colors.
+   * color-coding corresponds to the color of the document the n-gram came from
+   }
+@A{The lyrics are a little strange.}
+@A{Specific button functionality is __not a learning goal here__, but noticings may include:
+  * @image{images/reset-icon.png,15} allows us to reset and write new lyrics.
+  * We can pause, speed up or just add one word at a time using the play controls beneath the text window.
+  * We can manually select the next word from a list if we want.
+  * @image{images/copy-icon.png,15} allows us to copy the text that's been generated to our clipboard.
+  * 👁️ turns color-coding of the words by source document on and off.
+  * We can switch from continuous text generation to {nbsp} "@image{images/single-step-icon.png, 15} single word"  {nbsp} or {nbsp} "⏩︎ fast" text generation mode {nbsp} ⏩︎.
 }
 
-
 @Q{What do you Wonder?}
-@A{Why does the story sound so odd?}
-@A{Will Soekia tell a different story each time I ask it for a story?}
-@A{Does ChatGPT use the same algorithm as Soekia?}
-@A{Why are the words highlighted with different colors?}
-
-@Q{Hover your mouse over one or two of the highlighted words in the fairy tale. What appears?
-  * If the words in your fairy tale aren't already highlighted with different colors (greens, purples, etc), click the 👁️ beneath the generated text.}
-@A{Each color corresponds with a different document; documents are labelled A, B, C, etc.}
+@A{Answers will vary, but might include:
+  * Will Soekia write a different song each time I ask it for one?
+  * Does ChatGPT use the same algorithm as Soekia?
+  }
 }
 
 === Investigate
 @slidebreak{Investigate}
 
-It's time to peek behind the curtain to see where the fairytale you read is coming from! 
+It's time to peek behind the curtain to see where the words you read are coming from! 
 
 @lesson-instruction{
 - Click the "LOOK INSIDE ➔" button in the upper right-hand corner of @starter-file{soekia, "Soekia"}.
 }
 
-Now, in addition to the blue text generation panel, we see three additional panels: suggested words, n-grams, and documents.
+Now, in addition to the blue text generation panel, we see three additional panels: suggested words, n-grams, and corpus.
 
-@image{images/four-panels.png}
+@image{images/four-panels.png} @scrub{REPLACE THIS!}
 
 @slidebreak{Investigate}
 
 There is a LOT to discover in each panel! 
 
 @lesson-instruction{
-- Let's start with the Documents panel. 
-- Turn to @printable-exercise{meet-soekia-1.adoc} and complete the page with your partner.
+- With your partner, take some time to explore @starter-file{soekia} and make connections to the @starter-file{ai-old-lady}.
+- Complete @printable-exercise{match-pyret-soekia.adoc} as you poke around.
 }
 
 @slidebreak{Investigate}
 
 @QandA{
-@Q{What did you Notice about the _Documents_ panel?}
-@A{There are 12 documents.}
-@A{Each document is a different color.}
-@A{The colors correspond with the colors that appeared (highlighting words) in the _Text generation_ panel.}
-@A{If I click on the icons in the upper right, I can change the training corpus.}
-@A{If I change the prompt in the _Text generation_ panel, the green lines at the bottom of the document change. These lines indicate how closely the wording of the prompt corresponds with the text in the document.}
+@Q{What are some connections you see between Soekia and Pyret?}
 
-@Q{What did you Wonder about the _Documents_ panel?}
-@A{Can I change these documents for different ones?}
-@A{Why haven't I heard of some of these fairy tales?}
-@A{What is the relationship between this _Documents_ panel and the _N-grams_ panel next to it?}
+@Q{What else do you notice and wonder?}
 }
 
-@teacher{Invite students to share their discoveries. Some of your students may discover that they can change the training corpus so that the documents include not fairy tales but tic tac toe games, musical compositions, and chess matches! In the subsequent section of the lesson, students will explore these other document collections in greater depth.}
-
-@slidebreak{Investigate}
-
-@lesson-instruction{
-- Before we start exploring the other panels, we'll want to find a smaller and shorter collection of documents. Go to the collections @image{images/collection-icon.png, 15} drop down menu and select {nbsp} 🐾 _Intelligent Monkeys?_
-- Once you have the collection open, take a look at the _N-grams_ panel. By default you should see `3` selected at the top, meaning that all of the possible @vocab{trigrams} in the collection will be displayed, sorted from most to least frequently occurring. 
-}
-
-@slidebreak{Investigate}
-
-@lesson-instruction{
-- Turn to @printable-exercise{meet-soekia-2.adoc} and complete the page with your partner.
-- If you finish before we're ready to discuss as a class, see if you can predict the first 5 words Soekia would produce from the weather collection ☁️. _Note: When you switch collections, the temperature will automatically reset to 60, so you'll need to reset it to low._
-}
-
-@slidebreak{Investigate}
-
-@lesson-instruction{
-You were just introduced to how Soekia scans the various lists in the _N-grams_ panel to generate the next word in the text field when the temperature is set to low. You were also introduced to the idea that not all of the lists are "valid n-grams" from the get go. Let's confirm that the process made sense.
-}
-
-@teacher{
-Question 7 requires students to notice that all of the documents are one sentence long. As an extension, invite students to edit one of the documents so that it has a second sentence. Students should observe that editing just one document will result in Soekia producing a bigram that starts with a period!
-}
+@teacher{Invite students to share their discoveries. Some of your students may discover that they can change the training corpus so that the documents include not fairy tales but tic tac toe games, musical compositions, and chess matches! In subsequent sections of the lesson, students will explore these other document collections in greater depth.}
 
 @slidebreak{Investigate}
 
 @QandA{
-@Q{When predicting the next word, when will Soekia choose a word from the list of unigrams?}
-@A{For the first word. And for any other word, when it doesn't find a match for a bigger n-gram that uses the previous words.}
+@Q{What text is Soekia using as the @vocab{corpus}?}
+@A{The combined content of Document 1 and Document 2.}
 
-@Q{If the first four words in the text generation field were "Once upon a time", what would Soekia look for in the _N-grams_ tabs to choose the next word?}
-@A{First it would look for the most frequently occurring 5-gram that starts with "Once upon a time"}
-@A{If there wasn't one, it would look for the most frequently occurring 4-gram that starts with "upon a time"}
-@A{If there wasn't one, it would look for the most frequently occurring trigram that starts with "a time"}
-@A{If there wasn't one, it would look for the most frequently occurring bigram thar starts with "time"}
-@A{If there wasn't one, it would look for the next most frequently occurring unigram.}
-
-@Q{What else did you Notice about the _N-grams_ panel?}
-@A{All of the n-grams come directly from the documents.}
-@A{I can sort the n-grams either alphabetically or by frequency.}
-@A{Soekia interprets punctuation marks as words.}
-@A{I can tell Soekia to produce unigrams, digrams, trigrams, etc.}
-@A{Soekia computes the frequency of each n-gram, just like we did from the "There Was an Old Lady Who Swallowed a Fly" corpus in the @lesson-link{stat-lang-models-generating-text} lesson.}
-
-@Q{What did you Wonder about the _N-grams_ panel?}
-@A{Why does Soekia interpret punctuation as a word?}
-@A{How does Soekia decide which n-gram it will use in the fairy tale?}
+@Q{Why might "cat", "bird", and "spider" show up even more frequently in text generated from this corpus than they appear in the song?}
+@A{The portion of the song that is excerpted for Document 1 is over-represented: those lines of the song (Document 2) are duplicated in the combined corpus.}
 }
 
 @slidebreak{Investigate}
 
-We just looked at how Soekia chooses the next word with the temperature set to low, but what does that mean? 
+Let's take another look at the table we built in the @starter-file{ai-old-lady} using @show{(code '(n-grams document-2))}. 
 
-When the temperature is zero we are following an algorithm that very rigidly returns the most frequently occurring @vocab{n-grams} in the corpus. Higher temperatures introduce some degree of randomization. In fact, when the temperature is 60 it means there’s a 60% chance that we will look outside the first set (the most frequently occurring n-grams).
-
-@slidebreak{Investigate}
-
-But why would we want to introduce randomness into our text generation? There are many reasons!
-
-- When we asked Soekia to generate text with zero randomization from the {nbsp} 🐾 _Intelligent Monkeys?_ collection, sticking to the most frequent n-grams trapped us in a repetitive three word loop!
-- We might not want the same prompt to generate the exact same content every time.
-- We might want to generate text that pushes us to think creatively beyond the bounds of the box our ideas are stuck in.
-
-
-@strategy{AI "Hallucinations"}{
-
-As generative AI produces text, it often generates incorrect or misleading information. This is commonly known as an AI "hallucination".
-
-Some experts dislike this term and are encouraging an end to its use. These experts argue that _all_ output is "hallucinatory". Some of it happens to match reality... and some does not.
-
-The very same process that generates "hallucinatory" text _also_ generates the "non-hallucinatory" text. This truth helps us to understand _why_ it is so difficult to *fix* the "hallucination" problem.
-
-This term also attributes intent and consciousness to the AI, giving it human qualities when it is merely executing a program exactly as it is intended to do.
+@QandA{
+@Q{What is the count for `"swallowed"`?}
+@A{16}
 }
 
-@teacher{
-Do you think your students might enjoy learning more about specific examples of AI hallucinations? If so, print and distribute the optional handout @opt-printable-exercise{famous-AI-disasters.pdf}. 
+In Soekia, we can see the precise count of any @vocab{n-gram} by clicking on the corresponding green bar. 
+
+@QandA{
+@Q{What is the count for `"swallowed"` in our Soekia Collection?}
+@A{18}
 }
 
 @slidebreak{Investigate}
 
 @lesson-instruction{
-- Return to Soekia and open the ☁️ weather collection.
-- In the _Suggested words_ panel, click "Customize temperature/ number of suggestions" and set the temperature to *low*. Then click ⌲ in the _Generate Text_ panel and watch as the text is generated both there and in the _Suggested words_ panel.
-- Repeat the process for other temperature settings, noticing how the language changes.
+- *Read both of these directions before you do anything*
+  * We're going to delete Document 1 from the corpus to remove the duplicate text.
+  * Notice what happens to the n-grams and suggested words panels when you delete Document 1.
 }
 
-@QandA{
-@Q{What did you Notice?}
-@A{The _Suggested words_ panel updates automatically as Soekia generates text.}
-@A{Soekia often suggests a 5-gram and the shorter n-grams that are contained within that 5-gram (e.g., "the wind in the trees", "wind in the trees", "in the trees" and "trees").}
+@slidebreak{Investigate}
+
+Once Soekia has recalibrated, the n-grams counts should match Pyret's!
+
+When Statistical Language Models get built using the text on the internet as the corpus, over-representation can introduce bias.
+
+@lesson-instruction{
+- Turn to @printable-exercise{famous-ai-disasters-text-gen-2.adoc} and consider the case studies with your partner.
+}
+
+@teacher{Debrief the case studies however you best see fit.}
+
+@slidebreak{Investigate}
+
+Soekia also gives you the ability to add a new document. Let's test it out.
+
+@lesson-instruction{
+- Click on @image{images/new-document-icon.png, 25} to add a new document. 
+- In your new document write a new verse about another animal.
+- Then have Soekia write you a folk song.
 }
 
 === Synthesize
@@ -230,21 +178,14 @@ Do you think your students might enjoy learning more about specific examples of 
 @A{In the _Suggested words_ panel, Soekia offers possible completions for different inputs.}
 @A{The user can set the temperature to choose word suggestions that occur frequently (low temperature) or to suggest words more randomly (high temperature).}
 @A{In the _Text Generation_ panel, the output appears automatically or the user can opt to select each word from a a list of suggestions.}
-
-@Q{@vocab{Supervised learning} includes three steps: the demonstration of the learning process, function abstraction, and using the function. Describe what each step includes for the @vocab{supervised learning} of a @vocab{language model}.}
-@A{Demonstration: For statistical language models, the demonstration phase is less obvious than in the other cases we have studied (self-driving cars and decision trees). Essentially, a human supervisor is needed to select the documents that form the @vocab{training corpus}. The demonstration that “given an n-gram, the completion is ____” is implicit, not overt. It would be mindbogglingly overwhelming for a human to have to demonstrate each of these completions! Instead the "supervision" comes from the probabilities the computer has calculated from the corpus.}
-@A{Function abstraction: A statistical language model assigns probabilities to different word sequences, indicating how likely it is that they will occur based on the preceding words (or n-grams).}
-@A{Use: Function use involves generating text, one word at a time, based on probability.}
 }
 
 
 == What Makes a Language?
-
 @objective{ai-define-nlp}
 @objective{ai-nlp-artificial}
 
 === Overview
-
 Students discover that statistical language models do not require natural languages to function.
 
 === Launch
@@ -271,15 +212,16 @@ In order to communicate with Soekia about tic tac toe games, we'll need to recor
 - For each move, our notation must indicate: 
   * the player whose turn it is (X or O)
   * the ordered pair (x, y) for the location of the player's move on that turn 
-- If player X makes a move in the bottom right corner, we would describe that turn as: {nbsp} X31
-- If player O makes a move in the middle of the left column, we would describe that turn as: {nbsp} O12
-
+- The resulting annotation looks like this:
+  * X31 - player X makes a move in the bottom right corner
+  * O12 - player O makes a move in the middle of the left column
+  
 @slidebreak{Launch}
 
 @lesson-instruction{
 - Complete the second section of @printable-exercise{tic-tac-toe.adoc}.
-
-- Move on to the third section of @printable-exercise{tic-tac-toe.adoc} and work with your partner to annotate the 5-turn sequence that is drawn for you.}
+- Move on to the third section of @printable-exercise{tic-tac-toe.adoc} and work with your partner to annotate the 5-turn sequence that is drawn for you.
+}
 
 @slidebreak{Launch}
 
@@ -314,18 +256,18 @@ Here is the game played out on a Tic Tac Toe board:
 === Investigate
 @slidebreak{Investigate}
 
-Did you notice that the collection of fairy tales you explored during the first half of this lesson is just one of several available training corpuses? Let's explore some of the others.
+Unlike our @starter-file{ai-old-lady}, Soekia has many other document collections. One of them generates sequences of Tic Tac Toe moves.
 
 @lesson-instruction{
-- Open a browser window and make sure it is filling the full width of your screen.
-- Follow the directions on @printable-exercise{what-makes-a-language.adoc} to load the Tic Tac Toe training corpus in Soekia.
-- Complete the first section of @printable-exercise{what-makes-a-language.adoc}
+- Click on the collections @image{images/collection-icon.png, 15} drop down menu and select @image{images/grid-icon.png, 15}.
+- Then complete the first section of @printable-exercise{what-makes-a-language.adoc}
 }
 
 @slidebreak{Investigate}
 Soekia is a great tool for allowing us to look behind the curtain and to watch @vocab{Natural Language Processing} at work. 
 
-Interestingly -- as the Tic Tac Toe corpus reveals -- Natural Language Processing does not actually require a @vocab{natural language}! (A natural language is a language used by humans, like Spanish, English or Swahili.) 
+Interestingly -- as the Tic Tac Toe corpus reveals -- Natural Language Processing does not actually require a @vocab{natural language}! +
+@indented{_(A natural language is a language used by humans, like Spanish, English or Swahili.)_} 
 
 @slidebreak{Investigate}
 Just like a natural language, the Tic Tac Toe text can be parsed into n-grams and then the likelihood of each n-gram's appearance can be determined, so Soekia was able to apply the same algorithms used on our fairytale corpus to produce output.
@@ -333,9 +275,6 @@ Just like a natural language, the Tic Tac Toe text can be parsed into n-grams an
 @QandA{
 @Q{Can you think of any other artificial languages that Soekia might be able to process?}
 @A{Possible examples: chess moves, musical notation}
-
-@Q{What is required of an artificial language, in order for it to successfully undergo natural language processing?}
-@A{It must be broken up with spaces so that it can be interpreted as "words", even if it is not made up of actual words.}
 }
 
 @slidebreak{Investigate}
@@ -343,20 +282,33 @@ Just like a natural language, the Tic Tac Toe text can be parsed into n-grams an
 @lesson-instruction{
 - Follow the directions in the second section of @printable-exercise{what-makes-a-language.adoc} to access the "Music in ABC Notation" training corpus.
 - Complete the second section of @printable-exercise{what-makes-a-language.adoc}, "Thinking About Natural Language Processing." 
+- If you finish before we're ready to discuss as a class, explore Soekia's other collections.
 }
 
 @QandA{
-@Q{Does Natural Language Processing require natural language? Explain.}  
-@A{No, Natural Language Processing works on artificial languages, such as chess and music notation. As long as the language can be broken into "words", then the text can be processed just like a natural language. The very same algorithms can be applied to a wide variety of languages -- both natural and artificial.}
+@Q{You've just worked with three Soekia collections that don't actually use natural language. From your computer's point of view, these collection use "words" just like any other language. How do you think the computer identifies the words?}  
+@A{Chunks of text that are separated by spaces can be interpreted as "words", even if they are not actual words.}
 }
 
 === Synthesize
 @slidebreak{Synthesize}
 
 @QandA{
+@Q{What do you understand about text generation now that you didn't know before this unit?}
+
+@Q{How is the Soekia SLM for Tic Tac Toe moves similar to and different from the Soekia SLM for There was and Old Lady who Swallowed a Fly?}
+@A{Both composes are composed of characters from the keyboard.}
+@A{Both corpuses are split into "words" by spaces.}
+@A{Any English speaker can recognize the words in the folk song corpus. We had to make up a notation that Soekia could work with in order to generate Tic Tac Toe moves.}
+@A{It makes sense for song writers to keep writing for quite a while. It doesn't make sense for a tic tac toe game to continue after someone has already won or the board is full.}
+
 @Q{A student argues that ChatGPT -- which was built on the concept of language modeling -- is a reliably correct and credible source of information. How would you respond?}
 @A{The output that ChatGPT produces depends on the corpus on which it is trained.}
 @A{ChatGPT does not actually have any way of assessing for correctness and credibility; it simply produces one output after the next based on a model.}
 @A{The very same process that generates so-called "hallucinatory" text _also_ generates the "non-hallucinatory" text.}
 @A{The student arguing that ChatGPT is a reliable source of information needs to understand ChatGPT's output _sometimes_ happens to match reality... but sometimes it does not!}
 }
+
+== Additional Exercises
+
+- @opt-printable-exercise{famous-ai-disasters-not-about-text.adoc} 

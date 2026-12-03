@@ -9,6 +9,7 @@
 (require "defines.rkt")
 (require "common-defines.rkt")
 (require "function-directives.rkt")
+(require "inline-quiz.rkt")
 
 (provide
   preproc-adoc-file
@@ -75,6 +76,9 @@
 (define *external-links-port* #f)
 
 (define *first-level-section-titles* '())
+
+(define *current-section-title* #f)       ; title of the current == section
+(define *section-subsections-seen* '())   ; === subsections seen so far in it
 
 (define *natlang-glossary-list* '())
 
@@ -186,15 +190,6 @@
         '())))
 
 
-(define *assessments*
-  (let ([assessments-file (format "distribution/~a/lib/assessments.js" *natlang*)])
-    (if (file-exists? assessments-file)
-        (call-with-input-file assessments-file
-          (lambda (i)
-            (read i) (read i) (read i)
-            (read-json i)))
-        '())))
-
 (define *learning-objectives*
   (let ([learning-objectives-file (format "distribution/~a/lib/learningObjectives.js" *natlang*)])
     (if (file-exists? learning-objectives-file)
@@ -228,6 +223,10 @@
 (define *additional-exercises* '())
 (define *handout-exercise-links* '())
 (define *project-lessons* '())
+; The @ifpathway/@ifnotpathway conditions around the text being expanded,
+; innermost first, each a list (directive pathway ...). A project @lesson-link
+; inside any of them is saved along with them (see project-lesson-in-pathway?).
+(define *pathway-conditions* '())
 
 (define *images-hash-list* '())
 
@@ -256,6 +255,61 @@
 
 (define read-group (*make-read-group #:code (lambda z (apply code z))
                                      #:errmessage-file-context errmessage-file-context))
+
+;; Inline quiz directives (see inline-quiz.rkt) take a fixed number of
+;; {...} groups. read-group needs each group's "{" to come immediately; when
+;; one is missing it prints only a terse "Ill-formed metadata directive ...
+;; #\newline" and returns "", and the resulting empty group then trips a hard
+;; error that aborts the rest of the lesson (leaving e.g. .index-objectives.asc
+;; unwritten, so asciidoctor reports missing include files too). So peek for
+;; each "{" first, and if one is missing, say what the directive expects and
+;; which question it was, and return #f so the caller skips just that question.
+;;
+;; group-specs: list of (name . multiline?), in order.
+(define (quiz-snippet s)
+  (let ([s (string-trim (regexp-replace* #px"\\s+" s " "))])
+    (if (> (string-length s) 60) (string-append (substring s 0 60) "...") s)))
+
+(define (read-quiz-groups i directive group-specs)
+  (let loop ([specs group-specs] [acc '()])
+    (cond
+      [(null? specs) (reverse acc)]
+      [(eqv? (peek-char i) #\{)
+       (loop (cdr specs) (cons (read-group i directive #:multiline? (cdar specs)) acc))]
+      [else
+       (let ([n-expected (length group-specs)]
+             [n-found (length acc)]
+             [first-name (car (car group-specs))])
+         (warnmsg "~a: @~a expects ~a {...} groups, ~a, but found only ~a~a~a -- skipping it."
+                  (errmessage-context) directive n-expected
+                  (apply string-append (map (lambda (s) (format "{~a}" (car s))) group-specs))
+                  n-found
+                  (if (null? acc) "" (format ", the first being \"~a\"" (quiz-snippet (last acc))))
+                  (if (and (>= n-expected 2) (= n-found (sub1 n-expected))
+                           (not (string=? first-name "prompt")))
+                      (format ". If that first group is the prompt, add a leading {} for {~a}" first-name)
+                      "")))
+       #f])))
+
+;; Runs an inline-quiz.rkt handler, turning its errors (no option marked
+;; [x], malformed range, ...) into a warning that skips just this question,
+;; instead of an exception that aborts the rest of the lesson.
+(define (call-quiz-handler directive thunk)
+  (with-handlers ([exn:fail?
+                    (lambda (e)
+                      (let ([msg (regexp-replace #rx"^inline-quiz: " (exn-message e) "")])
+                        ; Some handler messages already lead with the directive
+                        ; name (@multiple-choice has no options); don't repeat it.
+                        (warnmsg "~a: ~a -- skipping it." (errmessage-context)
+                                 (if (regexp-match? #rx"^@" msg) msg (format "@~a: ~a" directive msg))))
+                      #f)])
+    (thunk)))
+
+;; label: a @quiz-label no question picked up, or #f.
+(define (warn-unused-quiz-label label)
+  (when label
+    (warnmsg "~a: @quiz-label{~a} isn't followed by a quiz question (@short-answer, @multiple-choice, @card-sort, @categorize or @quiz-json) -- ignoring it."
+             (errmessage-context) label)))
 
 (define (skip-1-newline-if-possible i o)
   (let loop ()
@@ -355,6 +409,24 @@
     (if (eof-object? c) #f
         (char=? c #\=))))
 
+(define *required-subsections* '("Overview" "Launch" "Investigate" "Synthesize"))
+
+(define (exempt-from-section-check?)
+  (let ([repodir-file (build-path *containing-directory* ".repodir.txt.kp")])
+    (and (file-exists? repodir-file)
+         (let ([repodir (string-trim (file->string repodir-file))])
+           (regexp-match? #rx"/Projects/|/Hour-of-Code/" repodir)))))
+
+(define (check-and-reset-section-subsections)
+  (when (and *lesson-plan* *current-section-title* (not (exempt-from-section-check?)))
+    (for-each (lambda (sub)
+                (unless (member sub *section-subsections-seen*)
+                  (warnmsg "~a: section \"~a\" missing === ~a"
+                          (errmessage-context) *current-section-title* sub)))
+              *required-subsections*))
+  (set! *current-section-title* #f)
+  (set! *section-subsections-seen* '()))
+
 (define (display-section-markup i o)
   (let ([section-level
           (let loop ([section-level 0])
@@ -367,14 +439,29 @@
       (set! *additional-exercises-explicit?* #t))
     (when (and *lesson-plan* (= section-level 1))
       (let ([section-title (string-trim (regexp-replace "@duration{(.*)}" title "(\\1)"))])
-        (set! *first-level-section-titles* (cons section-title *first-level-section-titles*))))
-    (fprintf o "[.lesson-section-~a~a]~n" section-level
-      (if *additional-exercises-explicit?* ".notselfguided" ""))
-    (for ([i section-level])
-      (display #\= o))
-    (display "= " o)
-    (expand-directives:string->port title o)
-    (newline o)))
+        (set! *first-level-section-titles* (cons section-title *first-level-section-titles*))
+        ; check previous == section's subsections, then start tracking new one
+        (check-and-reset-section-subsections)
+        (unless (regexp-match #rx"Additional Exercises" title)
+          (set! *current-section-title* section-title))))
+    (when (and *lesson-plan* (= section-level 2))
+      (set! *section-subsections-seen*
+        (cons (string-trim title) *section-subsections-seen*)))
+    (let ([optional? (and (= section-level 1) *optional-flag?*)])
+      (when (= section-level 1) (set! *optional-flag?* #f))
+      (fprintf o "[.lesson-section-~a~a~a]~n" section-level
+        (if *additional-exercises-explicit?* ".notselfguided" "")
+        (if optional? ".optsection" ""))
+      (for ([i section-level])
+        (display #\= o))
+      (display "= " o)
+      ; An @opt-section heading is labelled in the generated adoc itself (so it
+      ; carries through to the HTML); the per-language string lives in
+      ; defines.rkt. Only what is *printed* changes -- the section titles
+      ; tracked above for lesson-plan validation stay as authored.
+      (when optional? (display natlang:optional-prefix o))
+      (expand-directives:string->port title o)
+      (newline o))))
 
 (define (display-error-output s o)
   (display (enclose-tag "span" ""
@@ -612,7 +699,7 @@
                     (set! existent-file? #t)
                     (when (and existent-file? (equal? link-type "printable-exercise")
                                (not lesson-dir)
-                               (not (member snippet *workbook-pages*)))
+                               (not (member (path->string (path-replace-extension snippet "")) *workbook-pages*)))
                       (set! non-workbook-page? #t)
                       (set! existent-file? #f))
                     (set! g-in-pages (path-replace-extension g-in-pages ".html"))
@@ -657,8 +744,7 @@
                             (member link-type '("printable-exercise" "opt-printable-exercise" "handout")))
                         ", window=\"&#x5f;blank\"" ""))])
       (when *lesson-plan*
-        (cond [(or (equal? link-type "opt-printable-exercise")
-                   (and (equal? link-type "printable-exercise") *optional-flag?*))
+        (cond [(equal? link-type "opt-printable-exercise")
                (let ([styled-link-output (string-append "[.Optional.PrintableExercise]##"
                                            materials-link-output "##")])
                  (unless (member styled-link-output *opt-printable-exercise-links*)
@@ -776,6 +862,10 @@
     images-hash
     ))
 
+; True while expanding inline quiz text (see inline-quiz.rkt), where an
+; image's lesson-images.json description could give away an answer.
+(define *quiz-text?* (make-parameter #f))
+
 (define (make-image img width #:text [author-supplied-text #f] #:centered? [centered? #f])
   ; (printf "doing make-image ~s ~s\n" img width)
   (let* ([img-qn (build-path *containing-directory* img)]
@@ -786,13 +876,28 @@
       (unless images-hash
         (set! images-hash (read-image-json-files-in image-dir)))
 
-      (unless (or *narrative* *target-pathway* *teacher-resources*)
+      ; lib/images/ holds shared UI assets (icons, etc.) that other files depend
+      ; on by their literal name -- e.g. core.less's url(images/quizLinkIcon.png).
+      ; Anonymizing is for lesson/teacher content whose filename might give away
+      ; an answer; renaming a shared asset here would silently break every other
+      ; reference to it instead.
+      ;
+      ; A course page's images keep their names, since its own references to
+      ; them aren't anonymized. But a quiz on a course page needs its images
+      ; anonymized as much as a lesson's quiz does, so those are copied (not
+      ; renamed) to the anonymized name, which leaves the original for the page.
+      (unless (or (and (or *narrative* *target-pathway* *teacher-resources*)
+                       (not (*quiz-text?*)))
+                  (regexp-match? #rx"/lib/images/" (path->string img-qn)))
         (let* ([img-anonymized (anonymize-filename img)]
-               [img-anonymized-qn (build-path *containing-directory* img-anonymized)])
+               [img-anonymized-qn (build-path *containing-directory* img-anonymized)]
+               [rename? (not (or *narrative* *target-pathway* *teacher-resources*))])
           (set! img img-anonymized)
           (unless (file-exists? img-anonymized-qn)
             (cond [(file-exists? img-qn)
-                   (rename-file-or-directory img-qn img-anonymized-qn #t)]
+                   (if rename?
+                       (rename-file-or-directory img-qn img-anonymized-qn #t)
+                       (copy-file img-qn img-anonymized-qn #t))]
                   [(authoring-resource?) #f]
                   [else (warnmsg "~a: Image file ~a not found"
                                 (errmessage-context) img-qn)]))))
@@ -824,7 +929,18 @@
                    (warnmsg "Image ~a missing metadata in ~a/lesson-images.json"
                            img-qn image-dir)])))
 
+        ; In a quiz, use the image's quiz-description instead, if any --
+        ; written so as not to give away the answer -- else no alt text.
+        (when (*quiz-text?*)
+          (set! image-description
+            (if image-attribs (hash-ref image-attribs 'quiz-description "") "")))
+
         (when author-supplied-text (set! image-description author-supplied-text))
+
+        (when (regexp-match #rx"`" image-description)
+          (printf "WARNING**: Image ~a in ~a/lesson-images.json uses backticks in description -- replace with single quotes\n"
+                  img-qn image-dir)
+          (set! image-description (regexp-replace* #rx"`" image-description "'")))
 
         (let* ([text (clean-up-image-text image-description)]
                [width-arg (unquote-string width)]
@@ -835,7 +951,9 @@
                                width-arg
                                ", "
                                height-arg
-                               (if (string=? text "") ""
+                               ; No tooltip in a quiz, where hovering
+                               ; shouldn't hint at anything.
+                               (if (or (string=? text "") (*quiz-text?*)) ""
                                    (format ", title=~s" text-wo-url)))]
                [adoc-img
                  (cond [*lesson-subdir*
@@ -927,10 +1045,9 @@
           (warnmsg "~a: @dist-link: Missing file ~a" (errmessage-context) f)))
       (when (and (or (not link-text) (string=? link-text "")) page-title)
         (set! link-text page-title))
-      (let ([link-output (format "link:~apass:[~a][~a~a]"
+      (let ([link-output (format "link:~apass:[~a][~a, window=\"&#x5f;blank\"]"
                                  "{fromlangroot}"
-                                 f link-text
-                                 (if *lesson-plan* ", window=\"&#x5f;blank\"" ""))])
+                                 f link-text)])
         link-output))))
 
 (define (make-lesson-link f link-text)
@@ -1015,10 +1132,14 @@
         (set! link-text page-title))
       (when (path? f) (set! f (path->string f)))
       (when project-lesson?
-        (unless (member f *project-lessons*)
-          (set! *project-lessons*
-            (cons (regexp-replace "distribution/[^/]+/lessons/" dir "")
-                  *project-lessons*))))
+        ; Saved as just the project's name, or, inside @ifpathway/@ifnotpathway,
+        ; as (name condition ...), so that only the courses the conditions allow
+        ; list it (see #2953).
+        (let* ([name (regexp-replace "distribution/[^/]+/lessons/" dir "")]
+               [entry (if (null? *pathway-conditions*) name
+                          (cons name (reverse *pathway-conditions*)))])
+          (unless (member entry *project-lessons*)
+            (set! *project-lessons* (cons entry *project-lessons*)))))
       (let ([link-output
 
               (format "link:{fromlangroot}pass:[~a~a][~a~a]"
@@ -1110,9 +1231,7 @@
                      (set! *online-exercise-links*
                        (cons (cons g styled-link-output) *online-exercise-links*)))))
 
-               (when (or (equal? link-type "opt-online-exercise")
-                         (and (equal? link-type "online-exercise")
-                              *optional-flag?*))
+               (when (equal? link-type "opt-online-exercise")
                  (let ([styled-link-output (string-append "[.Optional.OnlineExercise]##"
                                              link-output "##")])
                    (unless (assoc g *opt-online-exercise-links*)
@@ -1291,14 +1410,30 @@
                             (call-with-input-file link-desc-file port->string)
                             project-lesson)])
         (set! link-text (regexp-replace "Project: " link-text ""))
-        (fprintf o "\n* link:~apass:[~a][~a]: ~a"
+        (fprintf o "\n* link:~apass:[lessons/~a/index.shtml][~a]: ~a"
                  "{fromlangroot}"
                  project-lesson link-text link-desc)))
     (display "\n\n" o)))
 
+(define (project-lesson-name pl)
+  (if (pair? pl) (first pl) pl))
+
+; Whether course `pathway` lists project lesson pl, an entry of *project-lessons*:
+; always, if pl's @lesson-link wasn't inside any @ifpathway/@ifnotpathway;
+; otherwise only if `pathway` meets every condition around it -- the same test
+; lib/page-render.js uses to show or hide the text itself.
+(define (project-lesson-in-pathway? pl pathway)
+  (or (string? pl)
+      (for/and ([c (rest pl)])
+        (let ([named? (and (member pathway (rest c)) #t)])
+          (if (string=? (first c) "ifpathway") named? (not named?))))))
+
 (define (link-to-project-lessons-in-lesson-plan o)
   ; (printf "doing link-to-project-lessons-in-lesson-plan\n")
-  (let ([project-lessons (reverse *project-lessons*)])
+  ; A lesson plan isn't built for any one course, so it lists only the projects
+  ; whose links aren't inside @ifpathway/@ifnotpathway. (No lesson uses
+  ; @project-list today.)
+  (let ([project-lessons (filter string? (reverse *project-lessons*))])
     (link-to-project-lessons-short-form "Lesson" project-lessons o)))
 
 (define (link-to-project-lessons-in-pathway o)
@@ -1316,7 +1451,11 @@
           (let ([lesson-project-lessons (call-with-input-file lesson-pl-file read)])
             (set! project-lessons
               (append project-lessons lesson-project-lessons))))))
-    (set! project-lessons (remove-duplicates project-lessons))
+    (set! project-lessons
+      (remove-duplicates
+        (map project-lesson-name
+             (filter (lambda (pl) (project-lesson-in-pathway? pl *target-pathway*))
+                     project-lessons))))
     ((if *teacher-resources*
          link-to-project-lessons-long-form
          link-to-project-lessons-short-form)
@@ -1486,6 +1625,8 @@
   (set! *natlang* (string->symbol (getenv "NATLANG")))
   (set! *optional-flag?* #f)
   (set! *first-level-section-titles* '())
+  (set! *current-section-title* #f)
+  (set! *section-subsections-seen* '())
   (set! *possibly-invalid-page?* #f)
   (set! *definitions* '())
   (set! *local-scheme-definitions* '())
@@ -1515,7 +1656,8 @@
       (unless (file-exists? workbook-pages-ls-file)
         (error 'ERROR "File ~a not found" workbook-pages-ls-file))
       (set! *workbook-pages*
-        (read-data-file workbook-pages-ls-file #:mode 'files))))
+        (map (lambda (p) (path->string (path-replace-extension p "")))
+             (read-data-file workbook-pages-ls-file #:mode 'files)))))
 
   (set! *in-file* (build-path *containing-directory* in-file))
 
@@ -1570,6 +1712,20 @@
 (define *out-file* #f)
 (define *supplemental-materials-needed?* #f)
 (define *additional-exercises-explicit?* #f)
+
+; Peeks (without consuming) whether the current position -- right after a
+; heading's leading '=' -- is followed, once the rest of this heading line
+; ends, by an immediate @slideonlybreak. @slideonlybreak never starts a new
+; self-guided piece on its own (only @slidebreak/@selfguidedbreak do), so an
+; author using it right after a heading -- in place of @slidebreak -- is
+; already a clear enough signal that this heading shouldn't end the current
+; self-guided page either. No separate role or directive is needed for that;
+; the heading just needs to skip its own stop-self-guided-break in this case.
+(define (heading-followed-by-slideonlybreak? i)
+  (let ([peeked (peek-string 500 0 i)])
+    (and (string? peeked)
+         (regexp-match #px"^[^\n]*\n(?:[ \t]*\n)*@slideonlybreak\\b" peeked)
+         #t)))
 
 (define *uses-codemirror?* #f)
 (define *uses-mathjax?* #f)
@@ -1713,7 +1869,11 @@
                                       (warnmsg "Item ~s not found in glossary"
                                               arg)]))]
                            [(string=? directive "lesson-prereqs")
-                            (add-lesson-prereqs (read-commaed-group i directive read-group))]
+                            (let* ([raw (read-group i directive)]
+                                   [expanded (string-trim (expand-directives:string->string raw))]
+                                   [elts (read-commaed-elts expanded directive)]
+                                   )
+                              (add-lesson-prereqs elts))]
                            [(string=? directive "keywords")
                             (add-lesson-keywords (read-commaed-group i directive read-group))]
                            [(string=? directive "proglang")
@@ -1923,13 +2083,17 @@
                               (unless (char=? (ignorespaces-peek-char i) #\{)
                                 (warnmsg "~a: @fitb{~a} requires second arg"
                                        (errmessage-context) width))
-                              (if (string=? width "")
-                                (display-begin-span
-                                  ".fitb.stretch" o)
-                                (display-begin-span
-                                  ".fitb" o #:attribs (format "style=\"width: ~a\"" width))))]
+                              (let* ([text (read-group i directive)]
+                                     [expanded-text (expand-directives:string->string text #:enclosing-directive directive)])
+                                (display
+                                  (string-append
+                                    (if (string=? width "")
+                                        (create-begin-tag "span" ".fitb.stretch")
+                                        (create-begin-tag "span" ".fitb" #:attribs (format "style=\"width: ~a\"" width)))
+                                    (fitb-solution-wrap expanded-text)
+                                    (create-end-tag "span"))
+                                  o)))]
                            [(string=? directive "fitbruby")
-                            ;FIXME: text should be processed, see fitb above
                             (let* ([width (read-group i directive)]
                                    [text (read-group i directive)]
                                    [ruby (read-group i directive)])
@@ -1940,7 +2104,8 @@
                                       (create-begin-tag "span" ".fitbruby" #:attribs
                                                         (format "style=\"width: ~a\"" width)))
                                   (string-append
-                                    (expand-directives:string->string text #:enclosing-directive directive)
+                                    (fitb-solution-wrap
+                                      (expand-directives:string->string text #:enclosing-directive directive))
                                     (create-begin-tag "span" ".ruby")
                                     (expand-directives:string->string ruby #:enclosing-directive directive)
                                     (create-end-tag "span"))
@@ -1959,6 +2124,9 @@
                                           "\n--\n\n")]
                                       [else (enclose-span
                                              ".teacherNote" converted-text)]) o))]
+                           [(string=? directive "ifnotlessonplan")
+                            (let ([text (read-group i directive #:multiline? #t)])
+                              (display-openblock ".ifnotlessonplan" text directive o))]
                            [(string=? directive "indented")
                             (let ([text (read-group i directive #:multiline? #t)])
                               (display-openblock ".indentedpara" text directive o))]
@@ -1970,11 +2138,14 @@
                                     [else (set! possible-beginning-of-line?
                                             (skip-1-newline-if-possible i o))]))]
 
-                           [(string=? directive "ifsoln")
+                           [(member directive '("ifsoln" "ifsoln-match"))
                             (let ([text (read-group i directive #:multiline? #t)])
                               (cond [*solutions-mode?*
                                       (let* ([contains-nl? (regexp-match "^ *\n" text)]
                                              [converted-text (expand-directives:string->string text #:enclosing-directive directive)])
+                                        (when (regexp-match "ifsoln-match" directive)
+                                          (set! converted-text
+                                            (string-append " → " converted-text)))
                                         (display
                                           (cond [contains-nl?
                                                   (string-append
@@ -2026,22 +2197,37 @@
                                       [else
                                         (enclose-span (format ".~a" class-name)
                                           converted-text)]) o))]
-                           [(or (string=? directive "ifpathway")
-                                (string=? directive "ifnotpathway"))
-                            (let ([pathways (read-commaed-group i directive read-group)]
-                                  [pfx (if (string=? directive "ifpathway") ".pathway-"
-                                           ".notpathway-")])
-                              (display-begin-span
-                                (apply string-append
-                                  (map (lambda (p) (string-append pfx (string-trim p)))
-                                       pathways)) o))]
+                           [(member directive '("ifpathway" "ifnotpathway"))
+                            (let* ([pathways (read-commaed-group i directive read-group)]
+                                   [text (read-group i directive #:multiline? #t)]
+                                   [pfx (if (string=? directive "ifpathway") ".pathway-"
+                                            ".notpathway-")]
+                                   [classes (apply string-append
+                                              (map (lambda (p) (string-append pfx (string-trim p)))
+                                                   pathways))]
+                                   [contains-nl? (regexp-match "^ *\n" text)]
+                                   [converted-text (let ([saved *pathway-conditions*])
+                                                     (set! *pathway-conditions*
+                                                       (cons (cons directive (map string-trim pathways))
+                                                             saved))
+                                                     (let ([result (expand-directives:string->string
+                                                                     text #:enclosing-directive directive)])
+                                                       (set! *pathway-conditions* saved)
+                                                       result))])
+                              (display
+                                (if contains-nl?
+                                  (format "\n\n[.actually-openblock~a]\n====\n~a\n====\n"
+                                    classes converted-text)
+                                  (enclose-span classes converted-text))
+                                o))]
                            [(string=? directive "funname")
                             (fprintf o "`~a`" (get-function-name))]
                            [(member directive '("slidebreak" "slideonlybreak" "selfguidedbreak"))
                             (unless *lesson-plan*
                               (error 'ERROR "~a (~a) valid only in lesson plan"
                                      directive (errmessage-file-context)))
-                            (when (member directive '("slidebreak" "selfguidedbreak"))
+                            (when (and (member directive '("slidebreak" "selfguidedbreak"))
+                                       (not *additional-exercises-explicit?*))
                               (start-self-guided-break o))
                             ; (display (html-comment (format "slidenum ~a" *self-guided-counter*)) o)
                             (when (member directive '("slidebreak" "slideonlybreak"))
@@ -2053,6 +2239,18 @@
                                        (read-group i directive)]
                                       [else (warnmsg "~a: Invalid ~a" directive
                                               (errmessage-context))])))]
+                           [(string=? directive "selfguidedpanebreak")
+                            ; Unlike selfguidedbreak, this does NOT start a new
+                            ; self-guided page -- it just marks that whatever
+                            ; comes next (until the current page ends, or
+                            ; another such break) belongs in the right pane
+                            ; instead of the left one. do-postproc.lua's
+                            ; extract_self_guided routes lines accordingly;
+                            ; slides are untouched (no .slidebreak span here).
+                            (unless *lesson-plan*
+                              (error 'ERROR "~a (~a) valid only in lesson plan"
+                                     directive (errmessage-file-context)))
+                            (display (html-comment "start_self_guided_panetext") o)]
                            [(member directive '("editorconfig" "imageconfig" "videoconfig"))
                             (unless *lesson-plan*
                               (error 'ERROR
@@ -2065,6 +2263,120 @@
                                   [("editorconfig") (format "editorCode: ~a\n" text)]
                                   [("imageconfig") (format "imageConfig: ~s\n" (path->string (anonymize-filename text)))]
                                   [("videoconfig") (format "videoConfig: ~s\n" text)])))]
+                           ; Inline quiz directives (see #2888). These are
+                           ; purely side-effecting -- they collect into
+                           ; inline-quiz.rkt's running question list (or, for
+                           ; checkpoint/@assessment, flush it to a quiz,
+                           ; written to quiz.json at the end of the lesson)
+                           ; and emit nothing into the lesson's own HTML
+                           ; output. read-group does not expand nested
+                           ; directives, so multiline? is set wherever a
+                           ; group's content (a checkbox or term/item list,
+                           ; or raw JSON) depends on its own newlines to
+                           ; parse correctly; inline-quiz.rkt then expands
+                           ; each piece of quiz text with
+                           ; expand-directives:string->string, and converts
+                           ; it to HTML with Asciidoctor.
+                           ;
+                           ; @quiz-label{...} labels the quiz question that
+                           ; follows it (its "label" field, used by results
+                           ; reports). A label no question picks up is warned
+                           ; about: here, if another @quiz-label displaces it;
+                           ; below, at @checkpoint/@assessment and the end of
+                           ; the page.
+                           ;
+                           ; All of these work in a lesson plan or a course's
+                           ; narrative page (its index.adoc), whose quizzes go
+                           ; in the course's own assessments/ folder.
+                           [(string=? directive "quiz-label")
+                            (unless (or *lesson-plan* *narrative*)
+                              (error 'ERROR "~a (~a) valid only in a lesson plan or a course's narrative page"
+                                     directive (errmessage-file-context)))
+                            (warn-unused-quiz-label
+                              (set-pending-quiz-label! (read-group i directive)))]
+                           [(member directive '("short-answer"
+                                                 "multiple-choice"
+                                                 "card-sort"
+                                                 "categorize"
+                                                 "quiz-json"
+                                                 "checkpoint" "assessment"
+                                                 "course-checkpoint" "course-assessment"))
+                            (unless (or *lesson-plan* *narrative*)
+                              (error 'ERROR "~a (~a) valid only in a lesson plan or a course's narrative page"
+                                     directive (errmessage-file-context)))
+                            (when (and (member directive '("course-checkpoint" "course-assessment"))
+                                       (not *narrative*))
+                              (error 'ERROR "~a (~a) valid only in a course's narrative page; a lesson plan uses @~a"
+                                     directive (errmessage-file-context)
+                                     (substring directive (string-length "course-"))))
+                            (let* ([specs
+                                     (case directive
+                                       ; Prompts keep their line breaks, so AsciiDoc
+                                       ; line-oriented markup in them (a " +" hard
+                                       ; line break, say) still works.
+                                       [("short-answer") '(("required" . #f) ("numeric-range" . #f)
+                                                           ("prompt" . #t) ("answer" . #f))]
+                                       [("multiple-choice") '(("order-mode" . #f) ("prompt" . #t)
+                                                              ("options" . #t))]
+                                       [("card-sort") '(("ordered" . #f) ("prompt" . #t) ("cards" . #t))]
+                                       [("categorize") '(("prompt" . #t) ("groups" . #t))]
+                                       [("quiz-json") '(("json" . #t))]
+                                       [("checkpoint" "assessment") '(("title" . #f))]
+                                       [("course-checkpoint" "course-assessment")
+                                        '(("title" . #f) ("folder" . #f))])]
+                                   [groups (read-quiz-groups i directive specs)]
+                                   [handler
+                                     (case directive
+                                       [("short-answer") handle-shortAnswer!]
+                                       [("multiple-choice") handle-multipleChoice!]
+                                       [("card-sort") handle-cardSort!]
+                                       [("categorize") handle-categorize!]
+                                       [("quiz-json") handle-quizJSON!]
+                                       [("checkpoint")
+                                        (lambda (t) (handle-checkpoint! *containing-directory* t))]
+                                       [("assessment")
+                                        (lambda (t) (handle-cumulative-assessment! *containing-directory* t))]
+                                       [("course-checkpoint")
+                                        (lambda (t f) (handle-course-checkpoint! *containing-directory* t f))]
+                                       [("course-assessment")
+                                        (lambda (t f) (handle-course-assessment! *containing-directory* t f))])]
+                                   [checkpoint? (member directive '("checkpoint" "assessment"
+                                                                    "course-checkpoint" "course-assessment"))]
+                                   [_unused-label (when checkpoint?
+                                        (warn-unused-quiz-label (take-pending-quiz-label!)))]
+                                   [result (and groups
+                                                (call-quiz-handler directive
+                                                  (lambda () (apply handler groups))))])
+                              ; A question that was skipped (and already warned
+                              ; about) leaves its label behind -- drop it rather
+                              ; than let it land on the next question.
+                              (unless checkpoint? (take-pending-quiz-label!))
+                              ; checkpoint/assessment return (list slug title duplicate?)
+                              ; for the assessments/ folder they wrote. Register it, so
+                              ; it shows up in the lesson's Assessments list (which the
+                              ; backlink below jumps to), a later @old-assessment can
+                              ; refer back to it, and store-assessments doesn't flag it.
+                              ; Skip both if the call itself was skipped. A duplicate
+                              ; (an earlier one in this lesson already wrote that folder)
+                              ; was kept rather than overwritten -- say so.
+                              (when (and result checkpoint?)
+                                (let ([slug (first result)] [title (second result)])
+                                  (when (third result)
+                                    (warnmsg "~a: @~a \"~a\" would write assessments/~a/, which an earlier checkpoint or assessment on this page already wrote -- keeping the earlier one; give this one a distinct ~a.~a"
+                                             (errmessage-context) directive title slug
+                                             (if (regexp-match? #rx"^course-" directive) "folder" "title")
+                                             (if (member directive '("checkpoint" "course-checkpoint"))
+                                                 " (Its questions still count toward a later cumulative assessment.)"
+                                                 "")))
+                                  (unless (assoc slug *assessments-met*)
+                                    (set! *assessments-met*
+                                      (cons (cons slug title) *assessments-met*)))
+                                  ; A course page has no Assessments list for the
+                                  ; backlink to jump to (and graph-pages.js only
+                                  ; turns quiz links into teacher link boxes on
+                                  ; lesson pages), so there it shows nothing.
+                                  (when *lesson-plan*
+                                    (fprintf o "pass:[<a href=\"#assessments-anchor\" class=\"assessment-backlink\">&#x2B06;&#xFE0F; ~a</a>]" title)))))]
                            [(string=? directive "Bootstrap")
                             (fprintf o "https://www.bootstrapworld.org/[Bootstrap]")]
                            [(hash-ref *simple-directives* (string->symbol directive) #f)
@@ -2106,6 +2418,8 @@
                               (set! *optional-flag?* #t)
                               (display-openblock ".optpara" text  directive o)
                               (set! *optional-flag?* old-optional-flag?))]
+                           [(string=? directive "opt-section")
+                            (set! *optional-flag?* #t)]
                           [(or (string=? directive "starter-file")
                                (string=? directive "opt-starter-file"))
                             (let* ([lbl+text (read-commaed-group i directive read-group)]
@@ -2152,34 +2466,49 @@
                                                                       raw-url)]
                                                                   [else raw-url])]
                                                        [link-output
-                                                         (if use-pyret-prefix?
-                                                           ; Raw HTML so we can add data-starter-file-url for
-                                                           ; the self-guided app to intercept and load inline
+                                                         (if (string-prefix? url "http")
                                                            (format
-                                                             "pass:[<a href=\"~a\" target=\"_blank\" data-starter-file-url=\"~a\">~a</a>]"
-                                                             url raw-url title)
+                                                             "link:pass:[~a][~a~a, role=starterFileLink]"
+                                                             url title ", window=\"&#x5f;blank\"")
                                                            (format
-                                                             "link:pass:[~a][~a~a]"
+                                                             "link:{fromlangroot}pass:[~a][~a~a, role=starterFileLink]"
                                                              url title ", window=\"&#x5f;blank\""))])
                                                   (display link-output o))]))]))]
                           [(string=? directive "assessments")
+                           ;; Empty placeholder that populateQuizLinks() (graph-pages.js)
+                           ;; fills in with a login prompt when the viewer isn't logged
+                           ;; in. Must exist in the markup even when the reader is
+                           ;; logged in / JS hasn't run yet, since the JS looks it up
+                           ;; by class rather than creating it. The id is also the jump
+                           ;; target for inline @old-assessment{} back-links elsewhere in
+                           ;; the lesson body -- see the "old-assessment" directive below.
+                           (fprintf o "\n++++\n<p id=\"assessments-anchor\" class=\"AssessmentDirections\"></p>\n++++\n")
                            (fprintf o "\ninclude::~a/{cachedir}.index-assessments.asc[]\n" *containing-directory*)]
-                          [(string=? directive "assessment")
+                          [(string=? directive "old-assessment")
+                           ;; Refers back to a quiz an earlier @checkpoint or
+                           ;; @assessment in this lesson wrote, by its folder name
+                           ;; (its title's slug).
                            (let* ([args (read-commaed-group i directive read-group)]
                                   [lbl (first args)]
                                   [text (string-join (rest args) ", ")]
-                                  [dir (build-path *containing-directory* "assessments" lbl)])
-                             (when (string=? text "")
-                               (warnmsg "~a: assessment ~a missing second argument"
-                                       (errmessage-context) lbl))
-                             (unless (directory-exists?
-                                       (build-path *containing-directory* "assessments" lbl))
-                               (warnmsg "~a uses ~a with nonexistent directory ~a"
-                                       (errmessage-context) directive lbl))
-                             (unless (assoc lbl *assessments-met*)
-                                 (set! *assessments-met*
-                                   (cons (cons lbl text) *assessments-met*)))
-                             (fprintf o "link:pass:[assessments/~a/index.html][~a, role=quiz]" lbl text))]
+                                  [registered (assoc lbl *assessments-met*)]
+                                  ;; If no text given, use the quiz's title
+                                  [text (cond
+                                          [(not (string=? text "")) text]
+                                          [registered (cdr registered)]
+                                          [else lbl])])
+                             (unless registered
+                               (warnmsg "~a: @old-assessment{~a} doesn't name a quiz written by an earlier @checkpoint or @assessment in this lesson"
+                                        (errmessage-context) lbl))
+                             ;; Inline @old-assessment{} uses don't duplicate the real,
+                             ;; JS-guarded a.quiz link (that lives once in the intro
+                             ;; table's materials list -- see @assessments /
+                             ;; store-assessments). Instead they link back up to the
+                             ;; #assessments-anchor id that directive emits, so a
+                             ;; reader who meets @old-assessment{} mid-lesson can jump to
+                             ;; the actual link. The up-arrow flags that this jumps up
+                             ;; the page rather than away from it.
+                             (fprintf o "pass:[<a href=\"#assessments\" class=\"assessment-backlink\">&#x2B06;&#xFE0F; ~a</a>]" text))]
                           [(string=? directive "citation")
                            (let* ([args (read-commaed-group i directive read-group)]
                                   [args-len (length args)]
@@ -2303,7 +2632,7 @@
                    (when (span-stack-present?)
                      (warnmsg "~a: Header can't be inside span"
                              (errmessage-context)))
-                   (when *lesson-plan*
+                   (when (and *lesson-plan* (not (heading-followed-by-slideonlybreak? i)))
                      (stop-self-guided-break o))
                    (cond [*title-reached?*
                            (cond [*first-subsection-reached?* #f]
@@ -2362,6 +2691,12 @@
         (expand-directives i o)
         (set! *enclosing-directive* old-enclosing-directive)))))
 
+; Inline quiz text is AsciiDoc like the rest of the lesson, directives and all.
+(set-quiz-text-expander!
+  (lambda (s)
+    (parameterize ([*quiz-text?* #t])
+      (expand-directives:string->string s))))
+
 (define (preproc-adoc-file in-file
                            #:all-pathway-lessons [all-pathway-lessons #f]
                            #:containing-directory [containing-directory ""]
@@ -2404,6 +2739,7 @@
       (set! *title-reached?* #f)
       (set! *supplemental-materials-needed?* #f)
       (set! *additional-exercises-explicit?* #f)
+      (reset-inline-quiz-state!)
       (set! *uses-codemirror?* #f)
       (set! *uses-mathjax?* #f)
       (set! *needs-objectives?* #f)
@@ -2428,6 +2764,10 @@
               (fprintf o "ifndef::fromlangroot[:fromlangroot: ~a]\n\n" *dist-root-dir*)
 
               (expand-directives i o)
+
+              (when (or *lesson-plan* *narrative*)
+                (warn-unused-quiz-label (take-pending-quiz-label!))
+                (write-inline-quizzes! *dist-root-dir*))
 
               (when (and *lesson-plan* (not *additional-exercises-explicit?*)
                          (or (pair? *opt-printable-exercise-links*) (pair? *opt-online-exercise-links*)))
@@ -2571,11 +2911,33 @@
                    (not *supplemental-materials-needed?*))
           (warnmsg "~a: @opt-material-links missing" (errmessage-context)))
 
+        (when (and *supplemental-materials-needed?*
+                   (not (pair? *opt-starter-files-used*))
+                   (not (pair? *opt-online-exercise-links*))
+                   (not (pair? *opt-printable-exercise-links*)))
+          (warnmsg "~a: @opt-material-links present but no optional materials found" (errmessage-context)))
+
+        (let ([referenced-pages
+               (map (lambda (e)
+                      (path->string
+                        (path-replace-extension
+                          (file-name-from-path (first e)) "")))
+                    *exercises-done*)])
+          (for-each (lambda (wp)
+                      (unless (or (regexp-match? #rx"^notes-" wp)
+                                  (member wp referenced-pages))
+                        (warnmsg "~a: workbook page ~a not referenced in lesson plan"
+                                (errmessage-context) wp)))
+                    *workbook-pages*))
+
         (for-each (lambda (sf)
                     (unless (member sf *starter-files-used-outside-preparation*)
                       (warnmsg "~a: starter file ~s mentioned in @preparation but not used"
                               (errmessage-context) sf)))
                   *starter-files-used-in-preparation*)
+
+        ; check the last == section's subsections
+        (check-and-reset-section-subsections)
 
         )
 
@@ -2674,9 +3036,22 @@
     (lambda (o)
       (unless (null? *assessments-met*)
         (for ([asst (reverse *assessments-met*)])
-          (fprintf o "- link:pass:[assessments/~a/index.html][~a, role=quiz]\n"
-                   (car asst) (cdr asst)))))
-    #:exists 'replace))
+          (let ([escaped-text (regexp-replace* #rx"," (cdr asst) "\\&#x2c;")])
+            (fprintf o "- link:pass:[assessments/~a/index.html][~a, role=quiz]\n"
+                     (car asst) escaped-text)))))
+    #:exists 'replace)
+  ;; Warn about assessments/ folders this lesson's @checkpoints and @assessments
+  ;; didn't write: a hand-written quiz (no longer supported), or one left over
+  ;; from an earlier build
+  (let ([adir (build-path *containing-directory* "assessments")])
+    (when (directory-exists? adir)
+      (for ([entry (directory-list adir)])
+        (let ([lbl (path->string entry)])
+          (when (and (not (regexp-match #rx"^\\." lbl))
+                     (directory-exists? (build-path adir entry)))
+            (unless (assoc lbl *assessments-met*)
+              (warnmsg "~a: assessments/~a/ isn't written by any @checkpoint or @assessment in this lesson -- hand-written quizzes are no longer supported, so write it inline (see README-mdquiz.adoc), or delete it if it's left over"
+                       (errmessage-context) lbl))))))))
 
 (define (store-objectives)
   (call-with-output-file
@@ -2900,7 +3275,8 @@
                        ;(printf "answer frag found: ~s\n" e)
                        (if *solutions-mode?*
                            (enclose-span (format ".fitb~a" fill-len)
-                             (sexp->arith e #:pyret pyret #:wrap wrap #:parens parens #:tex tex))
+                             (fitb-solution-wrap
+                               (sexp->arith e #:pyret pyret #:wrap wrap #:parens parens #:tex tex)))
                            (enclose-span (format ".fitb~a" fill-len)
                              "{nbsp}"
                              ;(symbol->string *hole-symbol*)
@@ -3130,7 +3506,14 @@
                              (if wescheme
                                  (format ".fitb~a" fill-len)
                                  (format ".studentBlockAnswerFilled~a" fill-len))
-                             (sexp->block e #:pyret pyret #:wescheme wescheme))
+                             ; Only the wescheme (.fitb*) branch needs the
+                             ; .solution wrapper -- .studentBlockAnswerFilled*
+                             ; is a circleevalsexp-only class that doesn't use
+                             ; the fitb flex/line-height box model
+                             ; fitb-solution-wrap's reset targets.
+                             (if wescheme
+                                 (fitb-solution-wrap (sexp->block e #:pyret pyret #:wescheme wescheme))
+                                 (sexp->block e #:pyret pyret #:wescheme wescheme)))
                            (enclose-span
                              (if wescheme
                                  (format ".value.wescheme-symbol.fitb~a" fill-len)
@@ -3234,10 +3617,15 @@
                       ; [type-w (string-length type)]
                       ; [w (+ 0 (max name-w type-w))]
                       )
-                 (string-append (create-begin-tag "span" ".fitbruby"
+                 ; The .contract-type marker lets core.less un-italicize
+                 ; this .solution specifically -- .solution is normally
+                 ; italicized for graded answers, but a contract's type
+                 ; name is a display-only label, not an answer, and wasn't
+                 ; italic before the fitb-solution-wrap fix below.
+                 (string-append (create-begin-tag "span" ".fitbruby.contract-type"
                                                   ; #:attribs (format "style=\"width: ~aem\"" w)
                                                   )
-                   type
+                   (fitb-solution-wrap type)
                    (create-begin-tag "span" ".ruby")
                    name
                    (create-end-tag "span")

@@ -4,12 +4,11 @@
 ++++
 <style>
 .chosen::after { content: '❌' !important; }
-.circleevalsexp { width: auto; }
 
 /* for table cells with immediate .content children, which have immediate
  * .paragraph children: use flex to space them evenly and center vertically
 */
-td > .content > .paragraph {
+td > .content > .paragraph:has(.circleevalsexp) {
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -31,15 +30,16 @@ td > .content > .paragraph > p { display: contents; }
 @show{(coe '(+ (* 8 2) (/ 8 4)))}
 @ifsoln-choice{@show{(coe '(+ (* 2 8) (/ 4 8)))}}
 @show{(coe '(+ (/ 8 4) (* 8 2)))}
-| @ifsoln{The third Circle does not belong. The Commutative Property does not hold for division; @math{8 \div 4} produces a different result than @math{4 \div 8}.}
+| @ifsoln{Division is not commutative. +
+@math{8 \div 4} produces a different result than @math{4 \div 8}.}
 
 | @n
 |
+@ifsoln-choice{@show{(coe '(+ (* 10 3) 2))}}
 @show{(coe '(+ 10 (* 3 2)))}
 @show{(coe '(+ (* 3 2) 10))}
-@ifsoln-choice{@show{(coe '(+ (* 10 3) 2))}}
 @show{(coe '(+ (* 2 3) 10))}
-| @ifsoln{The third Circle does not belong. Applying computation reveals that this Circle is 32, whereas the others are 16. We cannot change the groupings in an expression with multiplication and addition.}
+| @ifsoln{We cannot change the groupings in a 3-number expression with multiplication and addition.}
 
 | @n
 |
@@ -47,13 +47,13 @@ td > .content > .paragraph > p { display: contents; }
 @ifsoln-choice{@show{(coe '(+ (+ (* 3 5) 7) 6))}}
 @show{(coe '(+ (+ 5 (* 7 3)) 6))}
 @show{(coe '(+ 5 (+ (* 3 7) 6)))}
-| @ifsoln{The second Circle does not belong. All other Circles involve multiplying 3 and 7, then adding 6 and 7. This Circle starts with multiplying 3 by 5.}
+| @ifsoln{The second expression starts with multiplying 3 by 5. All other expressions multiply 3 and 7, then add 5 and 6. }
 
 | @n
 |
 @show{(coe '(/ (+ 6 4) (+ 3 2)))}
-@show{(coe '(/ (+ 4 6) (+ 3 2)))}
 @ifsoln-choice{@show{(coe '(/ (+ 3 2) (+ 4 6)))}}
+@show{(coe '(/ (+ 4 6) (+ 3 2)))}
 @show{(coe '(/ (+ 6 4) (+ 2 3)))}
 | @ifsoln{The third Circle is the only Circle that does not show 10 being divided by 5. The Commutative Property does not hold for division.}
 
@@ -64,6 +64,4 @@ td > .content > .paragraph > p { display: contents; }
 @show{(coe '(- (+ (* 10 8) 6) 5))}
 @ifsoln-choice{@show{(coe '(- 5 (+ (* 8 10) 6)))}}
 | @ifsoln{The fourth Circle does not belong. It shows @math{5 - 86} rather than @math{86 -5}. The Commutative Property does not hold for subtraction.}
-
 |===
-

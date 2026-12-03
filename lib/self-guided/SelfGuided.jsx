@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { makeEmbed } from 'pyret-embed';
 import { selfGuidedBits, selfGuidedTitle } from './selfGuidedBits';
+import starterFilesData from './starterFiles.json';
 import { RotatingLines } from "react-loader-spinner";
 
 const numSelfGuidedPages = selfGuidedBits.length;
@@ -102,6 +103,10 @@ const ImagePane = ({config}) => {
   return ( <img src={config} /> );
 }
 
+const TextPane = ({config}) => {
+  return <div className="pane-text" dangerouslySetInnerHTML={{__html: config}} />
+}
+
 const VideoPane = ({config}) => {
   console.log('creating VideoPane', config);
   return (
@@ -133,40 +138,6 @@ export function SelfGuided() {
   const [index, setIndex] = useState(0);
   let twinPane = selfGuidedBits[index];
 
-  // Intercept clicks on starter-file links so they load directly into the
-  // embedded editor instead of opening a new tab.
-  const leftPaneRef = useRef(null);
-  useEffect(() => {
-    const el = leftPaneRef.current;
-    if (!el) return;
-
-    function handleStarterFileClick(e) {
-      const link = e.target.closest('a[data-starter-file-url]');
-      if (!link) return;
-
-      e.preventDefault();
-      const rawUrl = link.getAttribute('data-starter-file-url');
-      const embed = window.containerRef?.current?.editor;
-      if (!embed) return;
-
-      fetch(rawUrl)
-        .then(r => {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.text();
-        })
-        .then(content => {
-          embed.sendReset({ editorContents: content });
-        })
-        .catch(err => {
-          console.error('Failed to load starter file:', err);
-          window.open(link.href, '_blank'); // fall back to new tab
-        });
-    }
-
-    el.addEventListener('click', handleStarterFileClick);
-    return () => el.removeEventListener('click', handleStarterFileClick);
-  }, [index]); // re-bind whenever the page changes
-
   const [nextAllowed, allowNext] = useState(true);
 
   function handleClickNext() {
@@ -182,22 +153,27 @@ export function SelfGuided() {
   let leftPane = createLeftPane(twinPane.lessonText);
   let rightPane;
 
-  // If editorCode is empty but the lesson text references a starter file,
-  // auto-populate the editor with the starter file's content on page load.
   let editorConfig = twinPane.editorCode;
-  if (editorConfig && Object.keys(editorConfig).length === 0) {
-    const m = twinPane.lessonText.match(/data-starter-file-url="([^"]+)"/);
-    if (m) editorConfig = { starterFileUrl: m[1] };
-  }
 
-  if(editorConfig) {
+  // Resolve starterFile: 'label' -> starterFileUrl: 'raw-url' using starterFiles.json
+  if (editorConfig && editorConfig.starterFile) {
+    const entry = starterFilesData[editorConfig.starterFile];
+    const url = entry?.pyret?.url;
+    if (url) {
+      const { starterFile, ...rest } = editorConfig;
+      editorConfig = { ...rest, starterFileUrl: url };
+    }
+  }
+  if(editorConfig && Object.keys(editorConfig).length > 0) {
     rightPane = <EditorPane config={editorConfig}/>
   } else if(twinPane.videoConfig) {
     rightPane = <VideoPane config={twinPane.videoConfig} />
   } else if(twinPane.imageConfig) {
     rightPane = <ImagePane config={twinPane.imageConfig} />
+  } else if(twinPane.paneText) {
+    rightPane = <TextPane config={twinPane.paneText} />
   } else {
-    throw "Invalid configuration provided: "+JSON.stringify(twinPane, null, 2);
+    rightPane = null;
   }
 
   return (
@@ -209,21 +185,21 @@ export function SelfGuided() {
     </div>
     <div id="progressbar" style={{width: (index + 1) * (100 / numSelfGuidedPages) + "%"}}></div>
     <main>
-      <div id="buttons">
-        <button id="prev"
-                onClick={handleClickPrev}
-                disabled={(index>0)? '' : 'yes' }>
-          «
-        </button>
-        <button id="next"
-                onClick={handleClickNext}
-                disabled={(index < selfGuidedBits.length - 1) && nextAllowed? '' : 'yes'}>
-          »
-        </button>
-      </div>
-      <div id="pages">
-        <div id="leftPane" ref={leftPaneRef}>
+      <div id="pages" className={rightPane ? '' : 'no-right-pane'}>
+        <div id="leftPane">
           {leftPane}
+        </div>
+        <div id="buttons">
+          <button id="prev"
+                  onClick={handleClickPrev}
+                  disabled={(index>0)? '' : 'yes' }>
+            «
+          </button>
+          <button id="next"
+                  onClick={handleClickNext}
+                  disabled={(index < selfGuidedBits.length - 1) && nextAllowed? '' : 'yes'}>
+            »
+          </button>
         </div>
         <div id="rightPane">
           {rightPane}

@@ -1,6 +1,10 @@
 include $(MAKE_DIR)utils.mk
 
+ifeq "$(COVERAGE)" ""
+phase2: specials verifylinks images tocs books
+else
 phase2: specials verifylinks images tocs coverage books
+endif
 
 ##########################################################################
 
@@ -326,7 +330,10 @@ coverage-report.html: $(alignment-dictionaries) preproc
 
 specials: preproc
 	@echo ➤ Collect lesson info
-	@$(MAKE_DIR)collect-specials.lua
+	@for k in $$(seq 1 $(NUMCORES)); do \
+	   $(MAKE_DIR)collect-specials.lua $$k/$(NUMCORES) & \
+	 done; \
+	 wait
 
 postproc: preproc
 	@echo ➤ Postproc

@@ -1,7 +1,7 @@
 = Fitting Models
 ++++
 <style>
-.big { font-size: 2rem; }
+.big { font-size: 2em !important; }
 </style>
 ++++
 @description{Students learn how to fit a linear model to a scatter plot, using the _S_-value (Standard Deviation of Residuals) of model fitness.}
@@ -198,7 +198,6 @@ Pyret has a function called `fit-model`, that takes in a function and graphs it 
 @slidebreak{Launch}
 ++++
 <style>
-.fit-model-code .editbox { width: 100%; }
 .fit-model-code pre, .fit-model-code td { padding: 0 !important; }
 </style>
 ++++
@@ -307,7 +306,8 @@ If this is a standard Algebra 2 class, it's not as important that students under
 If you are in a dedicated Data Science class -- or have the time to spend in your Algebra class -- you can absolutely go deeper!
 }
 
-@slidebreak{Launch}
+=== Investigate
+@slidebreak{Investigate}
 
 - When comparing two models for the same dataset, the model with the smaller @vocab{S} is the better model!
 - It doesn't make sense to compare @vocab{S} for models that describe different datasets.
@@ -444,6 +444,7 @@ When students are coming up with models on their own, they aren't bound by the a
 @A{When is a line useful?}
 }
 
+
 ++++
 <style>
 div#body .strategy-box.algebra-2 {
@@ -459,10 +460,13 @@ div#body .strategy-box.algebra-2 {
 }
 </style>
 ++++
+
+@ifnotpathway{algebra-2}{
 [.algebra-2]
 @strategy{What about Non-linear Models and Algebra 2?}{
 
 There's no reason things have to stop at line of best fit! Algebra 2 and Integrated 3 teachers -- or Data Science teachers looking to count their course as an alternative to Algebra 2 -- can extend this modeling work using our @dist-link{courses/algebra-2/, Algebra 2} materials, which covers quadratic, exponential, logarithmic, and periodic models!
+}
 }
 
 == Additional Exercises
@@ -473,7 +477,7 @@ There's no reason things have to stop at line of best fit! Algebra 2 and Integra
   * Have your students complete @opt-printable-exercise{how-could-we-measure-good-fit-cheerios.adoc}. 
   * They can then practice fitting the models to test their work using the @opt-starter-file{alg2-cheerios}.
 
-@vspace{1ex}
+@vspace{1em}
 
 @indented{@teacher{
 The models they'll be working with will look like this:

@@ -2,14 +2,12 @@
 
 @description{Students practice creating grouped samples (non-random subsets) and think about why it might sometimes be useful to answer questions about a dataset through the lens of one group or another.}
 
-@ifproglang{pyret}{
-@lesson-prereqs{table-functions-dr, choosing-your-dataset}
-@add-to-lang{filter}
+@lesson-prereqs{
+@ifproglang{pyret}{table-functions-dr, choosing-your-dataset}
+@ifproglang{codap}{codap-building}
 }
 
-@ifproglang{codap}{
-@lesson-prereqs{codap-building}
-}
+@add-to-lang{filter}
 
 @keywords{}
 
@@ -27,10 +25,6 @@
 | Materials
 |[.materials-links]
 @material-links
-
-| Supplemental Materials
-|[.materials-links]
-@opt-material-links
 |===
 
 == Problems with a Single Population
@@ -83,6 +77,9 @@ You've been handed a dataset from a country where half the people have access to
 
 
 == Grouped Samples
+
+=== Overview
+Students explore situations where it makes more sense to focus on a sub-population of a dataset. Rather than taking a random sample, however, they take a sample where each row of the data belongs to a coherent group.
 
 === Launch
 @slidebreak{Launch}
@@ -168,18 +165,18 @@ Let's start with question: _what's the ratio of fixed to unfixed *cats* at the s
 
 @slidebreak{LaunchR}
 
-@vspace{1ex}
+@vspace{1em}
 
 @left{@image{images/ConsiderData.png, 100}}We know that we'll need to count *only the cats!*, and can ignore everything else. And once we've picked the rows for cats, the only column we want is the `fixed` column. This is a huge hint that *we'll need to filter the dataset!*
 
 @slidebreak{LaunchR}
 
-@vspace{1ex}
+@vspace{1em}
 
 @left{@image{images/AnalyzeData.png, 100}}@ifproglang{pyret}{We could use a bar-chart or a pie-chart to do this analysis, but since we care more about the @vocab{ratio} ("2x as many fixed as unfixed") than the count ("20 fixed vs. 10 fixed"), a pie chart is a better choice.}@ifproglang{codap}{Given our options, a bar chart seems most appropriate for this scenario.} We've decided what to make and we know which rows and columns we're plotting, so the next step is to @ifproglang{pyret}{_write the code!_}@ifproglang{codap}{determine the configuration!}
 
 
-@vspace{1ex}
+@vspace{1em}
 
 @slidebreak{LaunchR}
 

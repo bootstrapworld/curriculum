@@ -25,12 +25,10 @@
 
 | Student-facing Lesson Goals
 |
-
 - Let's learn to identify the Domain and Range of a function.
 
 | Materials
 |[.materials-links]
-
 @material-links
 
 - @dist-link{Contracts.shtml, Contracts Pages} (a complete list of all the contracts)
@@ -60,11 +58,19 @@ Students learn how to apply functions in @proglang, and are introduced to the no
 @slidebreak{Launch}
 In human languages, verbs _do things to nouns_. For example, I can "_throw_ a ball", or "_eat_ a sandwich". "Throw" and "Eat" are verbs, and "ball" and "sandwich" are nouns.
 
-In programming languages, values are like nouns. You've learned about different data types in our programming language, like Number values (`42`, `-8.3`, etc), String values (`"hello!"`), and Boolean values (`true` and `false`). @ifproglang{pyret}{We already know _some_ verbs, like `+`, and `-` ... each of which _does something_ to Number values.}
+@ifproglang{pyret}{We already know _some_ verbs in @proglang, like `+`, and `-` ... each of which _does something_ to Number values.}
+
+@selfguidedpanebreak
+
+In programming languages, values are like nouns. You've learned about different data types in our programming language:
+
+- Number values (`42`, `-8.3`, etc)
+- String values (`"hello!"`)
+- Boolean values (`true` and `false`). 
 
 @scrub{IN A SELF-GUIDED VERSION OF THIS LESSON, I'D WANT TO HAVE STUDENTS INTERACT WITH THE TWO PARAGRAPHS ABOVE.}
 
-@slidebreak{Launch}
+@slideonlybreak{Launch}
 
 In programming, most verbs are called @vocab{functions}. A function is like a machine at a factory:
 
@@ -77,19 +83,33 @@ In programming, most verbs are called @vocab{functions}. A function is like a ma
 @slidebreak{Launch-DN}
 @editorconfig{{definitionsAtLastRun: `use context starter2024` }}
 
-Let's play with a function to get the hang of it. 
-
-@ifselfguided{@htmlverb{<input type="button" value="Click here" onclick='addToEditor(\` string-length("rainbow") \`)' />} to add @show{(code '(string-length "rainbow"))} to the editor.}
+Let's play with a function to get the hang of it. @ifselfguided{Be sure to read any error messages you get back carefully! They might have clues to help you understand what's going on.}
 
 @lesson-instruction{
 @ifnotselfguided{
 - Log into @starter-file{editor} and click "Run".
 - Then type @show{(code '(string-length "rainbow"))} into the Interactions Area and hit Enter.
-}
-- What do you think the `string-length` function does? Come up with a theory and test it out by using the function with other inputs.
+- What do you think the `string-length` function does? Come up with a theory and test it out by using the function with other inputs.}
 }
 
-Be sure to read any error messages you get back carefully! They might have clues to help you understand what's going on.
+@ifselfguided{
+@htmlverb{<input type="button" value="Click here" onclick='addToEditor(&#96; string-length("rainbow") &#96;)' />} to add @show{(code '(string-length "rainbow"))} to the editor.
+
+What do you think the `string-length` function does? How many arguments does it expect? What does it produce? 
+
+@vspace{1em}
+What do you think @show{(code '(string-length "good work!"))} will produce? 
+
+@htmlverb{<input type="button" value="Click here" onclick='addToEditor(&#96; string-length("good work!") &#96;)' />} to add it to the editor and test it out.
+
+What do you think @show{(code '(string-length 215))} will produce?
+
+@htmlverb{<input type="button" value="Click here" onclick='addToEditor(&#96; string-length(215) &#96;)' />} to add it to the editor and test it out.
+
+What happened? Why?
+}
+
+@ifnotselfguided{Be sure to read any error messages you get back carefully! They might have clues to help you understand what's going on.}
 
 @slideonlybreak{Launch}
 
@@ -121,16 +141,15 @@ _If your students are not yet familiar with function notation, no need to introd
 
 === Investigate
 @slidebreak{Investigate}
+
+@scrub{NOTE: INDENTATION IN THE EDITOR CONFIG RESULTS IN INDENTATION IN THE DEFINITIONS AREA.}
 @editorconfig{{
-    definitionsAtLastRun: `
-      use context starter2024
-    `
-    ,
-    editorContents: `
-      regular-polygon(40, 6, "solid", "green")
-      regular-polygon(80, 5, "outline", "dark-green")
-    `
-  }}
+definitionsAtLastRun: `use context starter2024`,
+editorContents: `
+regular-polygon(40, 6, "solid", "green")
+regular-polygon(80, 5, "outline", "dark-green")
+`
+}}
 
 @lesson-instruction{
 With your partner, complete @printable-exercise{applying-functions.adoc}.
@@ -158,12 +177,12 @@ The expressions using the `regular-polygon` function produced a value that wasn'
 @A{_Answers will vary!_}
 }
 
-@slidebreak{Investigate}
+@slideonlybreak{Investigate}
 
 @ifnotselfguided{
 Contracts are _binding_ agreements! For example, we might sign a contract with a plumber to install a sink for $200. As long as they install the sink, we are obligated to pay them $200. If a parent promises to order pizza if their child does their chores, they'd better order that pizza if the child does those chores!
 
-If one party breaks the contract, bad things can happen.}@scrub{DORAI- I WANT TO END THE @IFNOTSELFGUIDED IN THE MIDDLE OF THIS LINE AND MAKE IT VISIBLE TO AUTHORS IN THE FILE WITHOUT DISRUPTING THE LINE ON THE HTML VERSION}In some programming languages, breaking a function's contract can cause the whole computer to crash, or it can result in a security hole that lets the program be hacked! In @proglang, the contracts are checked every time we use a function, so the result of a contract error is a helpful error message.
+If one party breaks the contract, bad things can happen. }@scrub{DORAI- I WANT TO END THE @IFNOTSELFGUIDED IN THE MIDDLE OF THIS LINE AND MAKE IT VISIBLE TO AUTHORS IN THE FILE WITHOUT DISRUPTING THE LINE ON THE HTML VERSION. }In some programming languages, breaking a function's contract can cause the whole computer to crash, or it can result in a security hole that lets the program be hacked! In @proglang, the contracts are checked every time we use a function, so the result of a contract error is a helpful error message.
 
 
 @lesson-point{
@@ -206,7 +225,7 @@ What if we wanted to see your name written on a diagonal?
 
 @hspace{2em} @show{(contract 'text '((message String) (size Number) (color String)) "Image")}
 
--  @proglang also has a function called `rotate` that will rotate any Image a specified number of degrees.
+- @proglang also has a function called `rotate` that will rotate any Image a specified number of degrees.
 
 @hspace{2em} @show{(contract 'rotate '(Number Image) "Image")}
 
@@ -233,12 +252,16 @@ The rules are simple:
 
 @slideonlybreak{Investigate}
 
+@ifnotlessonplan{Doesn't show in lesson plan, shows everywhere else}
+
+@ifnotselfguided{
 @lesson-instruction{
 - Suppose we want to see the `text` "Diego" written in diagonal yellow letters of size 150.
-@ifnotselfguided{
 - Turn to @printable-exercise{composing-coe.adoc} and complete the Notice and Wonder section.
 }
 }
+
+_Circles of Evaluation let us see the structure._
 
 @do{
 (define expd '(text "Diego" 150 "yellow"))
@@ -254,7 +277,10 @@ The rules are simple:
 
 @slidebreak{Investigate}
 // there was an empty imageconfig here
-_Circles of Evaluation let us see the structure._
+
+@ifselfguided{
+Suppose we want to see the `text` "Diego" written in diagonal yellow letters of size 150.
+}
 
 [cols="^4a, ^.^1a, ^5a", grid="none", stripes="none", frame="none"]
 |===
@@ -268,11 +294,12 @@ _Circles of Evaluation let us see the structure._
 | [.circle2]
 @show{(coe exprd)}
 
-| @show{(code expd)}
+| @ifnotselfguided{@show{(code expd)}}
 |
 | @show{(code exprd)}
-
 |===
+
+
 
 @lesson-instruction{
 What do you Notice? What do you Wonder?
@@ -280,27 +307,27 @@ What do you Notice? What do you Wonder?
 
 @slidebreak{Investigate}
 
-@scrub{I'm noticing that we might need another directive that allows us to specify something isn't lesson plan facing but should appear on both slides and book pages}
 
-@ifslide{
+To convert a Circle of Evaluation into code, we start at the outside and work our way in. After each function, we write a pair of parentheses, and then convert each argument inside the Circle.
+
+@ifnotlessonplan{
 [cols="^4, ^.^1,^5", grid="none", stripes="none", frame="none"]
 |===
 
-| @show{(coe expd)}  | &rarr; 	| @show{(coe exprd)}
+| @show{(coe expd)}  | &rarr;   | @show{(coe exprd)}
 
-| @show{(code expd)} | 			| @show{(code exprd)}
+| @show{(code expd)} |      | @show{(code exprd)}
 
 |===
 }
 
-To convert a Circle of Evaluation into code, we start at the outside and work our way in. After each function, we write a pair of parentheses, and then convert each argument inside the Circle.
+@ifselfguided{What do you Notice? What do you Wonder?}
 
 @slidebreak{Investigate}
 
 @lesson-instruction{
 - Complete @printable-exercise{coe-to-code-scaffolded.adoc}.
-@selfguidedbreak
-@scrub{NOTING THAT WE WANT TO BE ABLE TO JUMP TO THE SPECIFIED SECTION OF THIS WORKBOOK PAGE. AND IT INCLUDES A SECTION FOR DRAWING - CAN WE ADD A DRAWING CONFIG?}
+@selfguidedpanebreak
 - Then turn to the *Let's Rotate an image of your name!* section of @printable-exercise{composing-coe.adoc} and practice converting the Circle of Evaluation you draw into code.
 }
 
@@ -313,11 +340,26 @@ To convert a Circle of Evaluation into code, we start at the outside and work ou
 - What did you wonder?
 - Why might it be useful to separate the _thinking_ and _coding_ steps? Why not just do them at the same time, all the time?
 
-@ifselfguided{
 @selfguidedbreak
-@scrub{DORAI - how do I tell @editorconfig{} to use the definitions area of @starter-file{logos}?}
+
+@ifselfguided{
+@editorconfig{{
+  starterFile: "logos"
+}}
+
+We're going to look at three logos made by Bootstrap students in San Diego.
+
+@htmlverb{<input type="button" value="Click here" onclick='addToEditor(&#96; sample-logo-1 &#96;)' />} to add @show{(code 'sample-logo-1)} to the editor.
+
+@htmlverb{<input type="button" value="Click here" onclick='addToEditor(&#96; sample-logo-2 &#96;)' />} to add @show{(code 'sample-logo-2)} to the editor.
+
+@htmlverb{<input type="button" value="Click here" onclick='addToEditor(&#96; sample-logo-3 &#96;)' />} to add @show{(code 'sample-logo-3)} to the editor.
+}
+
+@ifnotselfguided{
 @lesson-instruction{
 - We're going to look at three logos made by Bootstrap students in San Diego. Open the @starter-file{logos} and click "Run". Type `sample-logo-1` in the Interactions Area (right side) and hit enter, then repeat for the other sample logos.
+}
 }
 - Which logo's *picture* looks the most complex to you? 
 - Which logo's *code* looks the most complex to you? 
@@ -326,7 +368,7 @@ To convert a Circle of Evaluation into code, we start at the outside and work ou
 - List all of the _image-producing functions_ (`triangle`, `rectangle`, etc.) that the programmer used to create this logo.
 - List all of the _image-transforming functions_ (`above`, `rotate`, etc.) that the programmer used to create this logo.
 - How many layers does this logo have? (_Note: When 2 images sit beside each other, they are in the same layer._) 
-- How would you describe to a friend how the function `overlay` works?
+- Describe how the function `overlay` works as if a friend missed class and needed to know.
 - How can you use `overlay` to stack _more_ than two images?
 
 @selfguidedbreak
@@ -336,7 +378,7 @@ It's your turn to design a logo!
 - Complete @printable-exercise{design-your-logo.adoc}.
 - Then complete @printable-exercise{code-your-logo.adoc}
 }
-}
+
 
 == Functions for Tables @duration{20 minutes}
 
@@ -345,12 +387,7 @@ It's your turn to design a logo!
 Building on their understanding of @lesson-link{contracts-strings-images, Contracts}, students will be introduced to functions for working with _tables_, including: @show{(code 'sort)},  @show{(code 'count)}, @show{(code 'first-n-rows)} and @show{(code 'row-n)}.
 
 === Launch
-@slidebreak{Launch-DN}
-@scrub{DORAI - we want the `@editor-config{}` to open the animals starter file here.}
-
-@ifselfguided{
-@htmlverb{<input type="button" value="Click here" onclick='addToEditor("animals-table")' />} to load the `animals-table`!
-}
+@slideonlybreak{Launch-DN}
 
 @QandA{
 @ifnotselfguided{
@@ -370,7 +407,9 @@ Building on their understanding of @lesson-link{contracts-strings-images, Contra
 
 === Investigate
 @slidebreak{Investigate}
-@scrub{DORAI - we want the `@editor-config{}` to open the animals starter file here.}
+@editorconfig{{
+  starterFile: "animals"
+}}
 
 @lesson-instruction{
 Turn to @printable-exercise{functions-for-tables.adoc} and complete the first section: *Ordering a Table with `sort`*.
@@ -406,7 +445,9 @@ Contracts are the _instruction manual_ for functions.
 }
 
 @slidebreak{Investigate}
-@scrub{DORAI - we want the `@editor-config{}` to open the animals starter file here.}
+@editorconfig{{
+  starterFile: "animals"
+}}
 
 Let's explore the Contract for another function that works with Tables: `count`
 
@@ -426,8 +467,8 @@ Complete the second section of @printable-exercise{functions-for-tables.adoc}: *
 }
 
 @slidebreak{InvestigateR}
-
-@scrub{DORAI - Does it really make sense for us to write @imageconfig{images/freqency-table.png} here? Or should the image also be implicit from the lesson plan?}
+@imageconfig{images/frequency-table.png}
+@scrub{DORAI - Does it really make sense for us to write @imageconfig{images/frequency-table.png} here? Or should the image also be implicit from the lesson plan?}
 
 @right{@image{images/frequency-table.png, 110}}The `count` function produces a @vocab{frequency table}, which summarizes the data by showing how often - how _frequently_ - specific values appear in a dataset.
 
@@ -441,7 +482,9 @@ Complete the first two sections of @printable-exercise{functions-for-tables-cont
 }
 
 @slidebreak{Investigate}
-@scrub{DORAI - we want the `@editor-config{}` to open the animals starter file here.}
+@editorconfig{{
+  starterFile: "animals"
+}}
 
 The second input to `row-n` is a Number, called the _index_ of the Row. The index tells Pyret how many data Rows to count from the first one in the table.
 
@@ -456,7 +499,9 @@ If we want the _second_ Row in the table, Pyret needs to count one Row down from
 }
 
 @slidebreak{Investigate}
-@scrub{DORAI - we want the `@editor-config{}` to open the animals starter file here.}
+@editorconfig{{
+  starterFile: "animals"
+}}
 
 @lesson-instruction{
 - Complete the last section of @printable-exercise{functions-for-tables-cont.adoc}.
@@ -524,17 +569,20 @@ The goal here is for students to become familiar with using @dist-link{Contracts
 
 === Launch
 @slidebreak{Launch}
-@scrub{DORAI - we want the `@editor-config{}` to open the animals starter file here.}
+@editorconfig{{
+  starterFile: "animals"
+}}
 
 The `count` function summarized the data for a single variable in a new table. 
 
 The same information could be communicated as a picture! This is called data visualization, and Pyret has functions that can make visualizations for us!
 
+SG page doesn't end here!
+
 @scrub{DORAI - If I wanted the book page to continue to the QandA below - is there a way to indicate the third level header should not to break the book page? It's my understanding that @slideonlybreak can't override the header structure...}
 
 === Investigate
-@slidebreak{Investigate}
-@scrub{DORAI - we want the `@editor-config{}` to open the animals starter file here.}
+@slideonlybreak{Investigate}
 
 @ifnotselfguided{
 @QandA{
@@ -564,7 +612,11 @@ Turn to @printable-exercise{exploring-visualizations.adoc}. Let's look at the fi
 }
 }
 
+SG page continues!
+
 @ifselfguided{
+SG page continues in self-guided book!
+
 Use the contracts provided to make each type of display.
 
 - @show{(contract "bar-chart" '("Table" "String") "Image")}
@@ -620,8 +672,6 @@ Just as we can use Circles of Evaluation to help us combine `sort`, `count`, and
   * For example, we may want to see how the age range of the animals adopted quickly compares to the age range of all the animals or of the animals that were adopted slowly.
 } 
 
-@scrub{DORAI - in case it's not obvious, opt stuff should be left out of selfguided.}
-
 @opt{For more practice making tables and visualizations by composing functions, have students complete @opt-printable-exercise{coe-visualizations-2.adoc}}
 
 === Synthesize
@@ -648,4 +698,3 @@ Just as we can use Circles of Evaluation to help us combine `sort`, `count`, and
 @slidebreak{Supplemental}
 
 @opt-starter-file{images-code}
-

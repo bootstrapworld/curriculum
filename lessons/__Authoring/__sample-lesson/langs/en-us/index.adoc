@@ -27,7 +27,6 @@ This is a common misconception (@citation{groth-bergner-2006}).
 
 [@lesson-intro-table]
 |===
-
 | Lesson Goals
 | Students will be able to:
 @objectives
@@ -58,13 +57,16 @@ This is a common misconception (@citation{groth-bergner-2006}).
 | Key Points for the Facilitator
 | *Authors: Lesson section titles should mean something to teachers who haven't worked with previous Bootstrap lessons*
 
+| Assessments
+| - You're in luck! This lesson is piloting our new custom-built assessment tool. @dist-link{pages/how-to-use-assessments.adoc, Learn more how to use them now}. Looking for a report you lost about an assessment your class already took? You can always @dist-link{QuizReports.shtml, request that we resend a report}.
+
+@assessments
 |===
 
-
 == Graphing logarithmic models __f(x) = a log~b~ x + c__ 
-
 @objective{expressions-exponents}
 @objective{develop-statistical-question}
+
 Each section should declare its objectives. These will automatically be compiled in the order they appear in lesson plan the materials table. The objectives get defined in various files found in the `shared/langs/en-us/learningObjectives`. 
 
 Norms we have agreed upon for these objectives include the following:
@@ -89,38 +91,25 @@ One sentence here, describing the section
 
 in slide and in self guide
 
-
 === only in slide not in self-guide
 @slideonlybreak{Synthesize}
 
 only in slide not in self guide
-
-
-
 
 === only in selfguide not in slide
 @selfguidedbreak{Synthesize}
 
 only in self guide not in slide
 
-
-
 === Launch
 @slidebreak{Launch}
-
-• first zzz
-• second zzz
-
-. item1
-. item2
-. item3
 
 @lesson-instruction{
 - Complete @opt-printable-exercise{exerA2.adoc}.
 - Be prepared to summarize the method that you used for spell checking:
-* How do you locate misspelled words?
-* subsubsubitem
-* How do you correct misspelled words?
+   * How do you locate misspelled words?
+   * subsubsubitem
+   * How do you correct misspelled words?
 }
 
 Prose describing student task. About 3-4 sentences.
@@ -134,14 +123,11 @@ Discuss as a group.
 Ask students to take a minute to see what they *wonder*.
 }
 
-
 @lesson-point{
 Use `lesson-point` to callout a short-but-important points.
 }
 
-
 @show{(code '(string-repeat))}
-
 
 @show{(code '(define s 3))}
 
@@ -179,6 +165,61 @@ Use the `lesson-instruction` class for prose aimed directly at telling students 
 }
 }
 
+@multiple-choice{shuffle}{What is the best vegetable?\n\n(No, a tomato is not a vegetable)}{
+- [x] Broccoli
+- [ ] Brussels Sprouts
+- [ ] Cucumbers
+- [ ] Peppers
+- [ ] Potatoes
+- [ ] Parsnips
+}
+
+@multiple-choice{shuffle}{What are the best fruits?\n\n(Yes, a tomato is a fruit)}{
+- [x] Strawberries
+- [x] Blueberries
+- [ ] Bananas
+- [ ] Apples
+- [ ] Kumquats
+- [ ] Lemons
+- [ ] Grapefruits
+}
+
+@short-answer{}{}{What is the keyword used after `let` to indicate that a variable can be mutated?\n\n @image{images/react.svg}}{mut}
+
+@card-sort{}{Distinguish between bar charts and histograms: Sort the cards into two groups - one for bar charts and one for histograms.\n\n Be sure to sort all 9 cards.}{
+1::
+- HISTOGRAM
+- @image{images/hist-image.png}
+- uses quantitative data
+- its bars cannot be reordered
+- requires us to determine a bin width
+2::
+- BAR CHART
+- uses categorical data
+- its bars can be reordered any way we wish
+- @image{images/bar-image.png}
+}
+
+@quiz-json{
+{
+  "type": "Categorize",
+  "id": "one-to-one-logic",
+  "prompt": {
+    "prompt": "One-to-One: *Computer Science Basics*\n\nMatch each term to its primary definition.",
+    "leftColumn": ["Variable", "Function", "Boolean"],
+    "rightColumn": ["A reusable block of code", "A container for storing data", "A data type with two possible values"]
+  },
+  "answer": {
+    "Variable": ["A container for storing data"],
+    "Function": ["A reusable block of code"],
+    "Boolean": ["A data type with two possible values"]
+  },
+  "context": "In a one-to-one relationship, every item in the left column has exactly one unique partner in the right column."
+}
+}
+
+Want to check student mastery of the content you've just taught? Administer @checkpoint{Emmanuel's Sample Quiz}.
+
 === Common Misconceptions
 
 What are the most likely places kids will get stuck? Why? How do we help them?
@@ -192,14 +233,35 @@ What are the most likely places kids will get stuck? Why? How do we help them?
 - etc.
 
 @strategy{Strategies for English Language Learners}{
-
-
 MLR 8 -- Discussion Supports: As students discuss the guiding
 questions, rephrase responses as questions and encourage
 precision in the words being used to reinforce the meanings
 behind some of the programming-specific language.
 }
 
+@opt-section
+
+== Demo Section
+
+=== Overview
+This section tests the opt-section directive. Its heading should be prefixed
+with "Optional: " (in the HTML, and on every slide title in this section),
+and the section should render with the .optsection styling.
+
+=== Launch
+@slidebreak{Launch}
+
+Some optional launch content.
+
+=== Investigate
+@slidebreak{Investigate}
+
+Some optional investigation content.
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+Some optional synthesis content.
 
 == Additional Exercises
 @slidebreak{Supplemental}
@@ -224,4 +286,3 @@ aldsfj
 
 - @opt-printable-exercise{exerA3.adoc, "Sample design recipe, etc"}
 - @online-exercise{https://www.wescheme.org/view?publicId=EA6R0E97nV, "A link to an optional online exercise (CPO, WeScheme, Desmos, etc"}
-

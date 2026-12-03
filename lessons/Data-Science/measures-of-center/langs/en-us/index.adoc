@@ -10,19 +10,16 @@
 
 [@lesson-intro-table]
 |===
-
 | Lesson Goals
 | Students will be able to...
 @objectives
 
 | Student-facing Lesson Goals
 |
-
 - Let's use mean, median, and mode(s) to describe our data.
 
 | Materials
 |[.materials-links]
-
 @material-links
 
 | Supplemental Materials
@@ -32,9 +29,8 @@
 | Preparation
 |
 @preparation{
-
 - Decide whether or not the first section of this lesson (an introduction to measures of center) is appropriate for your class. 
-  * Want to get a sense of what your students already know before you decide? Looking for a do now to get the juices flowing before skipping ahead? Use @printable-exercise{mean-median-modes.adoc}.
+  * Want to get a sense of what your students already know before you decide? Looking for a do now to get the juices flowing before skipping ahead? Use our online assessment: *Mean, Median, Mode(s) Checkpoint*
   * If you are teaching this section, each group of three students will need a ruler, a marker, tape, and 5 pennies for the kinesthetic activity.
   * If you are confident that your students have a solid understanding of mean, median, and mode(s), you can jump to the second section of the lesson, where students will use @proglang to compute measures of center, and then consider which measure of center is the most appropriate. 
 
@@ -43,24 +39,63 @@
   * _Make a copy_ of the @opt-starter-file{moc-survey-form} and share it with your class. 
     ** This makes a great "Do Now" as students enter the room, but could also be assigned for homework the night before or be completed when you get to the relevant section of the lesson -- it's just one question long.
   * _Link the Google Sheet of their responses_ to the @opt-starter-file{moc-survey-starter}.
-- If you are using our Google Slides, adjust the slides based on which portions of the lesson you will be doing with your students.
+- If you are using our Google Slides, you will see the word "Optional" in the title of any slide that corresponds to an optional section of the lesson plan. Adjust the slides based on which portions of the lesson you will be doing with your students.
 }
 }
 
+| Assessments
+| 
+- You're in luck! This lesson is piloting our new custom-built assessment tool. @dist-link{pages/how-to-use-assessments.adoc, Learn more how to use them now}. Looking for a report you lost about an assessment your class already took? You can always @dist-link{QuizReports.shtml, request that we resend a report}.
+@assessments
 |===
 
-== Optional: Mean, Median, and Mode(s)
-
+@opt-section
+== Mean, Median, and Mode(s)
 @objective{measures-of-center-proglang}
 
-=== Overview
+// The Mean, Median, Modes Checkin's questions. Its checkpoint is in the
+// Preparation list below, which it's offered from before the lesson starts.
 
+@quiz-label{mean 17,23,25,23,22}
+@short-answer{}{}{Find the mean of the dataset: 17, 23, 25, 23, 22}{22}
+
+@quiz-label{mean 11,3,4,7}
+@short-answer{}{}{Find the mean of the dataset: 11, 3, 4, 7}{6.25}
+
+@quiz-label{median 11,3,4,5,7}
+@short-answer{}{}{Find the median of the dataset: 11, 3, 4, 5, 7}{5}
+
+@quiz-label{median 11,3,4,7}
+@short-answer{}{}{Find the median of the dataset: 11, 3, 4, 7}{5.5}
+
+@quiz-label{mode(s) 17,23,25,23,22}
+@short-answer{}{}{Find the mode(s) of the dataset: 17, 23, 25, 23, 22 +
+@vspace{1ex} +
+If there is no mode, write: none\n\n If there is more than one mode, separate the numbers with commas, for example by writing: 5,7}{23}
+
+@quiz-label{mode(s) 11,3,4,5,7}
+@short-answer{}{}{Find the mode(s) of the dataset: 11, 3, 4, 5, 7 +
+@vspace{1ex} +
+If there is no mode, write: none +
+If there is more than one mode, separate the numbers with commas, for example by writing: 5,7}{none}
+
+@quiz-label{mode(s) 5, 7, 11, 11, 7, 7}
+@short-answer{}{}{Find the mode(s) of the dataset: 5, 7, 11, 11, 7, 7 +
+@vspace{1ex} +
+If there is no mode, write: none\n\n If there is more than one mode, separate the numbers with commas, for example by writing: 5,7}{7}
+
+@quiz-label{mode(s) 2, 3, 5, 4, 3, 7, 4}
+@short-answer{}{}{Find the mode(s) of the dataset: 2, 3, 5, 4, 3, 7, 4 +
+@vspace{1ex} +
+If there is no mode, write: none\n\n If there is more than one mode, separate the numbers with commas, for example by writing: 5,7}{3, 4}
+
+=== Overview
 Students learn how to compute three different measures of center.
 
 === Launch
 @slidebreak{Launch}
 
-@teacher{By the end of this section, students should be able to answer the questions on @printable-exercise{mean-median-modes.adoc}.  Engage your students with this section at whatever speed and level of depth you deem appropriate for them or skip to the next if you're confident they already know how to compute measures of center.}
+@teacher{By the end of this section, students should be able to answer the questions on @printable-exercise{mean-median-modes.adoc}, which are the same as @checkpoint{Mean, Median, Mode(s)}. Engage your students with this section at whatever speed and level of depth you deem appropriate for them or skip to the next if you're confident they already know how to compute measures of center.}
 
 When working with dot plots, we often wondered, "What is a typical value in this sample?"
 
@@ -103,17 +138,13 @@ There are several different measures of central tendency. Data Scientists know w
 @A{The goal of this question is to gauge students' general level of comfort with mean, median, and mode. Take notes on the board, which you can add to as students make additional discoveries about measures of center during the instruction.}
 }
 
-
 === Investigate
 @slidebreak{Investigate}
 
 ==== Mean
-
 We can think of the @vocab{mean} as the balancing point of a dataset, or the value where the "weight" of all data points on one side is equal to the "weight" of all data points on the other side. Let's explore this idea.
 
-@teacher{
-Divide the class into groups of three. Supply each group with a marker, a ruler, tape, and 5 pennies.
-}
+@teacher{Divide the class into groups of three. Supply each group with a marker, a ruler, tape, and 5 pennies.}
 
 @slidebreak{Investigate}
 
@@ -140,7 +171,6 @@ Divide the class into groups of three. Supply each group with a marker, a ruler,
 @A{The key idea is that *the total distance from the mean to the lower data points must equal the total distance from the mean to upper data points.*}
 }
 
-
 @pd-slide{
 Strategy: Building a Conceptual Understanding of Mean
 
@@ -149,10 +179,8 @@ Strategy: Building a Conceptual Understanding of Mean
 - We use activities recommended in the research (such as the kinesthetic one described above) to combat this misconception.
 }
 
-@strategy{Strategy: Building a Conceptual Understanding of Mean}{
-Very commonly, students develop a computational understanding of mean, but not a conceptual one (@citation{bakker-et-al-2005}, @citation{pollatsek-et-al-1981}). Without a strong conceptual understanding of mean, students will struggle to determine _which_ measure of center is most appropriate in a given situation. We use activities recommended in the research (such as the kinesthetic one described above) to combat this misconception.
-
-Interpreting the mean as the "fair share" can also help students think conceptually about mean. In other words: _What amount will each member of a group get if everything is distributed equally?_ Sometimes, a thought experiment is most appropriate for conveying the "fair share" interpretation, e.g. if there are five dogs of differing weights, how would we redistribute the weight so that each of the five dogs is an equal weight? If you have students who struggle to think about mean as a balancing point, you might consider sharing this alternative interpretation.
+@strategy{Pedagogy: Why a Physical Seesaw?}{
+The marker-and-ruler seesaw is a physical model of the mean as a balance point, and the research suggests it is worth the classroom time. In a classic study, students who gained experience with the rules of a balance beam were significantly better at problems about the mean than a control group (@citation{hardiman-et-al-1984}). Building the seesaw lets students discover for themselves that the distances from the mean to the data on each side must balance, which the add-and-divide algorithm hides. Not every balance model works equally well, however. In a small study of introductory statistics students, reasoning with a balance beam led students to focus on the wrong features of the data when thinking about variability, while "leveling off" led them to the right ones (@citation{sigley-et-al-2019}). That is why this lesson also offers the fair-share interpretation, and why the ASA's GAISE-aligned lesson uses snap cubes to introduce the fair-share value first and the balance point second (@citation{franklin-et-al-stew}). If a group struggles with the seesaw, have them build a stack of snap cubes for each data value and level the stacks out. Finally, the physical model is a stepping stone, not the destination: the next slide fades it into the algorithm, the move from concrete to abstract that a systematic review supports (@citation{fyfe-et-al-2014}).
 }
 
 @slidebreak{Investigate}
@@ -167,7 +195,6 @@ To compute the mean of any dataset, we add up all of the values, and then divide
 @slidebreak{InvestigateR}
 
 ==== Median
-
 *There is another measure of center we can use* called the @vocab{median}. Instead of averaging the data points, it identifies the “middle” value, dividing the data into two groups. Half of the values are less than the median, and the other half are greater than median. In the image below, 40 Wall Street represents the median height of the dataset; three buildings are shorter, and three buildings are taller.
 
 @right{@image{images/buildings-by-height.png, 250}}
@@ -213,7 +240,6 @@ There is no middle number. So the median of this list will be the mean of the tw
 @slidebreak{Investigate}
 
 ==== Mode(s)
-
 The third measure of center is called the @vocab{mode(s)} of a dataset. The @vocab{mode(s)} of a dataset are the values that appear _most often_.
 
 Median and mean always produce one number and many datasets are what we call “unimodal”, having just one mode. But sometimes there are exceptions!
@@ -234,7 +260,6 @@ Consider the following three datasets:
 - The mode of the second dataset is 2, since 2 appears more than any other number.
 - The modes (plural!) of the last dataset are 1 and 4, because 1 and 4 both appear more often than any other element, and because they appear equally often.
 
-
 @slidebreak{Investigate}
 
 Can you find the mode(s) of this dataset?
@@ -245,7 +270,6 @@ red, green, red, yellow, blue, red, purple, purple
 
 @teacher{The mode here is red, which appears three times on the list. Highlight for students that *yes*, we can find the mode of a categorical dataset!}
 
-
 @slidebreak{Investigate}
 
 @lesson-instruction{
@@ -253,13 +277,10 @@ red, green, red, yellow, blue, red, purple, purple
 - Compare your answers with a partner's. Correct any mistakes.
 }
 
-
-
 === Synthesize
 @slidebreak{Synthesize}
 
 @QandA{
-
 @Q{If you heard that the mean age of students in a kindergarten class was 21, would you be surprised? Why or why not?}
 @A{Sample response: yes, that would be surprising. Usually students in kindergarten are 4 or 5 years old!}
 
@@ -268,16 +289,13 @@ red, green, red, yellow, blue, red, purple, purple
 
 @Q{How come we can find the mode of a categorical dataset, but not the median or the mean?}
 @A{Finding the mode does not require us to perform any arithmetic computations. Computing the median or the mean does require us to perform some arithmetic, therefore we can only use quantitative data.}
-
 }
 
 
 == Choosing the Right Measure of Center
-
 @objective{best-measure-of-center}
 
 === Overview
-
 Students use @proglang to compute measure of center, and then consider which measure of center is most appropriate in a given situation.
 
 === Launch
@@ -303,8 +321,7 @@ Let's learn how to use @proglang to quickly, easily compute the three different 
 @ifproglang{pyret}{
 @opt-block{
 @teacher{
-If you decided to launch today's class using our *Live Pyret Survey*, now is the time!
-
+If you decided to launch today's class using our *Live Pyret Survey*, now is the time! +
 When you click "Run", the @opt-starter-file{moc-survey-starter} displays the `mean`, `median` and `mode(s)`. 
 
 @indented{
@@ -317,8 +334,7 @@ The data visualizations will be generated using data from your students! +
 And they will continue to update in real time as more of your students complete the Google Form.
 }
 
-Project your screen and/or publish the starter file and share a link with your students.
-
+Project your screen and/or publish the starter file and share a link with your students. +
 Facilitate a discussion about this new-to-them Pyret Data Visualization!
 }
 
@@ -334,37 +350,27 @@ Facilitate a discussion about this new-to-them Pyret Data Visualization!
 === Investigate
 @slidebreak{Investigate-DN}
 
-
 @ifproglang{codap}{
 To compute the mean in CODAP, create a graph of randomly distributed points, then drag a quantitative column to the x-axis. From the Measure menu, select Mean. If this information is not on your Data Displays Organizer, add it now!
 }
 
 @ifproglang{pyret}{
-
-Pyret has functions that will compute mean, median, and mode.
-
-@hspace{2em} @show{ (contract "mean" '("Table" "String") "Number" )}
-
-@hspace{2em} @show{ (contract "median" '("Table" "String") "Number" )}
-
+Pyret has functions that will compute mean, median, and mode. +
+@hspace{2em} @show{ (contract "mean" '("Table" "String") "Number" )} +
+@hspace{2em} @show{ (contract "median" '("Table" "String") "Number" )} +
 @hspace{2em} @show{ (contract "modes" '("Table" "String") "List" )}
 
-@teacher{
-Note: `List` is a new data type!
-}
+@teacher{Note: `List` is a new data type!}
 
 @QandA{
 @Q{Why do you think `modes` returns a List?}
 @A{If `modes` only returned a Number, there would be no way to indicate if there are multiple modes.}
 }
-
 }
-
 
 @ifproglang{codap}{
 To compute the mean and median in CODAP, create a graph of randomly distributed points, then drag a quantitative column to the x-axis. From the `Measure` menu, select Mean or Median. *If this information is not on your Data Visualizations Organizer, add it now!*
 }
-
 
 @lesson-instruction{
 - Open the @starter-file{animals} in @proglang.
@@ -374,17 +380,13 @@ To compute the mean and median in CODAP, create a graph of randomly distributed 
 
 @teacher{Question 3 requires students to _apply_ their knowledge of mean *and* median, which can be quite difficult. Commonly, students' understanding of center does not extend beyond algorithms. Invite students to think back to what they know about histograms and histogram shape. Challenge them to think deeply about how a histogram's shape relates to its measures of center. We will continue to consider this topic in the next lesson section.}
 
-
 @slidebreak{Investigate}
-
 
 Let's summarize some of the key ideas we encountered while thinking about the best measure of center to summarize the pounds column of the animals dataset.
 
 @QandA{
-
 @Q{When is mean probably the best measure of center to use?}
 @A{The @vocab{mean} is a useful summary number when all of the points in a dataset are fairly balanced on either side of the middle.}
-
 
 @Q{Although mean is generally the best measure of center, statisticians sometimes fall back to the median. When is median the best measure of center to use?}
 @A{For skewed datasets, the @vocab{median} is a better summary value because it is less sensitive to skew. Mean is misleading for datasets with imbalance and extreme outliers.}
@@ -396,7 +398,6 @@ Let's summarize some of the key ideas we encountered while thinking about the be
 @slidebreak{Investigate}
 
 Consider how many policies or laws are informed by statistics! Knowing about measures of center helps us see through and critique misleading statements.
-
 
 @slidebreak{Investigate}
 
@@ -415,6 +416,64 @@ Consider how many policies or laws are informed by statistics! Knowing about mea
 @Q{Given the extreme income inequality in the United States, what measure of center would best represent a typical family income?}
 @A{The median}
 }
+
+@quiz-label{mean 5,6,8,8,10,15,18}
+@short-answer{}{}{Find the mean of the dataset: 5, 6, 8, 8, 10, 15, 18}{10}
+
+@quiz-label{median 11,18,19,23,13}
+@short-answer{}{}{Find the median of the dataset: 11, 18, 19, 23, 13}{18}
+
+@quiz-label{median 2,4,6,8}
+@short-answer{}{}{Find the median of the dataset: 2, 4, 6, 8}{5}
+
+@quiz-label{mode(s) 7,9,9,9,11,11,13}
+@short-answer{}{}{Find the mode(s) of the dataset: 7, 9, 9, 9, 11, 11,13}{9}
+
+@quiz-label{mode(s) 1,2,2,3,5,5}
+@short-answer{}{}{Find the mode(s) of the dataset: 1, 2, 2, 3, 5, 5}{2,5}
+
+@quiz-label{mode(s) 1,1,2,2,3,3}
+@short-answer{}{}{Find the mode(s) of the dataset: 1, 1, 2, 2, 3, 3}{none}
+
+@quiz-label{best summary stat (42,44,46,46,47,80)}
+@multiple-choice{shuffle}{Here is a list of the number of words per minute that 6 students can type: 42, 44, 46, 46, 47, 80 +
+@vspace{1ex} +
+Which measure of center best describes the number of words per minute each student can type?}{
+- [x] median
+- [ ] mean
+- [ ] mode
+}
+
+@quiz-label{best summary stat (categorical)}
+@multiple-choice{shuffle}{The survey results are in! Favorite pizza toppings among the 8 surveyed students are as follows: pepperoni, pepperoni, cheese, pepperoni, sausage, olives, broccoli, pepperoni. +
+@vspace{1ex} +
+Which measure of center best describes students' favorite topping?}{
+- [x] mode
+- [ ] mean
+- [ ] median
+}
+
+@quiz-label{best summary stat (skewed)}
+@multiple-choice{shuffle}{Jenny collected some data and plotted it in the histogram below. She wants to summarize the data using a measure of center. +
+@vspace{1ex} +
+Which measure of center will best summarize her data? +
+@image{images/Eh.png}}{
+- [x] median
+- [ ] mean
+- [ ] mode
+}
+
+@quiz-label{best summary stat (symmetrical)}
+@multiple-choice{shuffle}{When the points in a dataset are fairly balanced on either side of the middle, statisticians usually use @fitb{3em}{} summarize the data.}{
+- [x] mean
+- [ ] median
+- [ ] mode
+}
+
+@teacher{
+Want to check student mastery of the content you've just taught? Administer @checkpoint{Measures of Center}.
+}
+
 
 == Data Exploration Project (Measures of Center)
 
@@ -474,18 +533,17 @@ Complete @printable-exercise{data-cycle-practice-2.adoc, "two Data Cycles"} that
 
 @teacher{Have students share their findings.}
 
-- Did you discover anything surprising or interesting about your dataset?
+@QandA{
+@Q{Did you discover anything surprising or interesting about your dataset?}
 
-- Which measures of center do you think were the most useful for the quantitative columns you chose?
+@Q{Which measures of center do you think were the most useful for the quantitative columns you chose?}
 
-- What questions did the measures of center inspire you to ask about your dataset?
+@Q{What questions did the measures of center inspire you to ask about your dataset?}
 
-- When you compared your findings with other students, did you make any interesting discoveries? (For instance: Did everyone find mode(s)? Did anyone have a measure of center that was dramatically influenced by an outlier?)
+@Q{When you compared your findings with other students, did you make any interesting discoveries? (For instance: Did everyone find mode(s)? Did anyone have a measure of center that was dramatically influenced by an outlier?)}
+}
 
 == Additional Exercises
 @slidebreak{Supplemental}
 
 - @opt-starter-file{matching-modes}
-
-
-

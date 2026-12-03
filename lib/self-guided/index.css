@@ -22,9 +22,13 @@ main {
   padding:    20px;
 }
 
-#pages { display: flex; column-gap: 40px; flex-grow: 1; }
+/* align-items: center keeps #buttons at its own natural height, centered
+   against whichever pane is taller, instead of stretching to match it. */
+#pages { display: flex; column-gap: 40px; flex-grow: 1; align-items: center; }
 
-#pages>div {
+/* #leftPane and #rightPane get the boxed "page" look; #buttons (also a
+   flex child of #pages, sitting between them) explicitly does not. */
+#pages>#leftPane, #pages>#rightPane {
   box-shadow:   inset 0px 0px 5px black;
   border-radius:20px;
   border:       solid 1px black;
@@ -34,7 +38,15 @@ main {
 }
 
 #leftPane { padding: 20px; max-width: 500px; }
+#leftPane .vspace { display: inline-block; }
 #rightPane { flex-grow: 1; }
+/* Unlike EditorPane/ImagePane/VideoPane, which want to fill #rightPane
+   edge-to-edge, a @selfguidedpanebreak's plain-text pane reads better
+   with the same padding as the left pane. */
+#rightPane .pane-text { padding: 20px; }
+
+#pages.no-right-pane #leftPane { max-width: none; flex-grow: 1; }
+#pages.no-right-pane #rightPane { display: none; }
 
 #banner {
   border-bottom: solid 2px black;
@@ -81,12 +93,15 @@ main {
   background: lightblue;
 }
 
+/* A real flex child of #pages, sitting between #leftPane and #rightPane
+   (see SelfGuided.jsx), instead of the previous position:absolute overlay
+   guessed to sit in the gap by pixel math -- which put it on top of
+   whichever pane's content happened to be at viewport-center, especially
+   once a pane's own content (e.g. the Pyret editor) scrolls independently
+   of the page. As a flex child it can never overlap either pane. */
 #buttons {
-  position: absolute;
-  top: 50%;
-  left: calc(max(320px, min(49%, 500px)));
   text-align: center;
-  z-index: 9;
+  flex-shrink: 0;
 }
 
 #progressbar{
@@ -98,6 +113,7 @@ main {
 
 /* Hide lesson elements that don't belong in self-guided mode */
 .notselfguided, .section-link, .duration, .teacherNote, .optionaltag, .strategy-box, .q-and-a { display: none; }
+tr:has(.notselfguided) { display: none; }
 
 .ablockitem {
   display: none;
@@ -108,6 +124,44 @@ main {
   display: block;
   text-align: center;
 }
+
+/* Ruby annotations under contract types, e.g. `String` with `message`
+   printed beneath it in a `# text :: (String, Number, String) -> Image`
+   signature. Ported from lib/core.less (.fitb/.fitbruby/.ruby rules) --
+   the self-guided app only pulls in each lesson's own inline <style>
+   blocks (see extract_self_guided in lib/maker/do-postproc.lua), not the
+   main site stylesheet, so these base rules have to be repeated here. */
+.fitbruby::before, .fitb::before { content: '\200b'; }
+.fitbruby { margin-bottom: 0.75em; }
+
+.fitb, .fitbruby {
+  padding-top: 1.2em;
+  position: relative;
+  display: inline-block;
+  min-width: 4em;
+  text-align: center;
+  line-height: 1em;
+  border-bottom: solid thin black;
+  vertical-align: baseline;
+}
+
+.fitbruby .ruby {
+  position: absolute;
+  display: inline-block;
+  bottom: -11.85px;
+  left: 0;
+  font-size: 9.5px;
+  line-height: 14px;
+  font-weight: normal;
+  width: 100%;
+  text-align: center;
+  font-style: normal;
+  font-family: var(--text-font, Lato, "Century Gothic", Arial, Helvetica, sans-serif);
+  white-space: nowrap;
+  user-select: none;
+}
+.ruby * { font-family: var(--text-font, Lato, "Century Gothic", Arial, Helvetica, sans-serif) !important; background: none !important; }
+.ruby sup { top: -0.3em; font-size: 7px; }
 
 @media (prefers-color-scheme: light) {
   :root {

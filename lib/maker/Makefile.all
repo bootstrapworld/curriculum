@@ -103,6 +103,10 @@ phases:
 	@echo ➤ Find the files that need updating
 	@rm -f distribution/$(NATLANG)/lib/dependency-graph.js
 	@$(MAKE) --no-print-directory -f $(MAKE_DIR)Makefile.phase2
+	@if test ! -d $(TOPDIR)/distribution/$(NATLANG)/Soekia; then \
+	    echo ➤ Clone SoekiaGPT; \
+	    git clone --depth 1 --branch bootstrap https://github.com/bootstrapworld/SoekiaGPT $(TOPDIR)/distribution/$(NATLANG)/Soekia; \
+	fi
 
 ###############################################################################
 
@@ -113,6 +117,14 @@ book:
 
 linkcheck:
 	@$(MAKE) LINKCHECK=yes
+
+###############################################################################
+
+# Not part of the default `make` (it costs ~0.6-0.7s every single build for
+# something a normal edit loop never needs) -- run explicitly when you
+# actually want the standards-coverage report.
+coverage:
+	@$(MAKE) COVERAGE=yes
 
 ###############################################################################
 
@@ -136,6 +148,7 @@ force:
 deploy:
 	rm -fr $(TOPDIR)/distribution
 	$(MAKE) book
+	$(TOPDIR)/build-mdquiz --skip-make
 	NATLANG=en-us node lib/maker/screenshot-elts.js
 	$(MAKE_DIR)deploy-to-hostinger.sh
 
@@ -145,12 +158,6 @@ screenshots:
 
 quick-deploy:
 	$(MAKE_DIR)deploy-to-hostinger.sh
-
-###############################################################################
-
-csv:
-	$(MAKE)
-	$(TOPDIR)/lib/make-wp-csv.rkt
 
 ###############################################################################
 

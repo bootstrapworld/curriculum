@@ -1,0 +1,114 @@
+= Computing Probability
+++++
+<style>
+	.lyrics { counter: line-number 0; }
+	.lyrics .paragraph { counter-increment: line-number; margin: 0.5ex 0 !important; }
+	.lyrics .sectionbody > * { position: relative; }
+	.lyrics .sectionbody p { margin-left: 2em !important; }
+	.lyrics .sectionbody p:before {
+		color: gray;
+		display: inline-block;
+		content: counter(line-number) !important;
+		position: absolute;
+		left: 0;
+		width: 100%;
+		border-bottom: 1px dashed #ddd;
+	}
+	.lyrics .indentedpara p:before { left: -3em; width: calc(100% + 3em);}
+	.lyrics p { font-size: 16px !important; }
+	.lyrics .indentedpara { margin-left: 4em; }
+</style>
+++++
+
+== document-2
+
+[.lyrics]
+--
+*There was an old lady who swallowed a fly*
+
+@vspace{1em}
+
+There was an old lady who swallowed a fly,
+
+I don't know why she swallowed a fly – perhaps she'll die!
+
+@vspace{1em}
+
+There was an old lady who swallowed a spider
+
+That wriggled and jiggled and tickled inside her;
+
+@indented{She swallowed the spider to catch the fly;}
+
+I don't know why she swallowed a fly – perhaps she'll die!
+
+@vspace{1em}
+
+There was an old lady who swallowed a bird;
+
+How absurd to swallow a bird!
+
+@indented{She swallowed the bird to catch the spider
+
+That wriggled and jiggled and tickled inside her,
+
+She swallowed the spider to catch the fly;}
+
+I don't know why she swallowed a fly – perhaps she'll die!
+
+@vspace{1em}
+
+There was an old lady who swallowed a cat;
+
+Well, fancy that, she swallowed a cat!
+
+@indented{She swallowed the cat to catch the bird,
+
+She swallowed the bird to catch the spider
+
+That wriggled and jiggled and tickled inside her,
+
+She swallowed the spider to catch the fly;}
+
+I don't know why she swallowed a fly – perhaps she'll die!
+--
+
+== Swallowed a...
+
+Find the ratio representing the likelihood that she swallowed each of the animals. __Remember: **the title of the song is part of the corpus!**__
+
+@vspace{1em}
+
+@n @hspace{1em}
+@math{p(fly | swallowed a) =}
+@math{\frac
+	{\textit{count(swallowed a fly)}}
+	{\textit{count(swallowed a...)}}
+= {\frac{}{10}}}
+
+@n @hspace{1em}
+@math{p(spider | swallowed a) =}
+@math{\frac
+	{\textit{count(swallowed a spider)}}
+	{\textit{count(swallowed a...)}}
+= {\frac{}{10}}}
+
+@n @hspace{1em}
+@math{p(bird | swallowed a) =}
+@math{\frac
+	{\textit{count(swallowed a bird)}}
+	{\textit{count(swallowed a...)}}
+= {\frac{}{10}}}
+
+@n @hspace{1em}
+@math{p(cat | swallowed a) =}
+@math{\frac
+	{\textit{count(swallowed a cat)}}
+	{\textit{count(swallowed a...)}}
+= {\frac{}{10}}}
+
+@n Across the entire corpus, the old lady _most likely_ swallowed a @fitb{10em}{@ifsoln{fly (6/10)}}. 
+
+@n The second most likely option is that she swallowed a @fitb{10em}{@ifsoln{cat (2/10)}}. 
+
+@n There is an equal probability that she swallowed a @fitb{10em}{@ifsoln{spider (1/10)}} or a @fitb{10em}{@ifsoln{bird (1/10)}}.

@@ -2,7 +2,7 @@
 ++++
 <style>
 .center { padding: 0 !important; }
-.autonum { padding-top: 0.7rem !important; }
+.autonum { padding-top: 0.7em !important; }
 </style>
 ++++
 == Warmup: Play A Game of Tic Tac Toe
@@ -25,32 +25,29 @@
 
 == Design a Tic Tac Toe Notation
 
-
 In order to communicate with Soekia about tic tac toe games, we'll need to record the moves using an annotation.
 
 - Let's think of the 3x3 tic-tac-toe grid as a first quadrant coordinate plane with the origin (0,0) in the bottom left corner
 - For each move, our notation must indicate: 
   * the player whose turn it is (X or O)
   * the ordered pair (x, y) for the location of the player's move on that turn 
+- The resulting annotation looks like this:
+  * X31 - player X makes a move in the bottom right corner
+  * O12 - player O makes a move in the middle of the left column
 
 @n How would you annotate the first turn (above)? @fitb{10em}{} @hspace{5em} The second turn? @fitb{10em}{}
 
 == Annotating a Game of Tic Tac Toe
 
-@center{@image{../images/tic-tac-toe-5-turns.png, 650}}
+@n Describe each move in the 5-turn sequence below using our annotation.
 
-@n Complete the table by translating the 5 turn sequence above into our tic tac toe annotation.
-@indented{_For Reference:_ 
+@center{@image{../images/tic-tac-toe-5-turns-no-num.png, 650}}
 
-- _If player X makes a move in the bottom right corner, we would describe that turn as: {nbsp} X31_
-- _If player O makes a move in the middle of the left column, we would describe that turn as: {nbsp} O12_
-}
-
-[cols="^1a,^1a,^1a,^1a,^1a", options="header"]
-|===
-| 1st move  	| 2nd move  	| 3rd move  	| 4th move 		| 5th move
-| @ifsoln{X22}	| @ifsoln{O23}	| @ifsoln{X21}	| @ifsoln{O13}	| @ifsoln{X33}	@vspace{1ex}
-|===
+@hspace{3em} *1st move:* @fitb{3em}{@ifsoln{X22}}
+@hspace{3em} *2nd move:* @fitb{3em}{@ifsoln{O23}}
+@hspace{2em} *3rd move:* @fitb{3em}{@ifsoln{X21}}
+@hspace{2em} *4th move:* @fitb{3em}{@ifsoln{O13}}
+@hspace{3em} *5th move:* @fitb{3em}{@ifsoln{X33}}
 
 == Translating Notation to the Game Board
 

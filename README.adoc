@@ -90,7 +90,7 @@ You can skip this section and scroll down to your operating system if you're rea
 
 * Most packages can be installed via `brew`, with the following terminal command:
 +
-  brew install gnu-sed curl make coreutils gnu-tar lua asciidoctor pkg-config cairo pango libpng jpeg giflib librsvg pixman nvm jq racket findutils
+  brew install gnu-sed curl make coreutils gnu-tar lua asciidoctor pkg-config cairo pango libpng jpeg giflib librsvg pixman nvm jq racket findutils mkcert
 
 * Mac users will also need to add these unix tools to their `$PATH`. In the terminal, run `open ~/.zshrc` to edit your configuration file. Add the following to the bottom of the file, then save and quit-and-reopen your terminal:
 +
@@ -102,6 +102,8 @@ You can skip this section and scroll down to your operating system if you're rea
   fi
 
 * Finally, run `npm install` to download and install the various node modules described above
+
+* If you want to live-test features that require being logged into BootstrapWorld.org (such as quiz link generation), run `mkcert --install` and follow the instructions in your terminal
 
 === In Unix or WSL...
 
@@ -122,6 +124,9 @@ You can skip this section and scroll down to your operating system if you're rea
 
 * Finally, run `npm install` to download and install the various node modules described above
 
+* If you want to live-test features that require being logged into BootstrapWorld.org (such as quiz link generation), run `mkcert --install` and follow the instructions in your terminal
+
+
 === Additional Tools for Sublime
 
 If you use the https://www.sublimetext.com/[Sublime Text Editor], we've also created some tools that make authoring more pleasant and readable.
@@ -134,6 +139,10 @@ If you use the https://www.sublimetext.com/[Sublime Text Editor], we've also cre
 * Copy both files from the `curriculum/lib/sublime-settings` folder into your `Sublime Text/Packages/User` folder.
 * Quit and relaunch Sublime Text.
 * Navigate to the View dropdown menu and select Syntax. Switch the mode from Asciidoctor to Asciidoctor+ when viewing an .adoc file. Sublime will remember your preference for all future adoc files.
+
+== Authoring using the hot-reload server
+
+The most common modality for authors is to launch the authoring server (`./author`), then simply edit the curriculum files using Sublime, VSCode, or your favorite text editor. Edits will automatically trigger a rebuild of the affected files, and your browser will automatically reload to any files that have changed.
 
 == Building and deploying using the Makefile
 
@@ -152,8 +161,13 @@ to populate the `distribution/` directory with the built documentation.
 - `clean` -- removes `distribution/` so the next make builds from
   scratch. If this is the only option, there is no build done!
 
-- `csv` -- makes a CSV version of the entire converted (`en-us` version
-  only, for now) docs in `distribution/en-us/curriculum.csv`
+- `coverage` -- builds and additionally generates the standards-coverage
+  report. By default this isn't done, since it costs time on every build
+  for something a normal edit loop never needs
+
+- `debug` -- equivalent to `force DEBUGADOC=yes`: a full clean rebuild
+  with Asciidoctor run individually on each file, to help locate AsciiDoc
+  syntax errors
 
 - `deploy` -- deploys. (See section on "Deployment")
 
@@ -165,12 +179,27 @@ to populate the `distribution/` directory with the built documentation.
   the documents to ensure they are valid. By default, this check isn't
   done to save time
 
+- `mdquiz` -- builds the quiz/assessment pages (equivalent to running
+  `./build-mdquiz`; see link:README-mdquiz.adoc[])
+
+- `quick-deploy` -- re-runs just the deploy-to-hostinger step, without
+  rebuilding `distribution/`, PDFs, quizzes, or screenshots first. Useful
+  when only the already-built `distribution/` needs to be re-pushed
+
+- `screenshots` -- (re)generates the screenshot images embedded in some
+  pages, without doing anything else
+
+- `self-guided` -- builds the production bundles for self-guided lessons
+  (equivalent to running `./build-all-self-guideds`; see
+  link:README-self-guided.adoc[]). This is processor-intensive and is
+  only needed before deployment
+
 `make` can take the following variable settings on the command line to guide the
 build:
 
 - `NATLANG=lang` -- builds for the natural language `lang`. The default is
-  `en-us` (**En**glish *US*) . Currently, the only other language that has
-  significant support is `es-mx` (**es**pañol **m**e**x**icano)
+  `en-us` (**En**glish *US*) . The other languages with significant support
+  are `es-mx` (**es**pañol **m**e**x**icano) and `fr` (**fr**ançais)
 
 - `SEMESTER=season` -- typically either `fall` or
   `spring`. The default is `fall`
@@ -624,13 +653,15 @@ various standards. For now, these are:
 
   standards-cc-ela-dictionary.json
   standards-cc-math-dictionary.json
-  standards-cc-states-dictionary.json
   standards-csta-dictionary.json
   standards-ia-dictionary.json
   standards-k12cs-dictionary.json
   standards-ma-dictionary.json
+  standards-mn-dictionary.json
   standards-ngss-dictionary.json
   standards-ok-dictionary.json
+  standards-or-dictionary.json
+  standards-tx-dictionary.json
 
 Each dictionary entry associates an educational standard label with its description
 and all the lessons that comply with it. E.g., the following is an entry in the
@@ -797,17 +828,13 @@ constituent lessons are collected into a file
 `pathway-standards.shtml` that is linked to in the narrative
 page.
 
-// doesn't look like we're using shadowing glossaries anymore?
-
-There can be auxiliary glossary files in `lib/` that can be used
-to _shadow_ the main glossary for particular lessons. For now,
-the only such shadowing glossary file is `glossary-terms-ss.json`,
-used for Social-Studies lessons.
-
-In order for a lesson `lessonA` to use a shadowing glossary, its
-directory, i.e., `lessons/lessonA/langs/en-us`, should contain a
-file `shadow-glossary.txt` that contains the name of the
-shadowing glossary file.
+The preprocessor still supports _shadowing_ the main glossary for
+particular lessons -- a lesson's directory, i.e.,
+`lessons/lessonA/langs/en-us`, can contain a file
+`shadow-glossary.txt` naming an auxiliary glossary file in `lib/` to
+use instead of `glossary-terms.json` for that lesson -- but no such
+shadowing glossary file currently exists in the repo, so this
+mechanism is unused at the moment.
 
 ===== Syntax of the glossary-terms.json file
 
@@ -1182,3 +1209,71 @@ enclose CSS classes and/or an ID around arbitrary (i.e., in-line)
 text. ``@span``s may be nested. `@span`’s first argument of
 classes and ID is specified in the same way as for blocks,
 without the brackets.
+
+==== Tuning the height of fill-in-the-blanks: the `--blank` properties
+
+`@fitb`, `@fitbruby` and `@blanklines` are all different forms of "fill in the blank" elements:
+
+- @`fitb{3em}{salmon}` - displays a blank line 3em wide, with the word "salmon" inside
+- @`fitbruby{6em}{salmon}{fish species}` - displays a blank line 6em wide, with the word "salmon" inside, and the ruby "fish species" underneath
+- @blanklines{4}{Four interesting things about salmon} - displays four blank lines, with the text "Four interesting things about salmon" word-wrapped within them.
+
+`@blanklines` can be any number of lines *tall*, whereas `@fitb` and `@fitbruby` are always the fixed height but have variable *width* (3em, 6em, etc.). Leaving the width blank makes the element stretch to the right edge of the containing block.
+
+Each element serves a slightly different purpose for filling-in-the-blanks, and requires very different DOM and rendering behind the scenes. But for author trying to size those elements, we'd _like_ to treat them as all just one thing: if I want them all extra tall or extra short, I want to be able to specify it in one place. One option is to set these using a complex selector: like `padding-top`, `line-height`, or `margin-top`:
+
+`.fitb, .fitbruby, .blanklines { padding-top: 1.2em; }`
+
+There are two problems with this approach. One is that the selectors are more complicated than necessary, and adding a `@fitbruby` to a page that had none requires that the author remember to update the selector. The other is consistency: authors use padding, margin, or line-height throughout the codebase, leading to spaghetti code that is difficult to maintain. Copying-and-pasting makes these problems much worse. And if we ever want to change our standard line-height for these elements, _every single page_ with a custom rule for any of these elements and any of these properties will have to be updated!
+
+To address this complexity, all three elements are controlled by a single CSS *custom property*, with (rarely-used) options to apply it differently to different elements on the same page.
+
+[cols="2,3,4", options="header"]
+|===
+| Property | What it controls | Default
+
+| `--blank-height`
+| The shared lever: height of every `@fitb`, `@fitbruby` and `@blanklines` line within the scope where it is set.
+| `2.2em` (on `div#body`)
+
+| `--fitb-height`
+| Overrides `--blank-height` for `@fitb` and `@fitbruby` only, leaving nearby `@blanklines` alone.
+| falls back to `--blank-height`
+
+| `--blanklines-height`
+| Overrides `--blank-height` for `@blanklines` only, leaving nearby `@fitb`/`@fitbruby` alone.
+| falls back to `--blank-height`
+|===
+
+A custom property can be set on the blank itself or on any ancestor, and it is inherited by everything beneath it. To tweak the value for every fill-in-the-blank element on a page, declare the property on the _whole page_:
+
+*The Old Way:* `div#body .fitb { padding-top: 2.2em; }` +
+*The New Way:* `div#body { --blank-height: 2.2em; }`
+
+Here's an example of a page that sets the height at three different scopes:
+
+- one height for every blank on the page (`@fitb`, `@fitbruby` and `@blanklines`)
+- another for blanks inside a table cell
+- another for all `@fitbruby`s on the page
+
+[source]
+----
+++++
+<style>
+#content           { --blank-height: calc(0.5em + 1em); } /* every blank on the page */
+#content td        { --blank-height: calc(0.2em + 1em); } /* only blanks inside table cells */
+#content .fitbruby { --fitb-height: calc(0.3em + 1em); }  /* only fitbruby blanks */
+</style>
+++++
+----
+
+===== Guidelines
+
+* *Write the value as `calc(Xem + 1em)`.* The `1em` is the line of text itself; `X` is the extra room a student gets to write in. A smaller `X` gives a tighter page. This is the convention used across the corpus.
+* *Use `em`, never `rem`.* `em` resolves against the workbook page's font size, which is the same on screen and in print. `rem` resolves against `<html>`, which is 16px on screen but 9pt in print, so a `rem` value makes the page drift between the two.
+* `@blanklines` draws its rules as real bottom borders at `--blank-height` intervals (see `drawBlankLines()` in `lib/page-render.js`), matching the stroke that `@fitb` uses. It reserves exactly `n * --blank-height`, so `@blanklines{3}` takes the same room as three `@fitb` lines.
+* Reach for `--fitb-height` or `--blanklines-height` only when a page deliberately needs the two kinds of line to differ. Inside Circles of Evaluation, `.fitb` is already set to a compact `--fitb-height: 1em` for this reason.
+
+===== See also
+
+`@fitb{width}{answer}` takes an optional width (e.g. `@fitb{8em}{}`); with no width, the blank stretches to the right edge of the containing block. Prefer `em` for widths too, for the same screen/print reason as above.

@@ -5,7 +5,6 @@ phase1: node_modules initialization .git/hooks/pre-commit courses-and-lessons pa
 ###############################################################################
 
 initialization:
-	@. ${HOME}/.nvm/nvm.sh && nvm use 22.5
 	@mkdir -p $(PROGDIR)
 	@$(CP) -upr shared/langs/en-us/* $(PROGDIR)
 	@$(CP) -p node_modules/codemirror/lib/codemirror.css distribution/$(NATLANG)/lib
@@ -24,11 +23,13 @@ initialization:
 	@$(CP) -upr shared/langs/en-us/docroot/* distribution/$(NATLANG)
 	@if test $(NATLANG) != en-us -a -d shared/langs/$(NATLANG)/docroot; then \
 		$(CP) -upr shared/langs/$(NATLANG)/docroot/* distribution/$(NATLANG); fi
+	@$(MAKE_DIR)splice-docroot.lua
 	@for f in distribution/$(NATLANG)/*html; do $(SED) -i -e "s/SEMESTER_YEAR/$(SEMESTER)$(YEAR)/g" $$f; done
 	@mkdir -p distribution/$(NATLANG)/pages/.cached
 	@mkdir -p distribution/$(NATLANG)/textbooks/.cached
 	@$(CP) -p lib/*.html $(PROGDIR)
 	@$(CP) -p lib/*.rkt $(PROGDIR)
+	@raco make $(PROGDIR)/adocables-preproc.rkt
 	@$(CP) -p lib/*.json $(PROGDIR)
 	@$(CP) -p lib/*.pdf distribution/$(NATLANG)/lib
 	@$(CP) -p lib/*.css distribution/$(NATLANG)/lib
@@ -60,7 +61,6 @@ initialization:
 # but I don't think it buys us much
 
 node_modules:
-	@. ${HOME}/.nvm/nvm.sh && nvm use 22.5
 	npm explore npm/node_modules/@npmcli/run-script -g -- npm_config_global=false npm install node-gyp@latest
 	npm install
 

@@ -1,0 +1,139 @@
+= Solving 2-Step Equations (Practice)
+++++
+<style>
+/* Blanks where students write math should be tall */
+#content { --fitb-height: 3.5em; }
+
+/* Blanks where students just write a check (in a table) should be short */
+#content td { --fitb-height: 1.5em; }
+
+table+table {
+	border-top: solid 1px black !important;
+	margin-top: 2em! important;
+}
+
+/* equation grid styling */
+#content .equation-grid p {
+  padding-top:			0.25em;
+  display:              grid;
+  grid-template-columns:10fr 1fr 10fr 10fr;
+  gap:                  2.5em 0.75em; /* Row gap, Column gap */
+  row-rule: 			1px solid #ccc; /* Draws a line in the center of the row-gap */
+  align-items: 			center;
+  counter-reset:        eq-counter; /* Initialize the counter */
+}
+
+#content .equation-grid p:before { }
+
+/* Make the first row in our grid (the OG equation) bold */
+#content .equation-grid p > :nth-child(-n + 4) { font-weight: bold !important; }
+#content .equation-grid p > * { line-height: 1.5 !important; }
+
+#content .equation-grid p .stepNum {
+  counter-increment: eq-counter;
+  padding-left: 2em; /* Extra breathing room between equation and number */
+  color: #666;
+}
+/*#content .equation-grid p .stepNum::before { content: counter(eq-counter) ". "; }*/
+#content .equation-grid p .stepNum { text-align: left; width:18em; }
+
+/* mathunicode */
+.equation-grid p .mathunicode, .equation-grid p .MathJax { line-height: unset !important; }
+#content .equation-grid p *:nth-child(4n + 1) { text-align: right;  }
+#content .equation-grid p *:nth-child(4n + 2) { text-align: center; }
+#content .equation-grid p *:nth-child(4n + 3) { text-align: left;   }
+</style>
+++++
+
+For each of the equations below, consider which moves you _could_ make, then choose the best one and transform the equation. Repeat until you have solved for the unknown. _If you're not sure about an equation, try drawing them as Circles of Evaluation first!_
+
+[cols="^1a,^1a,^1a,^1a", stripes="none", frame="none"]
+|===
+| Computation
+| Commutative
+| Associative
+| Additive Identity
+
+| Multiplicative Identity
+| Additive Inverse
+| Multiplicative Inverse
+| Distribution
+|===
+
+[.FillVerticalSpace, cols="1a,20a", frame="none", grid="none"]
+|===
+| @n
+| [.equation-grid]
+@math{6d − 9}
+@math{=}
+@math{−8}
+@span{.stepNum}{Original Equation}
+@span{}{@ifsoln{@math{6d − 9 + 9}}}
+@math{=}
+@span{}{@ifsoln{@math{−8 + 9}}}
+@span{}{@ifsoln{@span{.stepNum}{Add 9 to both sides}}}
+@span{}{@ifsoln{@math{6d}}}
+@math{=}
+@span{}{@ifsoln{@math{1}}}
+@span{}{@ifsoln{@span{.stepNum}{Additive Inverse and Computation}}}
+@span{}{@ifsoln{@math{6d \div 6}}}
+@math{=}
+@span{}{@ifsoln{@math{1 \div 6}}}
+@span{}{@ifsoln{@span{.stepNum}{Divide both sides by 6}}}
+@span{}{@ifsoln{@math{d}}}
+@math{=}
+@span{}{@ifsoln{@math{\frac{1}{6}}}}
+@span{}{@ifsoln{@span{.stepNum}{Multiplicative Inverse and Computation}}}
+|===
+
+[.FillVerticalSpace, cols="1a,20a", frame="none", grid="none"]
+|===
+| @n
+| [.equation-grid]
+@math{−11}
+@math{=}
+@math{2w − 7}
+@span{.stepNum}{Original Equation}
+@span{}{@ifsoln{@math{−11 + 7}}}
+@math{=}
+@span{}{@ifsoln{@math{2w − 7 + 7}}}
+@span{}{@ifsoln{@span{.stepNum}{Add 7 to both sides}}}
+@span{}{@ifsoln{@math{−4}}}
+@math{=}
+@span{}{@ifsoln{@math{2w}}}
+@span{}{@ifsoln{@span{.stepNum}{Additive Inverse and Computation}}}
+@span{}{@ifsoln{@math{−4 \div 2}}}
+@math{=}
+@span{}{@ifsoln{@math{2w \div 2}}}
+@span{}{@ifsoln{@span{.stepNum}{Divide both sides by 2}}}
+@span{}{@ifsoln{@math{−2}}}
+@math{=}
+@span{}{@ifsoln{@math{w}}}
+@span{}{@ifsoln{@span{.stepNum}{Multiplicative Inverse and Computation}}}
+|===
+
+[.FillVerticalSpace, cols="1a,20a", frame="none", grid="none"]
+|===
+| @n
+| [.equation-grid]
+@math{\frac{r}{4} + 6}
+@math{=}
+@math{2}
+@span{.stepNum}{Original Equation}
+@span{}{@ifsoln{@math{\frac{r}{4} + 6 − 6}}}
+@math{=}
+@span{}{@ifsoln{@math{2 − 6}}}
+@span{}{@ifsoln{@span{.stepNum}{Subtract 6 from both sides}}}
+@span{}{@ifsoln{@math{\frac{r}{4}}}}
+@math{=}
+@span{}{@ifsoln{@math{−4}}}
+@span{}{@ifsoln{@span{.stepNum}{Additive Inverse and Computation}}}
+@span{}{@ifsoln{@math{\frac{r}{4} \times 4}}}
+@math{=}
+@span{}{@ifsoln{@math{−4 \times 4}}}
+@span{}{@ifsoln{@span{.stepNum}{Multiply both sides by 4}}}
+@span{}{@ifsoln{@math{r}}}
+@math{=}
+@span{}{@ifsoln{@math{−16}}}
+@span{}{@ifsoln{@span{.stepNum}{Multiplicative Inverse and Computation}}}
+|===
