@@ -2,7 +2,8 @@
 """
 pdf-diff.py  OLD_DIST_DIR  NEW_DIST_DIR  [--out DIFF_DIR] [--threshold N] [--dpi N]
 
-Compares every PDF found in both trees (matched by relative path).
+Compares every PDF found in both trees (matched by relative path), but only
+those inside a solution-pages/ folder; all other PDFs are ignored.
 For each differing page, saves a red-highlighted diff image to DIFF_DIR.
 
 Options:
@@ -21,8 +22,13 @@ from pathlib import Path
 
 
 def find_pdfs(root):
+    """Map relative path -> path for PDFs located inside a solution-pages/ folder."""
     root = Path(root)
-    return {p.relative_to(root): p for p in root.rglob("*.pdf")}
+    return {
+        p.relative_to(root): p
+        for p in root.rglob("*.pdf")
+        if "solution-pages" in p.relative_to(root).parts[:-1]
+    }
 
 
 def rasterize(pdf_path, dpi, out_dir):
