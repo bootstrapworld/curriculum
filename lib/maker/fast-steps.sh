@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+# Environment (TOPDIR, MAKE_DIR, SETUP_*, ADOC*_INPUT, ...) comes from Makefile.fast.
+# $@ = lessons/**/langs/<natlang> directories whose pages changed.
+# Exit 5 if the edit changed something other files are built from (a page title, the lesson's
+# metadata): only a full make rebuilds those.
+set -e
+D=distribution/$NATLANG
+lessons_txt=$(mktemp)
+
+# Everything lib/maker/make-dependency-graph.lua and the lesson plan read about these lessons: all
+# that is cached for the lesson and its pages, except generated html/asc and per-run page-primitive files.
+graph_inputs_digest() {
+  local src bare
+  for src in "$@"; do
+    bare=$(basename "${src%/langs/*}")
+    find "$D/lessons/$bare/.cached" "$D/lessons/$bare/pages/.cached" -type f          ! -name '*.asc' ! -name '*.html' ! -name '.pageprim-*' ! -name '.page.starterfiles' ! -name '.page.optstarterfiles'          -print0 2>/dev/null
+  done | xargs -0 cksum 2>/dev/null | sort | cksum
+}
+digest_before=$(graph_inputs_digest "$@")
+
+# 1. update the lesson in distribution/ (what phase1 does per lesson), without wiping and re-copying it.
+# The starter files each page uses are appended to a lesson-level file as pages are preprocessed, and
+# setting the lesson up deletes it because a full build re-preprocesses every page. We only
+# re-preprocess the edited one, so carry the file across (an edit that uses a new starter file makes
+# collect-specials warn, which sends the edit to a full make).
+keepdir=$(mktemp -d)
+for src in "$@"; do
+  bare=$(basename "${src%/langs/*}")
+  for f in .page.starterfiles .page.optstarterfiles; do
+    test -f "$D/lessons/$bare/.cached/$f" && cp -p "$D/lessons/$bare/.cached/$f" "$keepdir/$bare$f"
+  done
+  MASSAGE_KEEP=1 "$MAKE_DIR"massage-distribution-lesson.sh "$src" "$D/lessons/$bare"
+  for f in .page.starterfiles .page.optstarterfiles; do
+    test -f "$keepdir/$bare$f" && cp -p "$keepdir/$bare$f" "$D/lessons/$bare/.cached/$f"
+  done
+done
+rm -rf "$keepdir"
+
+# 2. fresh batch-file lists, naming only the stale adocs of those lessons
+for v in SETUP_PATHWAYINDEPENDENT SETUP_WORKBOOKPAGE SETUP_LESSONPLAN SETUP_PATHWAYRESOURCE \
+         SETUP_PATHWAYNARRATIVE SETUP_PATHWAYINDEPENDENT_PDF SETUP_WORKBOOKPAGE_PDF \
+         SETUP_LESSONPLAN_PDF SETUP_PATHWAYRESOURCE_PDF SETUP_CONTRACTS_PDF; do
+  echo 'return {' > "${!v}"
+done
+rm -f "$MAKE_ERR_LOG" "$ADOC_INPUT" "$PUPPETEER_INPUT"
+
+all_adocs=() lp_adocs=()
+for src in "$@"; do
+  bare=$(basename "${src%/langs/*}")
+  dir=$D/lessons/$bare
+  echo "$bare" >> "$lessons_txt"
+  for f in "$dir"/*/*/*/*.adoc "$dir"/*/*/*.adoc "$dir"/*/*.adoc; do
+    test -f "$f" && all_adocs+=("$f")
+  done
+  test -f "$dir/index.adoc" && lp_adocs+=("$dir/index.adoc")
+done
+# an adoc is stale when its generated .asc is missing or older (what collect-stale-adocs.lua checks)
+add_stale() { # setup-file, adoc...
+  local setup=$1 f a b; shift
+  for f in "$@"; do
+    b=${f##*/}; a="${f%/*}/.cached/.${b%.adoc}.asc"
+    if test ! -f "$a" || test "$f" -nt "$a"; then printf '"%s",
+' "$f" >> "$setup"; fi
+  done
+}
+add_stale "$SETUP_WORKBOOKPAGE" "${all_adocs[@]}"
+add_stale "$SETUP_LESSONPLAN" "${lp_adocs[@]}"
+for v in SETUP_PATHWAYINDEPENDENT SETUP_WORKBOOKPAGE SETUP_LESSONPLAN SETUP_PATHWAYRESOURCE \
+         SETUP_PATHWAYNARRATIVE SETUP_PATHWAYINDEPENDENT_PDF SETUP_WORKBOOKPAGE_PDF \
+         SETUP_LESSONPLAN_PDF SETUP_PATHWAYRESOURCE_PDF SETUP_CONTRACTS_PDF; do
+  echo '}' >> "${!v}"
+done
+
+# 3. preprocess, convert, collect info, postprocess -- only what is stale
+"$MAKE_DIR"do-setup.lua
+if test -s "$ADOCABLES_INPUT"; then "$PROGDIR"/adocables-preproc.rkt "$ADOCABLES_INPUT"; fi
+if test -s "$ADOC_INPUT"; then "$MAKE_DIR"run-asciidoctor.sh; fi
+LESSONS_LIST_FILE="$lessons_txt" "$MAKE_DIR"collect-specials.lua 1/1
+"$MAKE_DIR"do-postproc.lua 1/1
+rm -f "$lessons_txt"
+
+# 4. a changed title or other lesson info means other files (the lesson plan, lib/dependency-graph.js)
+# are stale too
+if test "$digest_before" != "$(graph_inputs_digest "$@")"; then
+  echo "fast path: this edit changed a title or other lesson info" >&2
+  exit 5
+fi
