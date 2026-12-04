@@ -14,14 +14,22 @@ for f in "$@"; do
   rel=${f#"$PWD"/}
   case "$rel" in
     lessons/*/langs/$NATLANG/pages/*.adoc) ;;
+    lessons/*/langs/$NATLANG/index.adoc) ;;
     *) exit 3 ;;
   esac
   test -f "$rel" || exit 3                      # deleted or renamed away
-  langsdir=${rel%%/pages/*}                     # lessons/<..>/<lesson>/langs/<natlang>
-  bare=$(basename "${langsdir%/langs/*}")
-  inpages=${rel#*/pages/}
-  case "$inpages" in */*) exit 3 ;; esac        # pages/<something>/x.adoc: let make handle it
-  test -f "$D/lessons/$bare/pages/$inpages" || exit 3   # a new page
+  case "$rel" in
+    */index.adoc)                               # the lesson plan
+      langsdir=${rel%/index.adoc}
+      bare=$(basename "${langsdir%/langs/*}")
+      test -f "$D/lessons/$bare/index.adoc" || exit 3 ;;
+    *)
+      langsdir=${rel%%/pages/*}                 # lessons/<..>/<lesson>/langs/<natlang>
+      bare=$(basename "${langsdir%/langs/*}")
+      inpages=${rel#*/pages/}
+      case "$inpages" in */*) exit 3 ;; esac    # pages/<something>/x.adoc: let make handle it
+      test -f "$D/lessons/$bare/pages/$inpages" || exit 3 ;;   # a new page
+  esac
   # A lesson with per-proglang variants (-wescheme, -codap, ...) or per-proglang subdirectories relies on
   # the full build to keep its variants consistent.
   for pl in wescheme pyret codap spreadsheets none; do

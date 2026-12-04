@@ -13,7 +13,7 @@ graph_inputs_digest() {
   local src bare
   for src in "$@"; do
     bare=$(basename "${src%/langs/*}")
-    find "$D/lessons/$bare/.cached" "$D/lessons/$bare/pages/.cached" -type f          ! -name '*.asc' ! -name '*.html' ! -name '.pageprim-*' ! -name '.page.starterfiles' ! -name '.page.optstarterfiles'          -print0 2>/dev/null
+    find "$D/lessons/$bare/.cached" "$D/lessons/$bare/pages/.cached" -type f          ! -name '*.asc' ! -name '*.html' ! -name '.pageprim-*' ! -name 'zlides.md' ! -name '.page.starterfiles' ! -name '.page.optstarterfiles'          -print0 2>/dev/null
   done | xargs -0 cksum 2>/dev/null | sort | cksum
 }
 digest_before=$(graph_inputs_digest "$@")
