@@ -9,14 +9,22 @@ lessons_txt=$(mktemp)
 
 # Everything lib/maker/make-dependency-graph.lua and the lesson plan read about these lessons: all
 # that is cached for the lesson and its pages, except generated html/asc and per-run page-primitive files.
+# (Page titles are compared with trailing whitespace stripped: a full make and a page rebuild disagree on it.)
 graph_inputs_digest() {
-  local src bare
+  local src bare f
   for src in "$@"; do
     bare=$(basename "${src%/langs/*}")
-    find "$D/lessons/$bare/.cached" "$D/lessons/$bare/pages/.cached" -type f          ! -name '*.asc' ! -name '*.html' ! -name '.pageprim-*' ! -name 'zlides.md' ! -name '.page.starterfiles' ! -name '.page.optstarterfiles'          -print0 2>/dev/null
-  done | xargs -0 cksum 2>/dev/null | sort | cksum
+    find "$D/lessons/$bare/.cached" "$D/lessons/$bare/pages/.cached" -type f ! -name '*.titletxt' \
+         ! -name '*.asc' ! -name '*.html' ! -name '.pageprim-*' ! -name 'zlides.md' \
+         ! -name '.page.starterfiles' ! -name '.page.optstarterfiles' -print0 2>/dev/null
+  done | xargs -0 cksum 2>/dev/null | sort
+  for src in "$@"; do
+    bare=$(basename "${src%/langs/*}")
+    find "$D/lessons/$bare/.cached" "$D/lessons/$bare/pages/.cached" -type f -name '*.titletxt' 2>/dev/null |
+      while IFS= read -r f; do printf '%s %s\n' "$f" "$(sed -e 's/[[:space:]]*$//' "$f" | cksum)"; done
+  done | sort
 }
-digest_before=$(graph_inputs_digest "$@")
+digest_before=$(graph_inputs_digest "$@" | cksum)
 
 # 1. update the lesson in distribution/ (what phase1 does per lesson), without wiping and re-copying it.
 # The starter files each page uses are appended to a lesson-level file as pages are preprocessed, and
@@ -79,9 +87,16 @@ LESSONS_LIST_FILE="$lessons_txt" "$MAKE_DIR"collect-specials.lua 1/1
 "$MAKE_DIR"do-postproc.lua 1/1
 rm -f "$lessons_txt"
 
+# a page rebuild leaves trailing whitespace on cached titles that a full make strips; match make so a
+# later full make (and the dependency graph it writes) sees the same titles
+for src in "$@"; do
+  bare=$(basename "${src%/langs/*}")
+  find "$D/lessons/$bare/.cached" "$D/lessons/$bare/pages/.cached" -type f -name '*.titletxt' -exec perl -pi -e 's/[ \t]+$//' {} + 2>/dev/null
+done
+
 # 4. a changed title or other lesson info means other files (the lesson plan, lib/dependency-graph.js)
 # are stale too
-if test "$digest_before" != "$(graph_inputs_digest "$@")"; then
+if test "$digest_before" != "$(graph_inputs_digest "$@" | cksum)"; then
   echo "fast path: this edit changed a title or other lesson info" >&2
   exit 5
 fi

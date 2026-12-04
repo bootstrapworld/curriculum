@@ -44,6 +44,19 @@ for f in "$@"; do
 done
 test ${#srcs[@]} -ge 1 -a ${#srcs[@]} -le 3 || exit 3
 
+# Only one fast rebuild at a time, and never alongside a `make` running in this checkout: either would
+# be rewriting the same files. (A stale lock left by a killed run is detected by its pid.)
+LOCK=distribution/.fast-lock
+if ! mkdir "$LOCK" 2>/dev/null; then
+  if kill -0 "$(cat "$LOCK/pid" 2>/dev/null)" 2>/dev/null; then exit 3; fi
+  rm -rf "$LOCK"; mkdir "$LOCK" 2>/dev/null || exit 3
+fi
+echo $$ > "$LOCK/pid"
+trap 'rm -rf "$LOCK"' EXIT
+for pid in $(pgrep -x make 2>/dev/null); do
+  test "$(lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')" = "$PWD" && exit 3
+done
+
 # Snapshot the lessons (an APFS clone: instant, and it keeps timestamps) so that any problem can be
 # undone exactly -- a failed attempt must leave nothing behind for the next make to trust.
 BK=distribution/.fast-backup
