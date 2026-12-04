@@ -1,0 +1,7 @@
+# Same environment as `make` (exports come from Makefile -> Makefile.all), but only the
+# steps needed to rebuild a few existing workbook pages. See fast-steps.sh.
+include Makefile
+.DEFAULT_GOAL := fast
+
+fast:
+	@$(MAKE_DIR)fast-steps.sh $(LESSONSRC)

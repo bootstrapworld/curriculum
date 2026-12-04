@@ -17,9 +17,15 @@ updatingexistinglesson=
 if test -d "$d"; then
   echo "  " • Updating existing lesson $d
   updatingexistinglesson=yes
-  srcdate=$(dir_timestamp $src)
-  tgtdate=$(dir_timestamp $d)
   deletepdfs=
+  # MASSAGE_KEEP=1 (the author server's fast path, for edits to existing files): never wipe and
+  # re-copy the whole lesson, just update what changed below
+  if test -z "$MASSAGE_KEEP"; then
+    srcdate=$(dir_timestamp $src)
+    tgtdate=$(dir_timestamp $d)
+  else
+    srcdate=0; tgtdate=0
+  fi
   if test $srcdate -gt $tgtdate; then
     echo "    " - Getting fresh $d
     rm -fr $d
