@@ -308,6 +308,9 @@ div#body {
     content: '\00200b';
   }
   ruby { ruby-position: under; }
+  /* a stretch blank is zero-width (its underline is an ::after), so ruby-align:center on the rt would
+     centre it under the caption and start the line mid-caption */
+  ruby:has(> .fitb.stretch) { ruby-align: start; }
   rt {
     font-size:    9.5px;
     line-height:  14px;
@@ -320,7 +323,10 @@ div#body {
   }
   /* rt is sensitive to line-height, so force the same font and special superscript behavior */
   rt * { font-family: @text-font !important; background: none !important; }
-  rt sup { top: -0.3em; font-size: 7px; }
+  /* sub/sup inside a ruby must not grow the line box: line-height:0 + relative offset */
+  rt sub, rt sup { line-height: 0; vertical-align: baseline; position: relative; font-size: 7px; }
+  rt sup { top: -0.3em; }
+  rt sub { top: 0.25em; }
 
   .fitb.stretch {
     margin-left:        5px;

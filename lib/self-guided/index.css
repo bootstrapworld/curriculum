@@ -155,7 +155,10 @@ rt {
   user-select: none;
 }
 rt * { font-family: var(--text-font, Lato, "Century Gothic", Arial, Helvetica, sans-serif) !important; background: none !important; }
-rt sup { top: -0.3em; font-size: 7px; }
+/* sub/sup inside a ruby must not grow the line box: line-height:0 + relative offset */
+rt sub, rt sup { line-height: 0; vertical-align: baseline; position: relative; font-size: 7px; }
+rt sup { top: -0.3em; }
+rt sub { top: 0.25em; }
 
 @media (prefers-color-scheme: light) {
   :root {
