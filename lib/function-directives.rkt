@@ -49,11 +49,13 @@
   (unless (string? s) (set! s (format "~a" s)))
   ; (printf "doing encoded-ans ~s ~s ~s\n" style s show?)
   (let* ([s-og (regexp-replace* #rx"{zwsp}" s "")]
-         [ruby-style (regexp-replace* #rx"\\.fitbruby\\b" style "")])
+         ; .stretch belongs on the blank (.fitb.stretch), not on the <ruby> that wraps it
+         [stretch? (regexp-match? #px"\\.stretch\\b" style)]
+         [ruby-style (regexp-replace* #px"\\.stretch\\b" (regexp-replace* #rx"\\.fitbruby\\b" style "") "")])
     ;(printf "encoded-ans ~s\n ~s\n ~s ~s\n" show? s s-og (string-length s-og))
     (string-append
       (create-begin-tag "ruby" ruby-style)
-      (create-begin-tag "span" ".fitb")
+      (create-begin-tag "span" (if stretch? ".fitb.stretch" ".fitb"))
       (if show?
           (fitb-solution-wrap s)
           (enclose-span ".blank" (string-multiply "&#x5f;" (string-length s-og))))
