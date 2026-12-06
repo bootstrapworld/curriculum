@@ -310,10 +310,11 @@ div#body {
   ruby { ruby-position: under; }
   /* a stretch blank is zero-width (its underline is an ::after), so ruby-align:center on the rt would
      centre it under the caption and start the line mid-caption */
-  ruby:has(> .fitb.stretch) { ruby-align: start; }
+  ruby:has(> .fitb.stretch) { ruby-align: start; padding-left: 5px; }
+  ruby:has(> .fitb.stretch) rt { margin-left: 10px; }
+  ruby:has(> .fitb.stretch):first-child { padding-left: unset; }
   rt {
-    font-size:    9.5px;
-    line-height:  14px;
+    font-size:    10.5px;
     font-weight:  normal;
     font-style:   normal;
     font-family:  @text-font;
@@ -329,7 +330,6 @@ div#body {
   rt sub { top: 0.25em; }
 
   .fitb.stretch {
-    margin-left:        5px;
     vertical-align:     baseline;
     width:              auto;
     border-color:       transparent; /* hide the normal underline */
@@ -418,7 +418,7 @@ body.beta div#body::after {
 div#body:not(.LessonPlan, .narrativepage) p {
   overflow:     hidden;
   margin:       0px;
-  line-height:  1.3;
+  line-height:  1.25;
 }
 
 /* The acknowledgement section should never expand */
@@ -834,7 +834,7 @@ html div#body.workbookpage {
   /* Force acknowledgment section to the bottom of every page */
   .acknowledgment { position: absolute; top: calc(100% + 0.5in); opacity: 0.5; }
 
-  #header > h1:first-child { text-align: center; margin-bottom: 0;}
+  #header > h1:first-child { text-align: center; margin-bottom: 0; padding: 0;}
   h1 { font-weight: bold; }
   /* Code that shows up in headers should not have the usual background */
   h2 .editbox, h2 .editbox *, h2 .pyret { color: black; background: none; margin: 0 5px; }
