@@ -12,14 +12,12 @@
 
 [@lesson-intro-table]
 |===
-
 | Lesson Goals
 | Students will be able to...
 @objectives
 
 | Student-facing Lesson Goals
 |
-
 - Let's use Pyret to build scatter plots and look for relationships between columns.
 
 | Materials
@@ -29,7 +27,6 @@
 | Supplemental Materials
 |[.materials-links]
 @opt-material-links
-
 |===
 
 == Exploring the Data
@@ -72,7 +69,7 @@ In this lesson, we'll explore possible relationships between pitch (type and spe
 @Q{Which quantitative columns appear to have the strongest relationship?}
 @A{hit-angle and hit-distance}
 @Q{Would you describe the relationship as linear? Why?}
-@A{No. Because it's u-shaped, rather than a straight line.}
+@A{No. The points are clustered along a curve rather than a straight line.}
 }
 
 [cols="1,1,1,1"]
@@ -93,7 +90,7 @@ In this lesson, we'll explore possible relationships between pitch (type and spe
 @A{`scatter-plot(curve-table, "id", "hit-angle", "hist-distance")`}
 @Q{Take a moment to make scatter plots comparing `hit-angle` and `hit-distance` for each of the filtered tables defined in the starter file. How do they compare?
 }
-@A{They all more or less make an upside down U shape, but they look slightly different and have a different numbers of points.}
+@A{They all more or less make an upside down U shape, but they look slightly different and have different numbers of points.}
 }
 
 === Investigate
@@ -159,8 +156,11 @@ Have students share their "curves of best fit", encouraging them to identify whe
 === Synthesize
 @slidebreak{Synthesize}
 
-- Why don't linear models work to model the relationship between bat angle and hit distance?
-- What kinds of curves did you draw that fit better?
+@QandA{
+@Q{Why don't linear models work to model the relationship between bat angle and hit distance?}
+@A{Because there isn't a constant rate of change. Instead, there's a tipping point where the hit distance stops increasing and then starts decreasing.}
+}
+
 
 == Quadratic Relationships
 @objective{quadratic-situations}
@@ -190,27 +190,24 @@ Graphs of @vocab{quadratic relationships} are often described as "u-shaped" or "
 | The length of a shadow is long in the morning, shortens as the sun rises, and lengthens as the sun sets.
 
 ^.^| @image{images/parabola-ball-throw.png, }
-^.^| @image{images/shadow-length-curve.png, 200} +
-@image{images/boy-shadow.png, 200}
-
+| @center{@image{images/boy-shadow.png, 225}} +
+@image{images/shadow-length-curve.png, 500}
 |===
-
 
 === Investigate
 @slidebreak{Investigate}
 
 @lesson-instruction{
-Turn to @printable-exercise{classifying-descriptions.adoc} and practice identifying which scenarios are likely best modeled by linear relationships and which are likely best modeled by quadratic relationships.
+Turn to @printable-exercise{classifying-descriptions.adoc} and practice identifying which scenarios are likely better modeled by linear relationships and which are likely better modeled by quadratic relationships.
 }
 
 @slidebreak{Investigate}
 
 @QandA{
-@Q{What characteristics did you look for to identify whether a scenario was likely best-modeled by a linear or quadratic relationship?}
-@A{When there's either a steady increase or a steady decrease, a linear model will likely fit.}
-@A{When there's a high point or a low point at which the change changes direction, a quadratic model will likely be a good fit.}
+@Q{What characteristics did you look for to identify whether a scenario was likely better modeled by a linear or quadratic relationship?}
+@A{When there's either a steady increase or a steady decrease, a linear model will likely fit better.}
+@A{When there's a high point or a low point at which the change changes direction, a quadratic model will likely fit better.}
 }
-
 
 === Synthesize
 @slidebreak{Synthesize}
@@ -223,7 +220,6 @@ Turn to @printable-exercise{classifying-descriptions.adoc} and practice identify
 @A{The temperature of a puddle will warm and then cool over the course of the day. A graph of @math{\text{temp}(\text{time})} will be quadratic.}
 @A{A ball dropped from a tall building will get faster and faster as it falls, so a graph of @math{\text{distance}(\text{time})} will be quadratic.}
 }
-
 
 == Additional Exercises
 
@@ -241,6 +237,3 @@ Turn to @printable-exercise{classifying-descriptions.adoc} and practice identify
 @teacher{
 *NOTE*: While the fuel efficiency dataset used in the optional materials we'll be offering throughout our quadratics lessons is based on real data obtained from the @link{https://tedb.ornl.gov/, Transportation Energy Book}, *it has been augmented with fictional data* in order to provide a sufficiently-rich dataset for student modeling. You can find out more about this augmentation in the README tab of @link{https://docs.google.com/spreadsheets/d/1SLm1hDkVgAYxgh12dTD2Z3GXCUO9PrbwIZdqu9FiCGI/edit?gid=0#gid=0, the dataset}.
 }
-
-
-
