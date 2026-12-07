@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 """
 pdf-diff.py  OLD_DIST_DIR  NEW_DIST_DIR  [--out DIFF_DIR] [--threshold N] [--dpi N] [--jobs N]
+             [--only FOLDER ...]
 
-Compares every PDF found in both trees (matched by relative path), but only
-those inside a solution-pages/ folder; all other PDFs are ignored.
+Compares every PDF found in both trees (matched by relative path). Use --only
+to restrict the comparison to PDFs inside a folder of a given name.
+A page is "ok" only if no more than --threshold pixels differ (default 0:
+any differing pixel is reported) at the chosen --dpi.
 For each differing page, saves a red-highlighted diff image to DIFF_DIR.
 
 Options:
   --out DIR       where to write diff images (default: ./pdf-diffs)
-  --threshold N   ignore pages with fewer than N differing pixels (default: 10)
+  --threshold N   ignore pages with N or fewer differing pixels (default: 0,
+                  i.e. report any difference)
+  --only FOLDER   only compare PDFs inside a folder with this name, e.g.
+                  --only solution-pages or --only pages; may be repeated
+                  (default: compare all PDFs)
   --dpi N         rasterization resolution (default: 150)
   --no-images     report only; don't save diff images
   --jobs N, -j N  PDFs to compare in parallel (default: number of CPUs)
@@ -23,13 +30,17 @@ import tempfile
 from pathlib import Path
 
 
-def find_pdfs(root):
-    """Map relative path -> path for PDFs located inside a solution-pages/ folder."""
+def find_pdfs(root, only=None):
+    """Map relative path -> path for PDFs under root.
+
+    If `only` is given, keep just the PDFs having one of those folder names
+    somewhere in their path.
+    """
     root = Path(root)
     return {
         p.relative_to(root): p
         for p in root.rglob("*.pdf")
-        if "solution-pages" in p.relative_to(root).parts[:-1]
+        if not only or set(only) & set(p.relative_to(root).parts[:-1])
     }
 
 
@@ -115,8 +126,11 @@ def main():
     parser.add_argument("old_dir")
     parser.add_argument("new_dir")
     parser.add_argument("--out", default="pdf-diffs")
-    parser.add_argument("--threshold", type=int, default=10,
-                        help="min differing pixels to report (default: 10)")
+    parser.add_argument("--threshold", type=int, default=0,
+                        help="ignore pages with this many differing pixels or fewer (default: 0)")
+    parser.add_argument("--only", action="append", metavar="FOLDER",
+                        help="only compare PDFs inside a folder with this name "
+                             "(repeatable; default: all PDFs)")
     parser.add_argument("--dpi", type=int, default=150)
     parser.add_argument("--jobs", "-j", type=int, default=os.cpu_count() or 1,
                         help="PDFs to compare in parallel (default: number of CPUs)")
@@ -124,8 +138,8 @@ def main():
                         help="report only; don't write diff images")
     args = parser.parse_args()
 
-    old_pdfs = find_pdfs(args.old_dir)
-    new_pdfs = find_pdfs(args.new_dir)
+    old_pdfs = find_pdfs(args.old_dir, args.only)
+    new_pdfs = find_pdfs(args.new_dir, args.only)
 
     common = sorted(old_pdfs.keys() & new_pdfs.keys())
     only_old = sorted(old_pdfs.keys() - new_pdfs.keys())
