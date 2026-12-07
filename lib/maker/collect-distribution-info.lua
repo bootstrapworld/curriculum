@@ -33,9 +33,14 @@ function record_course_lessons(course, lo)
   end
 end
 
+-- ONLY_LESSONS (the author server's fast path, after re-copying a lesson): just collect the exercise
+-- info of those lessons, leaving the course and lesson lists alone
+local only_lessons = os.getenv 'ONLY_LESSONS'
+if only_lessons == '' then only_lessons = nil end
+
 -- collecting courses
 
-do
+if not only_lessons then
   local o = io.open(os.getenv 'COURSES_LIST_FILE', 'w+')
   local lo = io.open(os.getenv 'RELEVANT_LESSONS_LIST_FILE', 'w+')
   o:write('return {\n')
@@ -210,6 +215,13 @@ function collect_exercise_info(lesson_dir, proglang)
 end
 
 ----------------------------------------------------------------------------
+
+if only_lessons then
+  for lesson in only_lessons:gmatch('%S+') do
+    collect_exercise_info(lessons_dir .. '/' .. lesson, 'pyret')
+  end
+  os.exit(0)
+end
 
 -- collecting lessons
 

@@ -34,6 +34,12 @@ digest_before=$(graph_inputs_digest "$@" | cksum)
 keepdir=$(mktemp -d)
 for src in "$@"; do
   bare=$(basename "${src%/langs/*}")
+  # FRESH_LESSONS: wipe and re-copy, so every file in the lesson is stale and gets rebuilt
+  case " $FRESH_LESSONS " in *" $bare "*)
+    rm -rf "$D/lessons/$bare"
+    "$MAKE_DIR"massage-distribution-lesson.sh "$src" "$D/lessons/$bare"
+    continue ;;
+  esac
   for f in .page.starterfiles .page.optstarterfiles; do
     test -f "$D/lessons/$bare/.cached/$f" && cp -p "$D/lessons/$bare/.cached/$f" "$keepdir/$bare$f"
   done
@@ -43,6 +49,8 @@ for src in "$@"; do
   done
 done
 rm -rf "$keepdir"
+# a re-copied lesson also needs the exercise lists phase1 collects for every lesson
+if test -n "$FRESH_LESSONS"; then ONLY_LESSONS="$FRESH_LESSONS" "$MAKE_DIR"collect-distribution-info.lua; fi
 
 # 2. fresh batch-file lists, naming only the stale adocs of those lessons
 for v in SETUP_PATHWAYINDEPENDENT SETUP_WORKBOOKPAGE SETUP_LESSONPLAN SETUP_PATHWAYRESOURCE \
