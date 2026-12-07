@@ -1,0 +1,133 @@
+= Finding Bad Moves
+++++
+<style>
+/* Blanks where students just write a check (in a table) should be short */
+#content td { --fitb-height: 2.5em; }
+
+table+table {
+	border-top: solid 1px lightgray !important;
+	margin-top: 2em! important;
+}
+
+/* equation grid styling */
+#content .equation-grid p {
+  padding-top:			    0.25em;
+  display:              grid;
+  grid-template-columns:10fr 1fr 10fr 10fr;
+  gap:                  1.5em 0.75em; /* Row gap, Column gap */
+  row-rule: 			      1px solid #ccc; /* Draws a line in the center of the row-gap */
+  align-items: 			    center;
+  counter-reset:        eq-counter; /* Initialize the counter */
+}
+
+#content .equation-grid p:before { }
+
+/* Make the first row in our grid (the OG equation) bold */
+#content .equation-grid p > :nth-child(-n + 4) { font-weight: bold !important; }
+#content .equation-grid p > * { line-height: 1.5 !important; }
+
+#content .equation-grid p .stepNum {
+  counter-increment: eq-counter;
+  padding-left: 2em; /* Extra breathing room between equation and number */
+  color: #666;
+}
+/*#content .equation-grid p .stepNum::before { content: counter(eq-counter) ". "; }*/
+#content .equation-grid p .stepNum { text-align: left; width:18em; }
+
+/* mathunicode */
+.equation-grid p .mathunicode, .equation-grid p .MathJax { line-height: unset !important; }
+#content .equation-grid p *:nth-child(4n + 1) { text-align: right;  }
+#content .equation-grid p *:nth-child(4n + 2) { text-align: center; }
+#content .equation-grid p *:nth-child(4n + 3) { text-align: left;   }
+</style>
+++++
+
+Each of the equations below was "solved" by a student who made a mistake along the way. Look carefully at every step, then find the first step that is wrong, say what went wrong, and show what the student should have done.
+
+[.FillVerticalSpace, cols="1a,20a", frame="none", grid="none"]
+|===
+| @n
+| [.equation-grid]
+@math{3(g + 4)}
+@math{=}
+@math{21}
+@span{.stepNum}{Original Equation}
+@math{3g + 4}
+@math{=}
+@math{21}
+@span{.stepNum}{Step 1: Distribute the 3}
+@math{3g}
+@math{=}
+@math{17}
+@span{.stepNum}{Step 2: Subtract 4 from both sides}
+@math{g}
+@math{=}
+@math{\frac{17}{3}}
+@span{.stepNum}{Step 3: Divide both sides by 3}
+
+*The first wrong step is Step:* @fitb{3em}{@ifsoln{1}}
+
+*What went wrong?* @fitb{}{@ifsoln{The 3 was only multiplied by @math{g}. Distribution means multiplying the 3 by *both* terms in the parentheses, so @math{3(g + 4) = 3g + 12}}}
+
+*What should the step have been?* @fitb{}{@ifsoln{@math{3g + 12 = 21}, which leads to @math{3g = 9} and @math{g = 3}}}
+|===
+
+[.FillVerticalSpace, cols="1a,20a", frame="none", grid="none"]
+|===
+| @n
+| [.equation-grid]
+@math{5m − 9}
+@math{=}
+@math{16}
+@span{.stepNum}{Original Equation}
+@math{5m − 9 + 9}
+@math{=}
+@math{16 − 9}
+@span{.stepNum}{Step 1: Cancel out the 9}
+@math{5m}
+@math{=}
+@math{7}
+@span{.stepNum}{Step 2: Additive Inverse and Computation}
+@math{m}
+@math{=}
+@math{\frac{7}{5}}
+@span{.stepNum}{Step 3: Divide both sides by 5}
+
+*The first wrong step is Step:* @fitb{3em}{@ifsoln{1}}
+
+*What went wrong?* @fitb{}{@ifsoln{The student added 9 to the left side but subtracted 9 from the right side. A move has to be made to *both* sides of the equation, or the new equation isn't equivalent to the old one}}
+
+*What should the step have been?* @fitb{}{@ifsoln{@math{5m − 9 + 9 = 16 + 9}, which leads to @math{5m = 25} and @math{m = 5}}}
+|===
+
+[.FillVerticalSpace, cols="1a,20a", frame="none", grid="none"]
+|===
+| @n
+| [.equation-grid]
+@math{−3 + 4v}
+@math{=}
+@math{17}
+@span{.stepNum}{Original Equation}
+@math{−3 + 3 + 4v}
+@math{=}
+@math{17 + 3}
+@span{.stepNum}{Step 1: Add 3 to both sides}
+@math{4v}
+@math{=}
+@math{20}
+@span{.stepNum}{Step 2: Additive Inverse and Computation}
+@math{4v − 4}
+@math{=}
+@math{20 − 4}
+@span{.stepNum}{Step 3: Subtract 4 from both sides}
+@math{v}
+@math{=}
+@math{16}
+@span{.stepNum}{Step 4: Computation}
+
+*The first wrong step is Step:* @fitb{3em}{@ifsoln{3}}
+
+*What went wrong?* @fitb{}{@ifsoln{The 4 in @math{4v} is multiplied by @math{v}, so subtracting 4 doesn't get rid of it. The student used the Additive Inverse where the Multiplicative Inverse was needed}}
+
+*What should the step have been?* @fitb{}{@ifsoln{@math{4v \div 4 = 20 \div 4} (or multiplying both sides by @math{\frac{1}{4}}), which leads to @math{v = 5}}}
+|===

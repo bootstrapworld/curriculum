@@ -2,136 +2,196 @@
 ++++
 <style>
 div#body .big { font-size: 2em !important; }
-
-/* Blanks where students write math should be tall */
-#content { --fitb-height: 4em; }
+.fitb{ min-width: unset !important; }
 
 /* Blanks where students just write a check (in a table) should be short */
-#content td { --fitb-height: 1.5em; }
+#content table table { --fitb-height: 1.5em; margin-bottom: 0.5em !important; }
+#content table table td { padding: 0 !important; }
 
-.sectionbreak { margin: 2em 0 !important; }
+#content p:has(.autonum) {
+	border-top: solid 1px lightgray !important;
+	margin-top: 2em! important;
+}
 
-/* Make the numbers (after the first one) have a taller padding */
-#content .indentedpara+.paragraph .autonum { padding-top: 3em !important; }
+/* equation grid styling */
+#content .equation-grid p {
+  padding-top:			0.25em;
+  display:              grid;
+  grid-template-columns:repeat(4, max-content);
+  gap:                  3em 0.75em; /* Row gap, Column gap */
+  justify-content:      center;
+  align-items: 			center;
+  counter-reset:        eq-counter; /* Initialize the counter */
+}
 
-#content table { margin-left: 2em; margin-bottom: 1ex !important; }
+/* Make the first row in our grid (the OG equation) bold */
+#content .equation-grid p > :nth-child(-n + 4) { font-weight: bold !important; }
+
+#content .equation-grid p .stepNum {
+  counter-increment: eq-counter;
+  padding-left: 2em; /* Extra breathing room between equation and number */
+  color: #666;
+}
+/*#content .equation-grid p .stepNum::before { content: counter(eq-counter) ". "; }*/
+#content .equation-grid p .stepNum { text-align: left; width:18em; }
+
+.equation-grid p .mathunicode, .equation-grid p .MathJax { line-height: unset !important; }
+#content .equation-grid p *:nth-child(4n + 1) { text-align: right;  }
+#content .equation-grid p *:nth-child(4n + 2) { text-align: center; }
+#content .equation-grid p *:nth-child(4n + 3) { text-align: left;   }
 </style>
 ++++
 
-_If you're not sure about any of the equations below, try drawing them as Circles of Evaluation first!_
+Using the example below, solve the other equations on this page. _(Stuck? Grab some scrap paper and try drawing a Circle of Evaluation!)_
 
-@n *@math{−15 + n = −9}*
-
-@vspace{1ex}
-
-@indented{
-*Which moves can you make?* Place a check ✔️ next to each property that you _could_ use:
-
-[cols="1a,1a", frame="none"]
+[cols="3a,4a", frame="none"]
 |===
 |
-@fitb{1em}{} 				Computation
+*Which moves are available?*
 
-@fitb{1em}{@ifsoln{✔️}} 		Commutative
+[%autowidth.stretch, cols="~,~", frame="none", grid="none"]
+!===
+!
+@fitb{2em}{}            Computation +
+@fitb{2em}{✔️}          Commutative +
+@fitb{2em}{}            Associative +
+@fitb{2em}{✔️}          Additive Identity
+!
+@fitb{2em}{✔️}          Multiplicative Identity +
+@fitb{2em}{✔️}          Additive Inverse +
+@fitb{2em}{✔️}          Multiplicative Inverse +
+@fitb{2em}{}            Distribution
+!===
 
-@fitb{1em}{} 				Associative
-
-@fitb{1em}{@ifsoln{✔️}}	 	Additive Identity
+*Which move(s) are BEST?* @fitb{}{Computation w/Additive Identity:} +
+@fitb{}{add 15 to cancel out the -15}
 
 |
-@fitb{1em}{@ifsoln{✔️}} 		Multiplicative Identity
-
-@fitb{1em}{@ifsoln{✔️}} 		@ifsoln-choice{Additive Inverse}
-
-@fitb{1em}{@ifsoln{✔️}} 		Multiplicative Inverse
-
-@fitb{1em}{} 				Distribution
+[.equation-grid]
+@math{-15 + n}      @math{=} @math{-9}    	@span{.stepNum}{Original Equation}
+@math{15 + -15 + n} @math{=} @math{15 + -9} @span{.stepNum}{Add 15 to both sides}
+@math{n} 			@math{=} @math{25}     	@span{.stepNum}{Additive Inverse and Computation}
 |===
-
-*Which move is best?* Circle the move that you think is best, and rewrite the transformed equation on the line below. +
-@fitb{}{@ifsoln{
-@math{(−15 + 15) + n = −9 + 15}
-@hspace{3em} (Going deeper: this becomes @math{0 + n = 6}, where we can use Additive Identity...)
-}}
-
-
-*Solve for @math{n}, using a Computation step if necessary:* @fitb{}{@ifsoln{@math{n = 6}}}
-}
-
 
 @n *@math{−104 = 8x}*
 
-@vspace{1ex}
-
-@indented{
-*Which moves can you make?* Place a check ✔️ next to each property that you _could_ use:
-
-[cols="1a,1a", frame="none"]
+[cols="3a,4a", frame="none"]
 |===
 |
-@fitb{1em}{} 				Computation
+*Which moves are available?*
 
-@fitb{1em}{} 				Commutative
+[%autowidth.stretch, cols="~,~", frame="none", grid="none"]
+!===
+!
+@fitb{2em}{} 				Computation +
+@fitb{2em}{} 				Commutative +
+@fitb{2em}{} 				Associative +
+@fitb{2em}{@ifsoln{✔️}}	 	Additive Identity
+!
+@fitb{2em}{@ifsoln{✔️}} 		Multiplicative Identity +
+@fitb{2em}{@ifsoln{✔️}} 		Additive Inverse +
+@fitb{2em}{@ifsoln{✔️}} 		Multiplicative Inverse +
+@fitb{2em}{} 				Distribution
+!===
 
-@fitb{1em}{} 				Associative
-
-@fitb{1em}{@ifsoln{✔️}}	 	Additive Identity
+*Which move(s) are BEST?* @fitb{}{@ifsoln{Computation: divide by 8 w/Multiplicative Identity...)}} +
+@fitb{}{}
 
 |
-@fitb{1em}{@ifsoln{✔️}} 		Multiplicative Identity
-
-@fitb{1em}{@ifsoln{✔️}} 		Additive Inverse
-
-@fitb{1em}{@ifsoln{✔️}} 		@ifsoln-choice{Multiplicative Inverse}
-
-@fitb{1em}{} 				Distribution
+[.equation-grid]
+@math{−104}
+@math{=}
+@math{8x}
+@span{.stepNum}{Original Equation}
+@span{}{@ifsoln{@math{-104 \div 8}}}
+@math{=}
+@span{}{@ifsoln{@math{8x \div 8}}}
+@span{}{@ifsoln{@span{.stepNum}{Divide both sides by 8}}}
+@span{}{@ifsoln{@math{-13}}}
+@math{=}
+@span{}{@ifsoln{@math{x}}}
+@span{}@ifsoln{@span{.stepNum}{Multiplicative Inverse and Computation}}
 |===
-
-*Which move is best?* Circle the move that you think is best, and rewrite the transformed equation on the line below. +
-@fitb{}{@ifsoln{
-@math{−104 \times \frac{1}{8} = 8x \times \frac{1}{8}}
-@hspace{3em} (Going deeper: this becomes @math{-13 = 1x}, where we can use Multiplicative Identity...)
-}}
-
-
-*Solve for @math{x}, using a Computation step if necessary:* @fitb{}{@ifsoln{@math{x = -13}}}
-}
 
 
 @n *@math{6 = \frac{b}{18}}*
 
-@vspace{1ex}
-
-@indented{
-*Which moves can you make?* Place a check ✔️ next to each property that you _could_ use:
-
-[cols="1a,1a", frame="none"]
+[cols="3a,4a", frame="none"]
 |===
 |
-@fitb{1em}{} 				Computation
+*Which moves are available?*
 
-@fitb{1em}{} 				Commutative
+[%autowidth.stretch, cols="~,~", frame="none", grid="none"]
+!===
+!
+@fitb{2em}{} 				Computation +
+@fitb{2em}{} 				Commutative +
+@fitb{2em}{} 				Associative +
+@fitb{2em}{@ifsoln{✔️}}	 	Additive Identity
+!
+@fitb{2em}{@ifsoln{✔️}} 		Multiplicative Identity +
+@fitb{2em}{@ifsoln{✔️}} 		Additive Inverse +
+@fitb{2em}{@ifsoln{✔️}} 		Multiplicative Inverse +
+@fitb{2em}{} 				Distribution
+!===
 
-@fitb{1em}{} 				Associative
-
-@fitb{1em}{@ifsoln{✔️}}	 	Additive Identity
+*Which move(s) are BEST?* @fitb{}{@ifsoln{Computation: Multiply by 18 w/Multiplicative Identity...)}} +
+@fitb{}{}
 
 |
-@fitb{1em}{@ifsoln{✔️}} 		Multiplicative Identity
-
-@fitb{1em}{@ifsoln{✔️}} 		Additive Inverse
-
-@fitb{1em}{@ifsoln{✔️}} 		@ifsoln-choice{Multiplicative Inverse}
-
-@fitb{1em}{} 				Distribution
+[.equation-grid]
+@math{6}
+@math{=}
+@math{\frac{b}{18}}
+@span{.stepNum}{Original Equation}
+@span{}{@ifsoln{@math{6 \times 18}}}
+@math{=}
+@span{}{@ifsoln{@math{\frac{b}{18} \times 18}}}
+@span{}{@ifsoln{@span{.stepNum}{Multiply both sides by 18}}}
+@span{}{@ifsoln{@math{108}}}
+@math{=}
+@span{}{@ifsoln{@math{x}}}
+@span{}@ifsoln{@span{.stepNum}{Multiplicative Inverse and Computation}}
 |===
 
-*Which move is best?* Circle the move that you think is best, and rewrite the transformed equation on the line below. +
-@fitb{}{@ifsoln{
-@math{6 \times 18 = \frac{b}{18} \times 18}
-@hspace{3em} (Going deeper: this becomes @math{108 = 1b}, where we can use Multiplicative Identity...)
-}}
 
 
-*Solve for @math{b}, using a Computation step if necessary:* @fitb{}{@ifsoln{@math{b = 108}}}
-}
+@n *@math{-5 + x = 19}*
+
+[cols="3a,4a", frame="none"]
+|===
+|
+*Which moves are available?*
+
+[%autowidth.stretch, cols="~,~", frame="none", grid="none"]
+!===
+!
+@fitb{2em}{} 				Computation +
+@fitb{2em}{✔️} 				Commutative +
+@fitb{2em}{} 				Associative +
+@fitb{2em}{@ifsoln{✔️}}	 	Additive Identity
+!
+@fitb{2em}{@ifsoln{✔️}} 		Multiplicative Identity +
+@fitb{2em}{@ifsoln{✔️}} 		Additive Inverse +
+@fitb{2em}{@ifsoln{✔️}} 		Multiplicative Inverse +
+@fitb{2em}{} 				Distribution
+!===
+
+*Which move(s) are BEST?* @fitb{}{@ifsoln{Computation: Add 5 w/Additive Identity...)}} +
+@fitb{}{}
+
+|
+[.equation-grid]
+@math{-5 + x}
+@math{=}
+@math{19}
+@span{.stepNum}{Original Equation}
+@span{}{@ifsoln{@math{5 + -5 + x}}}
+@math{=}
+@span{}{@ifsoln{@math{5 + 19}}}
+@span{}{@ifsoln{@span{.stepNum}{Add 5 to both sides}}}
+@span{}{@ifsoln{@math{x}}}
+@math{=}
+@span{}{@ifsoln{@math{24}}}
+@span{}@ifsoln{@span{.stepNum}{Multiplicative Inverse and Computation}}
+|===

@@ -1,7 +1,35 @@
 = Solving Equations
 ++++
 <style>
-.bigIndentedMath { margin-left: 2em !important; font-size: 30px;}
+#content .bigIndentedMath { font-size: 20px; text-align: center; }
+
+/* equation grid styling */
+#content .equation-grid p {
+  display:              grid;
+  grid-template-columns:repeat(4, max-content);
+  gap:                  0.5rem 0.75rem; /* Row gap, Column gap */
+  justify-content:      center;
+  counter-reset:        eq-counter; /* Initialize the counter */
+}
+
+#content .equation-grid p .stepNum {
+  counter-increment: eq-counter;
+  padding-left: 2em; /* Extra breathing room between equation and number */
+  color: #666;
+}
+/*#content .equation-grid p .stepNum::before { content: counter(eq-counter) ". "; }*/
+#content .equation-grid p .stepNum { text-align: left;   }
+
+/* mathunicode */
+.equation-grid p .mathunicode, .equation-grid p .MathJax { line-height: unset !important; }
+#content .equation-grid p .mathunicode:nth-child(4n + 1) { text-align: right;  }
+#content .equation-grid p .mathunicode:nth-child(4n + 2) { text-align: center; }
+#content .equation-grid p .mathunicode:nth-child(4n + 3) { text-align: left;   }
+
+/* mathjax */
+#content .equation-grid p    .MathJax:nth-child(4n + 1)  { text-align: right;  }
+#content .equation-grid p    .MathJax:nth-child(4n + 2)  { text-align: center; }
+#content .equation-grid p    .MathJax:nth-child(4n + 3)  { text-align: left;   }
 </style>
 ++++
 
@@ -55,14 +83,16 @@ Students extend their understanding of equivalent expressions to include _equati
 
 You've probably also seen mathematical sentences with an unknown, called equations:
 
-[.bigIndentedMath]
-@math{x = 10}, or "x is equal to 10"
+[.bigIndentedMath.equation-grid]
+@math{x}     @math{=} @math{10}          @span{.stepNum}{"x is equal to 10"}
 
 @slidebreak{Launch}
-We can transform the expression on either side into an equivalent one, using the properties you already know. For example:
+We can transform the expression on either side into an @vocab{equivalent} one, using the properties you already know. For example:
 
-[.bigIndentedMath]
-@math{x = 10} _is equivalent to_ @math{x + 0 = 10 \times 1}
+[.bigIndentedMath.equation-grid]
+@math{x}     @math{=} @math{10}          @span{.stepNum}{"x is equal to 10"}
+@math{x + 0} @math{=} @math{10}          @span{.stepNum}{Transformed Left}
+@math{x + 0} @math{=} @math{10 \times 1} @span{.stepNum}{Transformed Right}
 
 @QandA{
 @Q{Why is the expression on the *left* equivalent to what it was before?}
@@ -126,16 +156,17 @@ Are these the properties you expected?
 | @math{(2 \times a) + (2 \times 8) = 16 + 10}
 | _Distribution_
 
-| @math{x + 0 \times (\frac{-3}{4} + 7 - 5) = 1 \times (15 - 9)}
 | @math{x + 0 = 15 - 9}
-| _Multiplicative Identity_
+| @math{x = 15 - 9}
+| _Additive Identity_
 |===
 
 @slidebreak{Launch}
 But we can change the expressions in ways that are _not_ equivalent, too! In the example below, we are changing our expressions via Computation.
 
-[.bigIndentedMath]
-@math{x = 10} _is equivalent to_ @math{x - 4 = 10 - 4}
+[.bigIndentedMath.equation-grid]
+@math{x}      @math{=}  @math{10}       @span{.stepNum}{"x is equal to 10"}
+@math{x - 4}  @math{=}  @math{10 - 4}   @span{.stepNum}{"subtract 4 from both sides"}
 
 @QandA{
 @Q{Why is the expression on the *left* NOT equivalent to what it was before?}
@@ -158,8 +189,8 @@ But we can change the expressions in ways that are _not_ equivalent, too! In the
 @slidebreak{Investigate}
 When solving an equation, *the goal is to get the unknown variable by itself* on one side of the equals sign. Let's do another example:
 
-[.bigIndentedMath]
-@math{3x = 18}
+[.bigIndentedMath.equation-grid]
+@math{3x}   @math{=}  @math{18}
 
 None of our properties (Commutativity, Associativity, Identities, Inverses, etc) will help us get the @math{x} by itself. But we can combine those properties with Computation to get the job done.
 
@@ -175,10 +206,10 @@ None of our properties (Commutativity, Associativity, Identities, Inverses, etc)
 }
 
 @slidebreak{Investigate}
-[.bigIndentedMath]
-@math{3x = 18} +
-@math{\div 3 = \div 3} +
-@math{x = 6}
+
+[.bigIndentedMath.equation-grid]
+@math{3x}   @math{=}  @math{18}   @span{.stepNum}{3x equals 18}
+@math{x}    @math{=}  @math{6}    @span{.stepNum}{"Divide both sides by 3"}
 
 By doing *the same computation on both sides*, we preserve the equivalence with the original equation.
 
@@ -291,7 +322,14 @@ But what if we needed to do both?
 }
 
 @slidebreak{Investigate}
-TODO: Add some filled-out versions of the worksheets above, but where a property was applied incorrectly and a student has to identify where the mistake was.
+Can you spot a mistake made by someone else?
+
+@lesson-instruction{
+- @printable-exercise{finding-bad-moves.adoc} has solutions to three different multi-step equations.
+- Each solution is _totally wrong!_ Can you find out why?
+}
+
+@teacher{Debrief student answers!}
 
 === Synthesize
 @slidebreak{Synthesize}
