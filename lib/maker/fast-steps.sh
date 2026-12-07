@@ -26,6 +26,33 @@ graph_inputs_digest() {
 }
 digest_before=$(graph_inputs_digest "$@" | cksum)
 
+# A full make and a page rebuild don't format cached titles identically (e.g. __italics__ markup is
+# kept by one and not the other), which would read as a title change. So remember the cached titles,
+# and put them back for every page whose "= Title" line is the same as when it was last built (the
+# copy in distribution/ is the source as of then).
+titledir=$(mktemp -d)
+title_line() { grep -m1 '^= ' "$1" 2>/dev/null; }
+for src in "$@"; do
+  bare=$(basename "${src%/langs/*}")
+  for sub in pages solution-pages; do
+    for f in "$D/lessons/$bare/$sub/.cached"/.*.titletxt; do
+      test -f "$f" || continue
+      page=${f##*/.}; page=${page%.titletxt}
+      mkdir -p "$titledir/$bare/$sub"
+      cp -p "$f" "$titledir/$bare/$sub/$page.titletxt"
+      title_line "$D/lessons/$bare/pages/$page.adoc" > "$titledir/$bare/$sub/$page.line" || true
+    done
+  done
+done
+
+# The build replaces a lesson's images with renamed copies, so the originals are missing from
+# distribution/ and the update below copies them in again. Note what is there now, to remove them after.
+imagelists=$(mktemp -d)
+for src in "$@"; do
+  bare=$(basename "${src%/langs/*}")
+  (cd "$D/lessons/$bare" && find images -type f 2>/dev/null) > "$imagelists/$bare" || true
+done
+
 # 1. update the lesson in distribution/ (what phase1 does per lesson), without wiping and re-copying it.
 # The starter files each page uses are appended to a lesson-level file as pages are preprocessed, and
 # setting the lesson up deletes it because a full build re-preprocesses every page. We only
@@ -34,6 +61,12 @@ digest_before=$(graph_inputs_digest "$@" | cksum)
 keepdir=$(mktemp -d)
 for src in "$@"; do
   bare=$(basename "${src%/langs/*}")
+  # FRESH_LESSONS: wipe and re-copy, so every file in the lesson is stale and gets rebuilt
+  case " $FRESH_LESSONS " in *" $bare "*)
+    rm -rf "$D/lessons/$bare"
+    "$MAKE_DIR"massage-distribution-lesson.sh "$src" "$D/lessons/$bare"
+    continue ;;
+  esac
   for f in .page.starterfiles .page.optstarterfiles; do
     test -f "$D/lessons/$bare/.cached/$f" && cp -p "$D/lessons/$bare/.cached/$f" "$keepdir/$bare$f"
   done
@@ -43,6 +76,8 @@ for src in "$@"; do
   done
 done
 rm -rf "$keepdir"
+# a re-copied lesson also needs the exercise lists phase1 collects for every lesson
+if test -n "$FRESH_LESSONS"; then ONLY_LESSONS="$FRESH_LESSONS" "$MAKE_DIR"collect-distribution-info.lua; fi
 
 # 2. fresh batch-file lists, naming only the stale adocs of those lessons
 for v in SETUP_PATHWAYINDEPENDENT SETUP_WORKBOOKPAGE SETUP_LESSONPLAN SETUP_PATHWAYRESOURCE \
@@ -87,12 +122,39 @@ LESSONS_LIST_FILE="$lessons_txt" "$MAKE_DIR"collect-specials.lua 1/1
 "$MAKE_DIR"do-postproc.lua 1/1
 rm -f "$lessons_txt"
 
+for src in "$@"; do
+  bare=$(basename "${src%/langs/*}")
+  for sub in pages solution-pages; do
+    for saved in "$titledir/$bare/$sub"/*.titletxt; do
+      test -f "$saved" || continue
+      page=${saved##*/}; page=${page%.titletxt}
+      line=$(title_line "$src/pages/$page.adoc") || true
+      if test -n "$line" && test "$line" = "$(cat "$titledir/$bare/$sub/$page.line")" &&
+         test -f "$D/lessons/$bare/$sub/.cached/.$page.titletxt"; then
+        cp "$saved" "$D/lessons/$bare/$sub/.cached/.$page.titletxt"
+      fi
+    done
+  done
+done
+rm -rf "$titledir"
+
 # a page rebuild leaves trailing whitespace on cached titles that a full make strips; match make so a
 # later full make (and the dependency graph it writes) sees the same titles
 for src in "$@"; do
   bare=$(basename "${src%/langs/*}")
   find "$D/lessons/$bare/.cached" "$D/lessons/$bare/pages/.cached" -type f -name '*.titletxt' -exec perl -pi -e 's/[ \t]+$//' {} + 2>/dev/null
 done
+
+# remove the original images that the update copied back (see above)
+for src in "$@"; do
+  bare=$(basename "${src%/langs/*}")
+  case " $FRESH_LESSONS " in *" $bare "*) continue ;; esac
+  (cd "$D/lessons/$bare" && find images -type f 2>/dev/null) | grep -vxFf "$imagelists/$bare" |
+    while IFS= read -r img; do
+      test -n "$(find "$src/images" -type f -name "${img##*/}" -print -quit 2>/dev/null)" && rm -f "$D/lessons/$bare/$img"
+    done || true
+done
+rm -rf "$imagelists"
 
 # 4. a changed title or other lesson info means other files (the lesson plan, lib/dependency-graph.js)
 # are stale too
