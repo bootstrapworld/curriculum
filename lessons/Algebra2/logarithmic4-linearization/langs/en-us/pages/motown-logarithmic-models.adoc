@@ -1,0 +1,55 @@
+= Motown Logarithmic Models
+
+++++
+<style>
+#preamble_disabled { flex-grow: 0 !important; }
+</style>
+++++
+
+@link-instructions{
+Open your copy of the @starter-file{alg2-motown} and click "Run".
+}
+
+== Transforming: From Logarithmic _Plots_ to Linear Ones
+@link-instructions{Just as we were able to transform the axes of our Health v Wealth dataset, lines 34 to 45 of our motown starter file transform the rank axis and build a new `motown-transformed` table.}
+
+@n Use the `motown-transfomed` table to make an `lr-plot` comparing `log(rank)` and `weeks`, with `song` as the label. Record the regression line and @math{S} value below:
+
+@center{
+@math{y = } @fitbruby{10em}{@ifsoln{-3.538}}{slope} @math{x + } @fitbruby{10em}{@ifsoln{19.283}}{vertical shift} @hspace{15em} @math{S:}@fitb{10em}{@ifsoln{0.367348}}
+}
+
+== Inverting: From Linear _Models_ to Logarithmic Ones
+
+@n Use the model settings of the _linear_ model you just made to complete the _logarithmic_ model below: +
+
+@math{motown(x) =} 
+@fitbruby{7em}{@ifsoln{-3.538}}{log coefficient (a)} @math{	\text{log}_{10}(x) +} @fitbruby{7em}{@ifsoln{19.283}}{vertical shift (k)} @hspace{1em}
+`fun motown(x): (` @fitb{7em}{@ifsoln{-3.538}} `* log(x)) +` @fitb{7em}{@ifsoln{19.283}} `end`
+
+@n Add the definition of `motown` to your starter file. Then calculate the @vocab{S-value}s to complete the table below using `fit-model`
+
+== Comparing our Models
+
+@vspace{1em}
+
+[cols="1a,^2a,^2a,^2a,^2a", options="header"]
+|===
+|				| Linear	| Exponential (Desmos)	| Logarithmic (Desmos) | Computed Logarithmic +
+(from linearizing)
+|S-value		| ~0.73		|						|   				   | @ifsoln{~0.37}
+|===
+
+@n These models were built using data about 
+@fitbruby{8em}{@ifsoln{50}}{how many?}
+@fitbruby{8em}{@ifsoln{songs}}{what?} whose 
+@fitbruby{15em}{@ifsoln{rank}}{x-variable} ranged from
+@fitbruby{7em}{@ifsoln{0}}{x-min} to
+@fitbruby{7em}{@ifsoln{50}}{x-max}. 
+
+@n Possible limitations of these model include @fitbruby{}{@ifsoln{Data is only for 50 songs.}}{uneven distribution, high variability, small sample size, etc.}
+
+@n Of the models I've built, the one that fits the best is @fitb{15em}{}.
+
+@n Even though it's the best fit of the models I built, we don't know for sure that this is the best possible model for the data because... +
+@blanklines{4}{}

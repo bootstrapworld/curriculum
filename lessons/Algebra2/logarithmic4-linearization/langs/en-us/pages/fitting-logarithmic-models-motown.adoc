@@ -1,0 +1,71 @@
+= Modeling Motown Hits
+
+++++
+<style>
+#content { display: block !important; }
+div#body.workbookpage .studentAnswerShort { min-width: 30pt; } .studentAnswerMedium { min-width: 30pt !important;}
+
+/* Shrink vertical spacing on fitbruby */
+.fitbruby { --fitb-height: calc(1em + 1em);}
+</style>
+++++
+
+@link-instructions{This page is designed for exploration with *Fitting Wealth-v-Health and Exploring Logarithmic Models (Desmos)* and the @starter-file{alg2-motown}.}
+
+== Predicting weeks on the chart from a hit's longevity rank?
+@link-instructions{Open the @starter-file{alg2-motown} and make a scatter plot using the `motown-table` to explore how `rank` might explain `weeks`.}
+
+@n It appears that as the longevity rank increases, the number of weeks a song spends on the chart @fitbruby{}{}{decreases / increases / is all over the place}
+
+@n The change in the number of weeks over equal-sized intervals on the rank axis appears to be @fitbruby{}{@ifsoln{shrinking}}{consistent / shrinking / growing / up and down}
+
+@n There appears to be @fitbruby{30em}{}{no / a horizontal / a vertical / both a horizontal and a vertical} asymptote.
+
+@n What else do you notice? What else do you wonder? @fitb{}{}
+@blanklines{2}{@ifsoln{This scatter plot is stepped, with dots lining up horizontally until they drop to the next lowest level.}}
+
+@n Make a prediction: Of the models we've seen so far, I expect a @fitbruby{20em}{}{linear / quadratic / exponential / logarithmic} model to fit best because +
+@blanklines{1}{}
+
+== Fitting a Linear Model @hspace{2em} __f(x) = mx + k__
+@link-instructions{You'll be working with the the @starter-file{alg2-motown} for this section.}
+
+@n In order for our linear model to represent the @fitbruby{7em}{@ifsoln{decrease}}{increase / decrease} we observe, the slope should be @fitb{}{@ifsoln{negative}}
+
+@n Make an `lr-plot` to find the best possible linear model for this dataset and record it below.  What is @math{S}? @fitb{}{@ifsoln{0.73}}
+
+@center{
+ @math{motown-linear(x) =} @fitbruby{7em}{@ifsoln{@math{-0.833}}}{slope (m)}x + @fitbruby{10em}{@ifsoln{16.8433}}{y-intercept / vertical shift} @hspace{3em} @show{(code '(define (motown-linear x) (+ (* (?ANS -0.833) x) (?ANS 16.8433))))}
+}
+
+== Fitting an Exponential Model @hspace{2em} __f(x) = a(b)^x^ + k__
+@link-instructions{This section focuses on *Slide 9: Motown Hits (Exponential)* of *Fitting Wealth-v-Health and Exploring Logarithmic Models (Desmos)*.}
+
+@n In order for our exponential model to represent the @fitbruby{7em}{@ifsoln{decrease}}{increase / decrease} we observe, the growth / decay factor should be @fitb{}{@ifsoln{between 0 and 1}}
+
+@n Use the sliders for @math{a}, @math{b} and @math{k} to make the best-fitting logarithmic model you can find. Write it below. 
+
+@hspace{1em} @math{exp-motown(x) = } @fitbruby{8em}{@ifsoln{7800}}{a (initial value)} @math{(} @fitbruby{10em}{@ifsoln{1.012}}{b (growth/decay factor)} @math{)^x +} @fitbruby{10em}{@ifsoln{0}}{k (horizontal asymptote)} 
+
+@hspace{1em} @show{(code '(define (exp-motown x) (+ (* (?ANS 1234) (expt (?ANS 1234) x)) (?ANS 1234))))}
+
+@n Add your definition to the @starter-file{alg2-motown}, click "Run", and fit it using `fit-model`. What is @math{S}? @fitb{}{@ifsoln{0.73}}
+
+== Fitting a Logarithmic Model @hspace{2em} __f(x) = a log~b~ x + k__
+@link-instructions{This section focuses on *Slide 10: Motown Hits (Logarithmic)* of *Fitting Wealth-v-Health and Exploring Logarithmic Models (Desmos)*.}
+
+@n In order for our logarithmic model to represent the @fitbruby{7em}{@ifsoln{decrease}}{increase / decrease} we observe, the log coefficient should be @fitb{}{@ifsoln{between 0 and 1}}
+
+@n Use the sliders for @math{a} and @math{k} to make the best-fitting logarithmic model you can find. Write it below. _(Note: Pyret's `log` always uses @math{b = 10})_ 
+
+[cols="^1a", grid="none", frame="none", stripes="none"]
+|===
+|
+@math{log-motown(x) = }
+@fitbruby{6.5em}{}{log coefficient (a)}@math{\log_{10}(x) + }
+@fitbruby{5.5em}{}{vertical shift (k)}
+@hspace{3em}
+@show{(code '(define (logarithmic x) (+ (* (?ANS 1234) (log x)) (?ANS 1234))))}
+|===
+
+@n Add your definition to the @starter-file{alg2-motown}, click "Run", and fit it using `fit-model`. What is @math{S}? @fitb{}{@ifsoln{0.73}}

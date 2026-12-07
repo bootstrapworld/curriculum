@@ -1,27 +1,22 @@
 = Quadratic Models for Covid in Massachusetts
+
 ++++
 <style>
+#content .autonum { padding-top: 0.8em !important; }
+  
+/* Absolutely-positioned content takes up no space, so give each cell an explicit
+   height (260px-wide image is ~252px tall) to push the rest of the page below the table */
+#content .FillVerticalSpace td { position: relative; height: 2.4in; }
 
-/* Make autonums inside tables look consistent with those outside */
-.autonum { font-weight: bold; }
+/* Position mathjax and scatterplot image in table cells at the top */
+#content  td:first-child p { position: absolute; top: 0.2in; left: 0.2in; background: rgba(255,255,255,0.55); }
+#content  td:first-child .mathunicode { min-width: 25px !important; font-weight: bold !important; }
 
-.FillVerticalSpace { grid-gap: 20px; margin-top: 5px; }
+#content  td:nth-child(2) p { position: absolute; top: 0.2in; left: 0.2in; background: rgba(255,255,255,0.55); }
+#content  td:nth-child(2) .mathunicode { min-width: 25px !important; font-weight: bold !important; }
 
-h2 .MathJax { float: right;  padding-right: 1em; }
-
-/* Use table cells to host scatter plot image */
-td {
-    padding: 0 !important;
-    background-image: url(../images/f99f615fabddc961.png);
-    background-size: 2in 1.75in;
-    max-height: 1.75in;
-    min-height: 1.75in;
-    background-position-x: 0.2in;
-    background-repeat: no-repeat;
-}
-
-td { --blank-height: calc(0 + 1em); }
-td .MathJax { min-width: 30px !important; display: inline-block; }
+#content  td:last-child p { position: absolute; top: 0.2in; left: 0.2in; background: rgba(255,255,255,0.55); }
+#content  td:last-child .mathunicode { min-width: 25px !important; font-weight: bold !important; }
 </style>
 ++++
 
@@ -35,18 +30,23 @@ For this section, you'll need to have *Slide 1: Quadratic Model for MA* of *Mode
 
 [.FillVerticalSpace, cols="1,1,1", frame="none"]
 |===
-| @math{a=}@fitb{1em}{} +
-  @math{h=}@fitb{1em}{} +
-  @math{k=}@fitb{1em}{}
+| @image{../images/covid-scatterplot-MA.png, 260}
 
-| @math{a=}@fitb{1em}{} +
-  @math{h=}@fitb{1em}{} +
-  @math{k=}@fitb{1em}{}
+@math{a=}@fitb{1em}{} +
+@math{h=}@fitb{1em}{} +
+@math{k=}@fitb{1em}{}
 
-| @math{a=}@fitb{1em}{} +
-  @math{h=}@fitb{1em}{} +
-  @math{k=}@fitb{1em}{}
+| @image{../images/covid-scatterplot-MA.png, 260}
 
+@math{a=}@fitb{1em}{} +
+@math{h=}@fitb{1em}{} +
+@math{k=}@fitb{1em}{}
+
+| @image{../images/covid-scatterplot-MA.png, 260}
+
+@math{a=}@fitb{1em}{} +
+@math{h=}@fitb{1em}{} +
+@math{k=}@fitb{1em}{}
 |===
 
 @n Do your quadratic models open up or down? @fitb{5em}{@ifsoln{Up}}. What does that tell us about @math{a}? @fitb{}{@ifsoln{It's positive}}.
@@ -61,20 +61,19 @@ factored &#9744; @hspace{3em}  @ifsoln-choice{vertex}@ifnotsoln{&#9744;}
 == Fitting the Model Programmatically  @math{f(x) = a(x-h)^2 + k}
 _For this section, open your copy of the @opt-starter-file{alg2-covid-new-england}._
 
-@n In the space below, define `quadratic1` to be the first model you fit in Desmos.
+@n In the space below, define `quadratic1-ma` to be the first model you fit in Desmos.
 
 @ifsoln{Answers for eye-balled, best-guess models will vary. One of many options might be @math{a=14}, @math{h=70} and @math{k=88000}, which you would get the following:}
 
-`fun quadratic1(x): (` @fitbruby{10em}{@ifsoln{14}}{a} `* (sqr( x -` @fitbruby{10em}{@ifsoln{70}}{h} `))) +` @fitbruby{10em}{@ifsoln{88000}}{k} `end`
+`fun quadratic1-ma(x): (` @fitbruby{10em}{@ifsoln{14}}{a} `* (sqr( x -` @fitbruby{10em}{@ifsoln{70}}{h} `))) +` @fitbruby{10em}{@ifsoln{88000}}{k} `end`
 
-@n Return to @opt-starter-file{alg2-covid-new-england} and update the definitions for `quadratic1`, `quadratic2`, and `quadratic3`. +
-Then click "Run" to load your updated definition.
+@n Return to @opt-starter-file{alg2-covid-new-england} and update the definitions for `quadratic1-ma`, `quadratic2-ma`,`quadratic3-ma`. Then click "Run" to load your updated definitions.
 
 @n Use `fit-model` to determine the @math{S}-value of each model using the `MA-table`.
 [.indentedpara]
 _Hint: If you forgot the contract for `fit-model`, look it up in the @dist-link{Contracts.shtml, Contracts Pages}!_
 
-@hspace{1em} @math{S} for `quadratic1`: @fitb{9em}{@ifsoln{varies}} @hspace{2em} @math{S} for `quadratic2`: @fitb{9em}{@ifsoln{varies}} @hspace{2em} @math{S} for `quadratic3`: @fitb{}{@ifsoln{varies}}
+@hspace{1em} @math{S} for `quadratic1-ma`: @fitb{4em}{@ifsoln{varies}} @hspace{1em} @math{S} for `quadratic2-ma`: @fitb{4em}{@ifsoln{varies}} @hspace{1em} @math{S} for `quadratic3-ma`: @fitb{4em}{@ifsoln{varies}} @hspace{1em} @math{S} for `linear`: @fitb{}{@ifsoln{31800}}
 
 @vspace{1em}
 
@@ -92,8 +91,8 @@ The error in the model is described by an @vocab{S-value} of about @fitbruby{5em
 [.no-flex-section]
 == Are Quadratic Models a Good Fit for This Data?
 
-@n Would you feel good about making predictions based on these models? Why or why not?
+@n Would you feel good about making predictions based on these models? Why or why not? @fitb{}{@ifsoln{Sample response:}}
 
-@blanklines{2}{
-@ifsoln{*Answers will vary.* Sample Response: I don't love the idea that this model dips to have a minima 70 days in...what I'm observing is that it just keeps growing.}
+@blanklines{1}{
+@ifsoln{I don't love the idea that this model dips to have a minima 70 days in...what I'm observing is that it just keeps growing.}
 }
