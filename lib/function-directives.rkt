@@ -651,13 +651,16 @@
                       (write-large "):"))))
                 (apply string-append
                        (map write-body-line/pyret but-last-body-lines))
-                (write-wrapper ".recipe.recipe_line"
+                (write-wrapper (if (string-prefix? last-body-line "end")
+                                   ".recipe.recipe_line.keyword_only"
+                                   ".recipe.recipe_line")
                   (lambda ()
-                    (string-append
-                      (encoded-ans (if (= n 0) ".recipe_definition_body" "")
-                                   (highlight-keywords last-body-line)
-                                   (if (string-prefix? last-body-line "end") #t
-                                       *show-body?*)))))
+                    ; a closing "end" is given, not filled in: no blank around it
+                    (if (string-prefix? last-body-line "end")
+                        (enclose-span ".recipe_closing_end" (highlight-keywords last-body-line))
+                        (encoded-ans (if (= n 0) ".recipe_definition_body" "")
+                                     (highlight-keywords last-body-line)
+                                     *show-body?*))))
                 (write-wrapper ".recipe.recipe_line.keyword_only"
                   (lambda ()
                     (write-spaced (highlight-keywords "end"))

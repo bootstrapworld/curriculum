@@ -307,7 +307,7 @@ div#body {
   .fitb::before {
     content: '\00200b';
   }
-  ruby { ruby-position: under; }
+  ruby { ruby-position: under; ruby-overhang: none; }
   /* a stretch blank is zero-width (its underline is an ::after), so ruby-align:center on the rt would
      centre it under the caption and start the line mid-caption */
   ruby:has(> .fitb.stretch) { ruby-align: start; }
@@ -1188,6 +1188,7 @@ div#body{
     tbody tr:nth-child(odd) td:first-child .tableblock { margin-left: 1em; }
     tbody tr:nth-child(odd) td:first-child::before { position: absolute;  }
     tbody tr:nth-child(even) * { font-family: monospace; white-space: pre; }
+    .fitb { line-height: 1.5; }
   }
 
   /* We use tables (perhaps not the best idea) for our DR headings */
@@ -1277,17 +1278,19 @@ div#body{
         top: 0px;
         width: 1em;
       }
-      +.recipe:nth-last-child(3) .answers:first-child::before,
+      +.recipe:nth-last-child(3) .answers:first-child .blank::before,
       .questions .blank::before {
         position: absolute;
         left: -2em;
-        color: #75328A;
+        color: black;
+
         font-weight: bold;
         font-family: @text-font;
       }
       /* The if/else-if labels live in .blank::before, not .questions::before:
          ::before must stay the in-flow zero-width strut that keeps every
          fitb/fitbruby on the same baseline. */
+      +.recipe:nth-last-child(3) .answers:first-child .blank::before,
       .questions .blank::before { bottom: 0; line-height: 1; }
       /* the 1st condition ("if") */
       .questions .blank::before { content: "if"; }
@@ -1298,14 +1301,10 @@ div#body{
       }
       /* the last condition ("else") */
       +.recipe:nth-last-child(3) {
-        ruby:first-child {
-          margin-left: 3em;
-          &:before  { content: "else:"; }
-        }
+        ruby:first-child { margin-left: 3em; }
+        .answers:first-child .blank::before { content: "else:"; }
       }
-      +.recipe_line:not(.recipe_condition) .solution {
-        border-bottom: none; margin-left: 2em; font-style: normal; text-align: left;
-      }
+      +.recipe_line:not(.recipe_condition) .recipe_closing_end { margin-left: 2em; }
     }
     .wrapper p > *:nth-last-child(1) { flex-grow: 1; }
     strong { margin: 0; padding: 0; }
