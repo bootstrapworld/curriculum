@@ -12,20 +12,17 @@ Students are introduced to periodic functions through a dataset with perfect sin
 
 [@lesson-intro-table]
 |===
-
 | Lesson Goals
 | Students will be able to...
 @objectives
 
 | Student-facing Lesson Goals
 |
-
 - Let's talk about real-world data that's cyclical, going up and down at regular intervals over and over again.
 
 | Materials
 |[.materials-links]
 @material-links
-
 |===
 
 == Looking for Patterns
@@ -37,15 +34,61 @@ Students are introduced to the notion of @vocab{periodic relationships}: related
 === Launch
 @slidebreak{LaunchR}
 
-@right{@image{images/state-fair.png, 200}}A physics teacher comes back from a trip to the state fair, and keeps raving about some amazing ride they took. The class keeps asking them for details: was it a Roller coaster? Bumper cars? Merry-Go-Round?
+@right{@image{images/state-fair.png, 200}}A physics teacher comes back from a trip to the state fair, and keeps raving about some amazing ride they took. The class keeps asking them for details: was it a Roller coaster? Bumper cars? Carousel?
 
-Being a teacher, of course they decide to turn the class's polite curiosity into a _learning experience_, and share some data they recorded from their smart watch. How can we figure out what ride they went on?
+Being a teacher, of course they decide to turn the class's polite curiosity into a _learning experience_, and share some data they recorded from their smart watch. 
+
+[cols="^1a,2a,^2a",grid="none", frame="none"]
+|===
+|
+|
+[cols="^1a,^1a", options="header"]
+!===
+! `time` (minutes)  ! `altitude` (feet)
+!  0        !   5.0
+!  5        !  55.0
+! 10        ! 154.9
+! 15        ! 205.0
+!===
+
+|
+@image{images/ride-linear.png, 150}
+|===
+
+@QandA{
+@Q{What do you notice? What do you wonder?}
+
+@Q{What can you infer about what kind of ride they were on?}
+@A{It went quite high into the air, so...
+  * it wasn't a carousel ride.
+  * it wasn't bumper cars.
+  }
+
+@Q{Of the models we've seen (linear, quadratic, exponential, logarithmic), which do you think would best-fit this data?}
+@A{In the abstract, students might think linear.}
+@A{But, given the context, we know that that teacher had to come back to the ground, so quadratic might make more sense.}
+}
+
+@slidebreak{Launch}
+
+The ride lasted longer than those first 15 minutes we were just looking at. After all, the teacher had to come back down to the ground before they could get off the ride.
+
+@lesson-instruction{
+- Turn to @printable-exercise{exploring-ride-data-30.adoc} to see more of the teacher's data.
+- Reflect on the expanded data with your partner and complete the questions on the page.
+}
+
+@QandA{
+@Q{What new insight do you have into the ride the teacher was on?}
+@A{Answers will vary, but hopefully students articulate that:
+  * It came down more or less the way that it went up.}
+}
 
 === Investigate
 @slidebreak{Investigate}
 
 @lesson-instruction{
-Working in pairs or groups, complete @printable-exercise{exploring-periodic.adoc}.
+Working in pairs or groups, complete @printable-exercise{exploring-ride-data-60.adoc}.
 }
 
 @slidebreak{Investigate}
@@ -97,9 +140,9 @@ How do we know whether or not our explanatory variable is continuous here?
 
 @slidebreak{Investigate}
 
-[cols="^1a, ^1a"]
+[cols="^10a, ^11a"]
 |===
-| @image{images/rides-scatter-plot.png} | @image{images/rides-combined-plot.png}
+| @image{images/rides-scatter-plot.png} | @image{images/rides-line-plot.png}
 |===
 
 While we might only have recorded Ferris wheel data every 5 minutes, we know that:
@@ -110,7 +153,7 @@ While we might only have recorded Ferris wheel data every 5 minutes, we know tha
 @slidebreak{InvestigateR}
 
 @ifslide{
-@right{@image{images/rides-combined-plot.png}}
+@right{@image{images/rides-line-plot.png}}
 }
 
 Connecting the dots with the line gives us an *approximation* of what data is missing between those times, and helps us see the shape of the relationship.
@@ -120,7 +163,7 @@ Connecting the dots with the line gives us an *approximation* of what data is mi
 @slidebreak{InvestigateR}
 
 @ifslide{
-@right{@image{images/rides-combined-plot.png}}
+@right{@image{images/rides-line-plot.png}}
 }
 
 @QandA{
@@ -525,4 +568,3 @@ When graphed, each of these functions shows us the relationship between the angl
 @Q{Does computing @vocab{sine} using @vocab{degrees} instead of @vocab{radians} change the shape of the curve? Why or why not?}
 @A{No. This would be exactly the same as changing the slices and labels around the circle: same graph, same curves, different markings.}
 }
-
