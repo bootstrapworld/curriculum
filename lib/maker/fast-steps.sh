@@ -7,21 +7,33 @@ set -e
 D=distribution/$NATLANG
 lessons_txt=$(mktemp)
 
+# a lesson and its per-proglang variants (lesson-codap, ...), which are built from the same source
+lesson_dirs() {
+  local bare pl
+  bare=$(basename "${1%/langs/*}")
+  echo "$bare"
+  for pl in wescheme codap spreadsheets; do
+    if test -d "$D/lessons/$bare-$pl"; then echo "$bare-$pl"; fi
+  done
+}
+
 # Everything lib/maker/make-dependency-graph.lua and the lesson plan read about these lessons: all
 # that is cached for the lesson and its pages, except generated html/asc and per-run page-primitive files.
 # (Page titles are compared with trailing whitespace stripped: a full make and a page rebuild disagree on it.)
 graph_inputs_digest() {
   local src bare f
   for src in "$@"; do
-    bare=$(basename "${src%/langs/*}")
+    for bare in $(lesson_dirs "$src"); do
     find "$D/lessons/$bare/.cached" "$D/lessons/$bare/pages/.cached" -type f ! -name '*.titletxt' \
          ! -name '*.asc' ! -name '*.html' ! -name '.pageprim-*' ! -name 'zlides.md' \
          ! -name '.page.starterfiles' ! -name '.page.optstarterfiles' -print0 2>/dev/null
+    done
   done | xargs -0 cksum 2>/dev/null | sort
   for src in "$@"; do
-    bare=$(basename "${src%/langs/*}")
+    for bare in $(lesson_dirs "$src"); do
     find "$D/lessons/$bare/.cached" "$D/lessons/$bare/pages/.cached" -type f -name '*.titletxt' 2>/dev/null |
       while IFS= read -r f; do printf '%s %s\n' "$f" "$(sed -e 's/[[:space:]]*$//' "$f" | cksum)"; done
+    done
   done | sort
 }
 digest_before=$(graph_inputs_digest "$@" | cksum)
@@ -33,7 +45,7 @@ digest_before=$(graph_inputs_digest "$@" | cksum)
 titledir=$(mktemp -d)
 title_line() { grep -m1 '^= ' "$1" 2>/dev/null; }
 for src in "$@"; do
-  bare=$(basename "${src%/langs/*}")
+  for bare in $(lesson_dirs "$src"); do
   for sub in pages solution-pages; do
     for f in "$D/lessons/$bare/$sub/.cached"/.*.titletxt; do
       test -f "$f" || continue
@@ -43,14 +55,28 @@ for src in "$@"; do
       title_line "$D/lessons/$bare/pages/$page.adoc" > "$titledir/$bare/$sub/$page.line" || true
     done
   done
+  done
+done
+
+# A lesson's prerequisite list picks up the prerequisites of whichever lessons were processed before it,
+# so rebuilding one lesson later can lengthen it. Keep the old list unless the lesson plan changed.
+prereqdir=$(mktemp -d)
+for src in "$@"; do
+  for bare in $(lesson_dirs "$src"); do
+    if test -f "$D/lessons/$bare/.cached/.lesson-prereq.txt.kp"; then
+      cp -p "$D/lessons/$bare/.cached/.lesson-prereq.txt.kp" "$prereqdir/$bare.list"
+      cp "$D/lessons/$bare/index.adoc" "$prereqdir/$bare.plan"
+    fi
+  done
 done
 
 # The build replaces a lesson's images with renamed copies, so the originals are missing from
 # distribution/ and the update below copies them in again. Note what is there now, to remove them after.
 imagelists=$(mktemp -d)
 for src in "$@"; do
-  bare=$(basename "${src%/langs/*}")
+  for bare in $(lesson_dirs "$src"); do
   (cd "$D/lessons/$bare" && find images -type f 2>/dev/null) > "$imagelists/$bare" || true
+  done
 done
 
 # 1. update the lesson in distribution/ (what phase1 does per lesson), without wiping and re-copying it.
@@ -63,7 +89,7 @@ for src in "$@"; do
   bare=$(basename "${src%/langs/*}")
   # FRESH_LESSONS: wipe and re-copy, so every file in the lesson is stale and gets rebuilt
   case " $FRESH_LESSONS " in *" $bare "*)
-    rm -rf "$D/lessons/$bare"
+    for dir in $(lesson_dirs "$src"); do rm -rf "$D/lessons/$dir"; done
     "$MAKE_DIR"massage-distribution-lesson.sh "$src" "$D/lessons/$bare"
     continue ;;
   esac
@@ -77,7 +103,13 @@ for src in "$@"; do
 done
 rm -rf "$keepdir"
 # a re-copied lesson also needs the exercise lists phase1 collects for every lesson
-if test -n "$FRESH_LESSONS"; then ONLY_LESSONS="$FRESH_LESSONS" "$MAKE_DIR"collect-distribution-info.lua; fi
+if test -n "$FRESH_LESSONS"; then
+  only=
+  for src in "$@"; do
+    case " $FRESH_LESSONS " in *" $(basename "${src%/langs/*}") "*) only="$only $(lesson_dirs "$src" | tr '\n' ' ')" ;; esac
+  done
+  ONLY_LESSONS="$only" "$MAKE_DIR"collect-distribution-info.lua
+fi
 
 # 2. fresh batch-file lists, naming only the stale adocs of those lessons
 for v in SETUP_PATHWAYINDEPENDENT SETUP_WORKBOOKPAGE SETUP_LESSONPLAN SETUP_PATHWAYRESOURCE \
@@ -89,13 +121,14 @@ rm -f "$MAKE_ERR_LOG" "$ADOC_INPUT" "$PUPPETEER_INPUT"
 
 all_adocs=() lp_adocs=()
 for src in "$@"; do
-  bare=$(basename "${src%/langs/*}")
+  for bare in $(lesson_dirs "$src"); do
   dir=$D/lessons/$bare
   echo "$bare" >> "$lessons_txt"
   for f in "$dir"/*/*/*/*.adoc "$dir"/*/*/*.adoc "$dir"/*/*.adoc; do
     test -f "$f" && all_adocs+=("$f")
   done
   test -f "$dir/index.adoc" && lp_adocs+=("$dir/index.adoc")
+  done
 done
 # an adoc is stale when its generated .asc is missing or older (what collect-stale-adocs.lua checks)
 add_stale() { # setup-file, adoc...
@@ -123,36 +156,47 @@ LESSONS_LIST_FILE="$lessons_txt" "$MAKE_DIR"collect-specials.lua 1/1
 rm -f "$lessons_txt"
 
 for src in "$@"; do
-  bare=$(basename "${src%/langs/*}")
+  for bare in $(lesson_dirs "$src"); do
   for sub in pages solution-pages; do
     for saved in "$titledir/$bare/$sub"/*.titletxt; do
       test -f "$saved" || continue
       page=${saved##*/}; page=${page%.titletxt}
-      line=$(title_line "$src/pages/$page.adoc") || true
+      line=$(title_line "$D/lessons/$bare/pages/$page.adoc") || true
       if test -n "$line" && test "$line" = "$(cat "$titledir/$bare/$sub/$page.line")" &&
          test -f "$D/lessons/$bare/$sub/.cached/.$page.titletxt"; then
         cp "$saved" "$D/lessons/$bare/$sub/.cached/.$page.titletxt"
       fi
     done
   done
+  done
 done
 rm -rf "$titledir"
+for src in "$@"; do
+  for bare in $(lesson_dirs "$src"); do
+    if test -f "$prereqdir/$bare.list" && cmp -s "$prereqdir/$bare.plan" "$D/lessons/$bare/index.adoc"; then
+      cp "$prereqdir/$bare.list" "$D/lessons/$bare/.cached/.lesson-prereq.txt.kp"
+    fi
+  done
+done
+rm -rf "$prereqdir"
 
 # a page rebuild leaves trailing whitespace on cached titles that a full make strips; match make so a
 # later full make (and the dependency graph it writes) sees the same titles
 for src in "$@"; do
-  bare=$(basename "${src%/langs/*}")
+  for bare in $(lesson_dirs "$src"); do
   find "$D/lessons/$bare/.cached" "$D/lessons/$bare/pages/.cached" -type f -name '*.titletxt' -exec perl -pi -e 's/[ \t]+$//' {} + 2>/dev/null
+  done
 done
 
 # remove the original images that the update copied back (see above)
 for src in "$@"; do
-  bare=$(basename "${src%/langs/*}")
+  for bare in $(lesson_dirs "$src"); do
   case " $FRESH_LESSONS " in *" $bare "*) continue ;; esac
   (cd "$D/lessons/$bare" && find images -type f 2>/dev/null) | grep -vxFf "$imagelists/$bare" |
     while IFS= read -r img; do
       test -n "$(find "$src/images" -type f -name "${img##*/}" -print -quit 2>/dev/null)" && rm -f "$D/lessons/$bare/$img"
     done || true
+  done
 done
 rm -rf "$imagelists"
 
