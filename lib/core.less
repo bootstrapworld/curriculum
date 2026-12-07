@@ -310,8 +310,8 @@ div#body {
   ruby { ruby-position: under; }
   /* a stretch blank is zero-width (its underline is an ::after), so ruby-align:center on the rt would
      centre it under the caption and start the line mid-caption */
-  ruby:has(> .fitb.stretch) { ruby-align: start; padding-left: 5px; }
-  ruby:has(> .fitb.stretch) rt { margin-left: 10px; }
+  ruby:has(> .fitb.stretch) { ruby-align: start; }
+  ruby:has(> .fitb.stretch) rt { ruby-align: start; margin-left: 10px; }
   ruby:has(> .fitb.stretch):first-child { padding-left: unset; }
   rt {
     font-size:    10.5px;
@@ -994,6 +994,7 @@ html div#body.workbookpage {
     wrapped in .solution only so its line-height:1 reset has a real element
     to target (see contract-type in preproc.rkt). Don't treat it as italic */
   .contract-type > .solution { font-style: normal !important; }
+  ruby.contract-type .fitb { min-width: 5em; }
 
   .solution:has(> .image-figure:only-child) .image-figure {
     border: 1px dashed; border-radius: 15px; padding: 5px;
@@ -1154,13 +1155,14 @@ div#body{
 
     ruby { text-align: left !important; }
     ruby > .fitb.stretch { margin-left: 0 !important; }
+    ruby:has(> .fitb.stretch) rt { ruby-align: start; margin-left: 0px; }
 
     /* rt in the Data Cycle needs to be slightly larger than normal */
     rt {
-      font-size:  0.75em !important;
       user-select: none;
       color: black;
       text-align: left !important;
+      margin-left: 0 !important;
     }
     .question_type { display: block; font-size: 10px; }
     .question_type.chosen {
@@ -1215,6 +1217,8 @@ div#body{
 
     /* all paragraph tags are full-width, with no margin. If pushed to a new line, they wrap */
     p { display: flex; flex-wrap: wrap; align-items: baseline;}
+
+    .fitb { display: flex; width: 100%; }
 
     /* All student answers have a bottom-border */
     p .fitb {
