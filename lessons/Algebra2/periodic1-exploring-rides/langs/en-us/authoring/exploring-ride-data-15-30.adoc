@@ -1,0 +1,72 @@
+[.landscape]
+= Exploring Ride Data 
+
+[cols="1,2a,3a,1,1,>2a,>3a, 1", grid="none", frame="none", options="header", stripes="none"]
+|===
+4+| @center{The First 15 minutes}
+4+| @center{The First 30 minutes}
+
+|
+|
+[.data-table, cols="^1a,^1a", options="header"]
+!===
+! `time` (minutes)  ! `altitude` (feet)
+!  0				!   5.0
+!  5				!  55.0
+! 10				! 154.9
+! 15				! 205.0
+! 20				! @ifsoln{> 205.0}
+!===
+
+|
+@image{../images/ride-linear.png, 100}
+
+|
+|
+|
+[.data-table,cols="^1a,^1a", options="header"]
+!===
+! `time` (minutes)  ! `altitude` (feet)
+!  0				!   5.0
+!  5				!  55.0
+! 10				! 154.9
+! 15				! 205.0
+! 20				! 155.2
+! 25				!  55.2
+! 30				! @ifsoln{5.0}
+!===
+
+|
+@image{../images/ride-quad-for-prediction.png, 150}
+|
+
+4+| *Imagine the only data you had access to was these first 4 data points...*
+1+|
+3+| *Then rethink your answers using these 6 data points...*
+
+3+| 1) _As_ `time` _increases,_ `altitude` @fitb{}{@ifsoln{increases}}
+2+|
+3+| 5) _As_ `time` _increases,_ `altitude` @fitb{}{@ifsoln{increases then decreases}}
+
+3+| 2) Predict the `altitude` at 20 minutes: @fitb{}{@ifsoln{~240 to 250 feet}}
+2+|
+3+| 6) Predict the `altitude` at 30 minutes: @fitb{}{@ifsoln{5 feet}}
+
+3+| 3) Of the models we've seen, which would you expect to fit best? +
+@vspace{1em} +
+@hspace{2em}linear @hspace{3em} quadratic @hspace{3em} exponential @hspace{3em} logarithmic +
+Explain: @fitb{}{}
+2+|
+3+| 7) Of the models we've seen, which would you expect to fit best? +
+@vspace{1em} +
+@hspace{2em}linear @hspace{3em} quadratic @hspace{3em} exponential @hspace{3em} logarithmic +
+Explain: @fitb{}{}
+
+3+| 4) What do you notice that might tell you something about what kind of ride the teacher was or wasn't on? +
+@blanklines{3}{@ifsoln{I'd rule out bumper cars because they drive on a flat surface! It's a rides where they leave the ground and they're moving to fast to be walking up stairs.}}
+What do you wonder about the ride? @fitb{}{} +
+@blanklines{3}{@ifsoln{How high off the ground will they get? How quickly will they come back down? Are they on a roller coaster? Are they on a parachute drop?}}
+2+|
+3+| 8) What do you Notice? What do you Wonder? How does seeing 25 minutes of data expand your thinking about the ride beyond what you could glean from the first 15 minutes? @fitb{}{} +
+@blanklines{6}{@ifsoln{The data is symmetrical. The ride goes up and down at the same speed. The maximum was at 15 minutes and it didn't keep going up.}}
+|===
