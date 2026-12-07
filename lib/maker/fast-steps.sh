@@ -26,6 +26,25 @@ graph_inputs_digest() {
 }
 digest_before=$(graph_inputs_digest "$@" | cksum)
 
+# A full make and a page rebuild don't format cached titles identically (e.g. __italics__ markup is
+# kept by one and not the other), which would read as a title change. So remember the cached titles,
+# and put them back for every page whose "= Title" line is the same as when it was last built (the
+# copy in distribution/ is the source as of then).
+titledir=$(mktemp -d)
+title_line() { grep -m1 '^= ' "$1" 2>/dev/null; }
+for src in "$@"; do
+  bare=$(basename "${src%/langs/*}")
+  for sub in pages solution-pages; do
+    for f in "$D/lessons/$bare/$sub/.cached"/.*.titletxt; do
+      test -f "$f" || continue
+      page=${f##*/.}; page=${page%.titletxt}
+      mkdir -p "$titledir/$bare/$sub"
+      cp -p "$f" "$titledir/$bare/$sub/$page.titletxt"
+      title_line "$D/lessons/$bare/pages/$page.adoc" > "$titledir/$bare/$sub/$page.line" || true
+    done
+  done
+done
+
 # 1. update the lesson in distribution/ (what phase1 does per lesson), without wiping and re-copying it.
 # The starter files each page uses are appended to a lesson-level file as pages are preprocessed, and
 # setting the lesson up deletes it because a full build re-preprocesses every page. We only
@@ -94,6 +113,22 @@ if test -s "$ADOC_INPUT"; then "$MAKE_DIR"run-asciidoctor.sh; fi
 LESSONS_LIST_FILE="$lessons_txt" "$MAKE_DIR"collect-specials.lua 1/1
 "$MAKE_DIR"do-postproc.lua 1/1
 rm -f "$lessons_txt"
+
+for src in "$@"; do
+  bare=$(basename "${src%/langs/*}")
+  for sub in pages solution-pages; do
+    for saved in "$titledir/$bare/$sub"/*.titletxt; do
+      test -f "$saved" || continue
+      page=${saved##*/}; page=${page%.titletxt}
+      line=$(title_line "$src/pages/$page.adoc") || true
+      if test -n "$line" && test "$line" = "$(cat "$titledir/$bare/$sub/$page.line")" &&
+         test -f "$D/lessons/$bare/$sub/.cached/.$page.titletxt"; then
+        cp "$saved" "$D/lessons/$bare/$sub/.cached/.$page.titletxt"
+      fi
+    done
+  done
+done
+rm -rf "$titledir"
 
 # a page rebuild leaves trailing whitespace on cached titles that a full make strips; match make so a
 # later full make (and the dependency graph it writes) sees the same titles
