@@ -17,13 +17,26 @@ updatingexistinglesson=
 if test -d "$d"; then
   echo "  " • Updating existing lesson $d
   updatingexistinglesson=yes
-  srcdate=$(dir_timestamp $src)
-  tgtdate=$(dir_timestamp $d)
   deletepdfs=
+  # MASSAGE_KEEP=1 (the author server's fast path, for edits to existing files): never wipe and
+  # re-copy the whole lesson, just update what changed below
+  if test -z "$MASSAGE_KEEP"; then
+    srcdate=$(dir_timestamp $src)
+    tgtdate=$(dir_timestamp $d)
+  else
+    srcdate=0; tgtdate=0
+  fi
   if test $srcdate -gt $tgtdate; then
     echo "    " - Getting fresh $d
     rm -fr $d
     mkdir -p $d
+    # its proglang variants (lesson-codap, ...) are copies of it, so start those over too: copying
+    # over the top of them leaves stale files behind
+    if test -f $src/proglang.txt; then
+      for pl in $(cat $src/proglang.txt); do
+        test "$pl" = pyret -o "$pl" = none || rm -fr "$d-$pl"
+      done
+    fi
   else
     (cd $d; save_previously_built_solution_pages)
   fi

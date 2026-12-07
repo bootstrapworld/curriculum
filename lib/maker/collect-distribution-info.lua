@@ -33,9 +33,14 @@ function record_course_lessons(course, lo)
   end
 end
 
+-- ONLY_LESSONS (the author server's fast path, after re-copying a lesson): just collect the exercise
+-- info of those lessons, leaving the course and lesson lists alone
+local only_lessons = os.getenv 'ONLY_LESSONS'
+if only_lessons == '' then only_lessons = nil end
+
 -- collecting courses
 
-do
+if not only_lessons then
   local o = io.open(os.getenv 'COURSES_LIST_FILE', 'w+')
   local lo = io.open(os.getenv 'RELEVANT_LESSONS_LIST_FILE', 'w+')
   o:write('return {\n')
@@ -211,6 +216,27 @@ end
 
 ----------------------------------------------------------------------------
 
+-- a lesson's proglang: pyret, unless it is a variant such as lesson-codap
+local function lesson_proglang(lesson)
+  local lesson_dir = lessons_dir .. '/' .. lesson
+  if not file_exists_p(lesson_dir .. '/.cached/.proglang-pyret') then
+    local pl2, found = lesson:gsub('.*%-(%a-)$', '%1')
+    if found > 0 and file_exists_p(lesson_dir .. '/.cached/.proglang-' .. pl2) then
+      return pl2
+    end
+  end
+  return 'pyret'
+end
+
+if only_lessons then
+  for lesson in only_lessons:gmatch('%S+') do
+    if not file_exists_p(lessons_dir .. '/' .. lesson .. '/.proglang-ignore') then
+      collect_exercise_info(lessons_dir .. '/' .. lesson, lesson_proglang(lesson))
+    end
+  end
+  os.exit(0)
+end
+
 -- collecting lessons
 
 do
@@ -223,16 +249,7 @@ do
     if file_exists_p(lesson_dir .. '/.proglang-ignore') then
       goto continue
     end
-    local pl = 'pyret'
-    if not file_exists_p(lesson_dir .. '/.cached/.proglang-pyret') then
-      local pl2, found = lesson:gsub('.*%-(%a-)$', '%1')
-      if found > 0 then
-        if file_exists_p(lesson_dir .. '/.cached/.proglang-' .. pl2) then
-          pl = pl2
-        end
-      end
-    end
-    collect_exercise_info(lesson_dir, pl)
+    collect_exercise_info(lesson_dir, lesson_proglang(lesson))
     o:write(lesson, '\n')
     ::continue::
   end
