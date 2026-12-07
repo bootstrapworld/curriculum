@@ -32,17 +32,21 @@ for f in "$@"; do
       case "$inpages" in */*) no "$rel is inside a subfolder of pages/ (shared by other pages)" ;; esac
       test -f "$D/lessons/$bare/pages/$inpages" || no "$rel is a new page" ;;
   esac
-  # A lesson with per-proglang variants (-wescheme, -codap, ...) or per-proglang subdirectories relies on
-  # the full build to keep its variants consistent.
-  for pl in wescheme pyret codap spreadsheets none; do
-    if test -d "$D/lessons/$bare-$pl" -o -d "$langsdir/pages/$pl" -o -d "$langsdir/images/$pl"; then no "$bare has $pl-specific variants"; fi
+  # A lesson with per-proglang variants (lesson-codap, ...) or per-proglang subfolders is also rebuilt
+  # from scratch: its variants are copies of the base lesson, so all of them are redone together.
+  variants=()
+  for pl in wescheme codap spreadsheets; do
+    test -d "$D/lessons/$bare-$pl" && variants+=("$bare-$pl")
   done
+  if test ${#variants[@]} -gt 0 -o -n "$(find "$langsdir/pages" "$langsdir/images" -maxdepth 1 -type d \( -name wescheme -o -name pyret -o -name codap -o -name spreadsheets -o -name none \) 2>/dev/null)"; then
+    fresh+=("$bare")
+  fi
   # A subdirectory of pages/ (fragments/, ...) means pages are assembled from more than themselves: for
   # those lessons rebuild the whole lesson from scratch, as make does (see FRESH_LESSONS in fast-steps.sh).
   for sub in "$langsdir"/pages/*/; do
     if test -d "$sub"; then fresh+=("$bare"); break; fi
   done
-  case " ${srcs[*]} " in *" $langsdir "*) ;; *) srcs+=("$langsdir"); bares+=("$bare") ;; esac
+  case " ${srcs[*]} " in *" $langsdir "*) ;; *) srcs+=("$langsdir"); bares+=("$bare" "${variants[@]}") ;; esac
 done
 test ${#srcs[@]} -ge 1 -a ${#srcs[@]} -le 3 || no "more than 3 lessons changed"
 export FRESH_LESSONS="${fresh[*]}"
