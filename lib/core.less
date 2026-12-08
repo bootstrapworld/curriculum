@@ -324,12 +324,9 @@ div#body {
   }
   /* rt is sensitive to line-height, so force the same font and special superscript behavior */
   rt * { font-family: @text-font !important; background: none !important; }
-  /* sub/sup inside a ruby must not grow the line box: line-height:0 + relative offset */
-  rt sub, rt sup { line-height: 0; vertical-align: baseline; position: relative; font-size: 7px; }
-  rt sup { top: -0.3em; }
-  rt sub { top: 0.25em; }
 
   .fitb.stretch {
+    margin-left:        5px;
     vertical-align:     baseline;
     width:              auto;
     border-color:       transparent; /* hide the normal underline */
@@ -834,7 +831,7 @@ html div#body.workbookpage {
   /* Force acknowledgment section to the bottom of every page */
   .acknowledgment { position: absolute; top: calc(100% + 0.5in); opacity: 0.5; }
 
-  #header > h1:first-child { text-align: center; margin-bottom: 0; padding: 0;}
+  #header > h1:first-child { text-align: center; margin-bottom: 0; }
   h1 { font-weight: bold; }
   /* Code that shows up in headers should not have the usual background */
   h2 .editbox, h2 .editbox *, h2 .pyret { color: black; background: none; margin: 0 5px; }
@@ -1228,14 +1225,13 @@ div#body{
     }
 
     /* Format rubies: mostly left, but a few in the center or on the right */
-    ruby { text-align: left !important; font-family: @code-font; }
-    .recipe_example_inputs, .recipe_variables, .recipe_domain { text-align: center !important; }
-
-    ruby.recipe_name          { min-width: 20%; }
-    ruby.recipe_range         { min-width: 12%; text-align: center !important; }
-    ruby.recipe_example_inputs{ min-width: 20%; white-space: nowrap; }
-    ruby.recipe_variables     { min-width: 30%; white-space: nowrap; }
+    ruby .fitb { font-family: @code-font; justify-content: center; }
+    ruby.recipe_name  .fitb   { min-width: 10em; justify-content: right; }
+    ruby.recipe_range         { min-width: 6em; }
+    ruby.recipe_example_inputs{ min-width: 10em; white-space: nowrap; }
+    ruby.recipe_variables     { min-width: 15em; white-space: nowrap; }
     ruby.recipe_cond { flex-grow: unset !important; min-width:  10%; }
+    ruby.recipe_definition_body .fitb { justify-content: left; }
 
     /* Some things should grow to fill the width of their containing line */
     .recipe_domain, .recipe_purpose, ruby.questions, ruby.answers { flex-grow: 1; }
@@ -1258,7 +1254,8 @@ div#body{
   &.pyret {
 
     .recipe_purpose, .recipe_contract .recipe_name {
-      &::after { content: '#'; }
+      position: relative;
+      &::after { content: '#'; top: 25%;}
     }
     ruby.recipe_name:has(.solution) { text-align: right !important; min-width: 6em; } /* no whitespace in pyret */
     /* Indenting for function body and example bodies */
@@ -1313,7 +1310,8 @@ div#body{
 
   &.wescheme {
     .recipe_purpose, .recipe_contract .recipe_name {
-      &::after { content: ';'; }
+      position: relative;
+      &::after { content: ';'; top: 25%;}
     }
     .recipe_example_body { margin-left: 1em;}
     .recipe_condition {
