@@ -4,7 +4,7 @@
 # Rebuilds just the edited workbook page(s) of a lesson, skipping make's whole-tree scans.
 #   exit 0  rebuilt
 #   exit 3  not eligible: nothing was touched, run a full `make`
-#   exit 4  attempted and rolled back (an error, a warning, or a change to a title or other lesson
+#   exit 4  attempted and rolled back (an error, or a change to a title or other lesson
 #           info): distribution/ is exactly as it was, so run a full `make`
 cd "$(dirname "$0")/../.." || exit 3
 export NATLANG=${NATLANG:-en-us}
@@ -78,8 +78,10 @@ rollback() {
 
 out=$(make -s -f lib/maker/Makefile.fast LESSONSRC="${srcs[*]}" 2>&1); rc=$?
 printf '%s\n' "$out"
-if test $rc -ne 0 || printf '%s\n' "$out" | grep -qE '(WARNING|ERROR|rror:|rrors?\b)'; then
-  why=$(printf '%s\n' "$out" | grep -m1 -E '^fast path:|WARNING|ERROR|rror:|rrors?\b')
+# Warnings are printed above but do not stop the fast path: a full make would print the same ones and
+# produce the same output. Only errors (and the title/lesson-info checks) send the build to a full make.
+if test $rc -ne 0 || printf '%s\n' "$out" | grep -v '^WARNING' | grep -qE '(ERROR|rror:|rrors?\b)'; then
+  why=$(printf '%s\n' "$out" | grep -v '^WARNING' | grep -m1 -E '^fast path:|ERROR|rror:|rrors?\b')
   echo "fast path: rolled back (${why:-build step failed}) -- running full make" >&2
   rollback; exit 4
 fi
