@@ -4,12 +4,21 @@
   table {grid-template-rows: 1fr 3fr !important;}
   .circleevalsexp .value,
   .circleevalsexp .studentBlockAnswerFilled { min-width:unset; }
+
+  /* Set up the COE so that the :after element will be vertically centered  */
+  .circleevalsexp { display: inline-flex; align-items: center; gap: 4px; }
+
+  /* Add the :after elements for each table */
+  .table1 .circleevalsexp::after { content: "= 16"; }
+  .table2 .circleevalsexp::after { content: "= 8"; }
+  .table3 .circleevalsexp::after { content: "= 3 ¼"; }
+
 </style>
 ++++
 
 @n Read each verbal expression and translate it into a Circle of Evaluation. The first one has been completed for you.
 
-[.FillVerticalSpace, cols="^.^6a,^.^7a,^.^6a",stripes="none"]
+[.FillVerticalSpace.table1, cols="^.^6a,^.^7a,^.^6a",stripes="none"]
 |===
 | Find the sum of 12 and 4. | Find the sum of 12 and 4. Multiply it by 1. | Find the sum of 12 and 4. Add 0.
 
@@ -33,7 +42,7 @@ The second and third Circles of Evaluation illustrate the Identity Property!
 
 @n Take a look at the _counter-examples_ below.
 
-[.FillVerticalSpace, cols="^.^5a,^.^7a,^.^7a" header="none", stripes="none"]
+[.FillVerticalSpace.table2, cols="^.^5a,^.^7a,^.^7a" header="none", stripes="none"]
 |===
 | Find the difference of 10 and 2. | Find the difference of 10 and 2. Multiply it by 0. | Find the difference of 10 and 2. Add one.
 
@@ -54,9 +63,9 @@ Explain why each Circle of Evaluation above does *not* represent the Identity Pr
 - Subtracting @fitb{5em}{@ifsoln{0}} doesn't change the value. 
 
 
-@n Find the value that completes each expression below so that its result is identical to the quotient of the inner circle (@math{130 \times 40}).
+@n Find the value that completes each expression below so that its result is identical to the quotient of the inner circle (@math{130 \div 40}).
 
-[cols="^.^1a,^.^1a,^.^1a,^.^1a" header="none"]
+[.table3, cols="^.^1a,^.^1a,^.^1a,^.^1a" header="none"]
 |===
 
 | @show{(coe '(+ (/ 130 40) (?ANS 0)))}
