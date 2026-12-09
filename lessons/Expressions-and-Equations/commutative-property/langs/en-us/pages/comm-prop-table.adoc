@@ -6,6 +6,34 @@
 div#body.workbookpage .autonum {
     padding-top: 0.3em !important;
 }
+
+/* Vertically center every cell's contents, on a single line:
+   COE on the left */
+table.FillVerticalSpace td {
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+table.FillVerticalSpace td > .content > * { width: auto !important; }
+
+/* Every cell after the first column ends with "= <answer>", pushed to the right
+   edge. Fixed-width, left-aligned boxes make every "=" line up vertically. */
+table.FillVerticalSpace td:not(:first-child)::after {
+  display: inline-block;
+  width: 5ch;
+  text-align: left;
+  margin-left: auto;
+}
+/* The answer for each row of the table body */
+table.FillVerticalSpace tbody > tr:nth-child(1) > td:not(:first-child)::after { content: "=32"; }
+table.FillVerticalSpace tbody > tr:nth-child(2) > td:not(:first-child)::after { content: "=9"; }
+table.FillVerticalSpace tbody > tr:nth-child(3) > td:not(:first-child)::after { content: "=560"; }
+table.FillVerticalSpace tbody > tr:nth-child(4) > td:not(:first-child)::after { content: "=40"; }
+table.FillVerticalSpace tbody > tr:nth-child(5) > td:not(:first-child)::after { content: "=18"; }
+table.FillVerticalSpace tbody > tr:nth-child(6) > td:not(:first-child)::after { content: "=1.4"; }
+
+/* Solution mode: no "=" in cells that don't contain a Circle of Evaluation */
+#body.solution-page table.FillVerticalSpace td:not(:has(.circleevalsexp))::after { content: none; }
 </style>
 ++++
 
@@ -17,10 +45,10 @@ Complete each row of the table by generating equivalent Circles of Evaluation us
 |	 | Circle of Evaluation | Equivalent Circle 1 | Equivalent Circle 2 | Equivalent Circle 3
 
 | @n
-| @show{(coe '(+ (+ 2 10) 20))}
-| @show{(coe '(+ (+ 10 2) 20))}
-| @show{(coe '(+ 20 (+ 2 10)))}
-| @show{(coe '(+ 20 (+ 10 2)))}
+| @show{(coe '(+ (+ 2 10) 20))} 
+| @show{(coe '(+ (+ 10 2) 20))} 
+| @show{(coe '(+ 20 (+ 2 10)))} 
+| @show{(coe '(+ 20 (+ 10 2)))} 
 
 | @n
 | @show{(coe '(- (* 5 6) (* 7 3)))}
@@ -51,7 +79,6 @@ Complete each row of the table by generating equivalent Circles of Evaluation us
 | @ifsoln{NA -- None of the operations in this expression are commutative.}
 |
 |
-
 |===
 
 @star Write *a four-number expression* for which you can draw *more than four equivalent Circles of Evaluation*. What is different about this expression than the others on this page?

@@ -3,44 +3,49 @@
 
 Decide which Circle of Evaluation applies the Associative Property to make computation simpler. Then, evaluate the expression.
 
-[.FillVerticalSpace,cols=".^1a,^.^6a,^.^8a,^.^8a,^.^3a", stripes="none", options="header"]
+[.FillVerticalSpace,cols=".^1a,^.^6a,^.^8a,^.^1,^.^8a,^.^3a", grid="none", options="header"]
 |===
-|	 | Arithmetic Expression | Option 1 | Option 2 | Evaluate
+|	 | Arithmetic Expression | Option 1 || Option 2 | Evaluate
 
 | @n
 | @math{17 + 46 + 4}
 | @ifsoln-choice{@show{(coe '(+ 17 (+ 46 4)))}}
+|=
 | @show{(coe '(+ (+ 17 46) 4))}
 | @ifsoln{@math{67}}
 
 | @n
 | @math{728 + 272 + 7949}
 | @show{(coe '(+ 728 (+ 272 7949)))}
+|=
 | @ifsoln-choice{@show{(coe '(+ (+ 728 272) 7949))}}
 | @ifsoln{@math{8949}}
 
 | @n
 | @math{329 \times 2 \times 5}
 | @ifsoln-choice{@show{(coe '(* 329 (* 2 5)))}}
+|=
 | @show{(coe '(* (* 329 2) 5))}
 | @ifsoln{@math{3290}}
 
 | @n
 | @math{38 \times \frac{1}{7} \times 7}
 | @show{(coe '(* (* 38 1/7 ) 7))}
+|=
 | @ifsoln-choice{@show{(coe '(* 38 (* 1/7 7)))}}
 | @ifsoln{@math{38}}
 
 | @n
 | @math{3 \times 7 \times 25 \times 4}
 | @show{(coe '(* (* (* 3 7) 25) 4))}
+|=
 | @ifsoln-choice{@show{(coe '(* (* 3 7) (* 25 4)))}}
 | @ifsoln{@math{2100}}
 
 | @n
 | @math{149 + 57 + 43 + 11}
 | @ifsoln-choice{@show{(coe '(+ (+ 149 (+ 57 43)) 11))}}
+|=
 | @show{(coe '(+ (+ 149 57) (+ 43 11)))}
 | @ifsoln{@math{260}}
-
 |===

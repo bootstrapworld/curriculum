@@ -2,11 +2,20 @@
 
 ++++
 <style>
-/* Set up the COE so that the :after element will be vertically centered  */
-.circleevalsexp { display: inline-flex; align-items: center; gap: 4px; }
+/* Make rows equal height */
+.FillVerticalSpace {grid-template-rows: repeat(6, 1fr) !important;}
 
-/* Add the :after element to ALL circles */
-.circleevalsexp::after { content: "= 16"; }
+/* Vertically center every cell's contents, on a single line:
+   COE on the left */
+table.FillVerticalSpace td {
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+table.FillVerticalSpace td > .content > * { width: auto !important; }
+
+/* "= 16" goes on EVERY cell, whether or not it has a COE */
+table.FillVerticalSpace td::after { content: "= 16"; margin-left: auto; }
 </style>
 ++++
 
