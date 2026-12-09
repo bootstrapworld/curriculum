@@ -111,6 +111,22 @@ if test -n "$FRESH_LESSONS"; then
   ONLY_LESSONS="$only" "$MAKE_DIR"collect-distribution-info.lua
 fi
 
+# 1b. pages of a pathway's resources/, front-matter/ or back-matter/: PATHWAY_PAGES is
+# "<source>:<course>,<course>..." per page. Copy the source into each course's pages/ and solution-pages/
+# the way massage-course.sh does (a solution-pages/ file in the source overrides the page there).
+pwdist=()
+for spec in $PATHWAY_PAGES; do
+  rel=${spec%%:*}; rest=${rel#pathways/}; pw=${rest%%/*}
+  langsdir=pathways/$pw/langs/$NATLANG; r2=${rel#"$langsdir"/}; sub=${r2%%/*}; page=${r2#*/pages/}
+  solsrc=$langsdir/$sub/solution-pages/$page; test -f "$solsrc" || solsrc=$rel
+  IFS=, read -r -a courses <<< "${spec#*:}"
+  for t in "${courses[@]}"; do
+    cp "$rel" "$D/courses/$t/$sub/pages/$page"
+    cp "$solsrc" "$D/courses/$t/$sub/solution-pages/$page"
+    pwdist+=("$D/courses/$t/$sub/pages/$page" "$D/courses/$t/$sub/solution-pages/$page")
+  done
+done
+
 # 2. fresh batch-file lists, naming only the stale adocs of those lessons
 for v in SETUP_PATHWAYINDEPENDENT SETUP_WORKBOOKPAGE SETUP_LESSONPLAN SETUP_PATHWAYRESOURCE \
          SETUP_PATHWAYNARRATIVE SETUP_PATHWAYINDEPENDENT_PDF SETUP_WORKBOOKPAGE_PDF \
@@ -141,6 +157,7 @@ add_stale() { # setup-file, adoc...
 }
 add_stale "$SETUP_WORKBOOKPAGE" "${all_adocs[@]}"
 add_stale "$SETUP_LESSONPLAN" "${lp_adocs[@]}"
+test ${#pwdist[@]} -gt 0 && add_stale "$SETUP_PATHWAYRESOURCE" "${pwdist[@]}"
 for v in SETUP_PATHWAYINDEPENDENT SETUP_WORKBOOKPAGE SETUP_LESSONPLAN SETUP_PATHWAYRESOURCE \
          SETUP_PATHWAYNARRATIVE SETUP_PATHWAYINDEPENDENT_PDF SETUP_WORKBOOKPAGE_PDF \
          SETUP_LESSONPLAN_PDF SETUP_PATHWAYRESOURCE_PDF SETUP_CONTRACTS_PDF; do

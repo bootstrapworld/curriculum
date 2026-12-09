@@ -9,15 +9,54 @@
 cd "$(dirname "$0")/../.." || exit 3
 export NATLANG=${NATLANG:-en-us}
 D=distribution/$NATLANG
-srcs=() bares=() fresh=()
+srcs=() bares=() fresh=() pwspecs=() pwtargets=()
 # every reason for handing off to a full make is printed to stderr, which the author server shows
 no() { echo "fast path: $1 -- running full make" >&2; exit 3; }
+title_line() { grep -m1 '^= ' "$1" 2>/dev/null; }
+
+# A page in a pathway's resources/, front-matter/ or back-matter/ folder. massage-course.sh copies it
+# into distribution/<natlang>/courses/<pathway>/<folder>/pages/ and solution-pages/ (a pathway with
+# several proglangs has a copy per proglang: <pathway>-<proglang>); the build then runs it through the
+# same preprocess/asciidoctor/postprocess steps as a lesson's pages. Records "<source>:<course>,<course>..."
+# in pwspecs.
+pathway_page() {
+  local rel=$1 rest pw langsdir r2 sub inpages pl n t targets=() proglangs=pyret
+  rest=${rel#pathways/}; pw=${rest%%/*}
+  langsdir=pathways/$pw/langs/$NATLANG
+  r2=${rel#"$langsdir"/}; sub=${r2%%/*}; inpages=${r2#*/pages/}
+  test -f "$rel" || no "$rel was deleted or renamed"
+  case "$inpages" in */*) no "$rel is inside a subfolder of pages/" ;; esac
+  for pl in wescheme codap pyret none spreadsheets; do
+    test -d "$langsdir/$pl" && no "$pw has per-proglang folders"
+  done
+  test -z "$(find "$langsdir/$sub" -maxdepth 2 -type d \( -name wescheme -o -name pyret -o -name codap -o -name spreadsheets -o -name none \) -print -quit 2>/dev/null)" ||
+    no "$pw/$sub has per-proglang folders"
+  n=1
+  if test -f "$langsdir/proglang.txt"; then
+    proglangs=$(cat "$langsdir/proglang.txt")
+    n=$(wc -l < "$langsdir/proglang.txt" | tr -d ' '); test "$n" -eq 0 && n=1
+  fi
+  for pl in $proglangs; do
+    if test "$pl" = pyret -o "$n" -eq 1; then t=$pw; else t=$pw-$pl; fi
+    case " ${targets[*]} " in *" $t "*) continue ;; esac
+    test -f "$D/courses/$t/$sub/pages/$inpages" || no "$rel is a new page"
+    test "$(title_line "$rel")" = "$(title_line "$D/courses/$t/$sub/pages/$inpages")" || no "the title of $rel changed"
+    targets+=("$t")
+  done
+  pwspecs+=("$rel:$(IFS=,; echo "${targets[*]}")")
+  for t in "${targets[@]}"; do pwtargets+=("$t"); done
+}
+
 for f in "$@"; do
   rel=${f#"$PWD"/}
   case "$rel" in
+    pathways/*/langs/$NATLANG/resources/pages/*.adoc|pathways/*/langs/$NATLANG/front-matter/pages/*.adoc|pathways/*/langs/$NATLANG/back-matter/pages/*.adoc)
+      pathway_page "$rel"; continue ;;
+  esac
+  case "$rel" in
     lessons/*/langs/$NATLANG/pages/*.adoc) ;;
     lessons/*/langs/$NATLANG/index.adoc) ;;
-    *) no "$rel is not a lesson plan or workbook page" ;;
+    *) no "$rel is not a lesson plan, a workbook page, or a page of a pathway's resources/front-matter/back-matter" ;;
   esac
   test -f "$rel" || no "$rel was deleted or renamed"
   case "$rel" in
@@ -48,8 +87,9 @@ for f in "$@"; do
   done
   case " ${srcs[*]} " in *" $langsdir "*) ;; *) srcs+=("$langsdir"); bares+=("$bare" "${variants[@]}") ;; esac
 done
-test ${#srcs[@]} -ge 1 -a ${#srcs[@]} -le 3 || no "more than 3 lessons changed"
+test $((${#srcs[@]} + ${#pwspecs[@]})) -ge 1 -a ${#srcs[@]} -le 3 -a ${#pwspecs[@]} -le 3 || no "more than 3 lessons changed"
 export FRESH_LESSONS="${fresh[*]}"
+export PATHWAY_PAGES="${pwspecs[*]}"
 
 # Only one fast rebuild at a time, and never alongside a `make` running in this checkout: either would
 # be rewriting the same files. (A stale lock left by a killed run is detected by its pid.)
@@ -68,11 +108,16 @@ done
 # undone exactly -- a failed attempt must leave nothing behind for the next make to trust.
 BK=distribution/.fast-backup
 rm -rf "$BK"; mkdir -p "$BK"
-for b in "${bares[@]}"; do
-  /bin/cp -cpR "$D/lessons/$b" "$BK/$b" 2>/dev/null || cp -pR "$D/lessons/$b" "$BK/$b" || { rm -rf "$BK"; no "could not snapshot $b"; }
+# what is rebuilt: lessons/<lesson> and courses/<pathway> directories of distribution/
+items=()
+for b in "${bares[@]}"; do items+=("lessons/$b"); done
+for t in $(printf '%s\n' "${pwtargets[@]}" | sort -u); do items+=("courses/$t"); done
+for b in "${items[@]}"; do
+  mkdir -p "$BK/$(dirname "$b")"
+  /bin/cp -cpR "$D/$b" "$BK/$b" 2>/dev/null || cp -pR "$D/$b" "$BK/$b" || { rm -rf "$BK"; no "could not snapshot $b"; }
 done
 rollback() {
-  for b in "${bares[@]}"; do rm -rf "$D/lessons/$b"; mv "$BK/$b" "$D/lessons/$b"; done
+  for b in "${items[@]}"; do rm -rf "$D/$b"; mv "$BK/$b" "$D/$b"; done
   rm -rf "$BK"
 }
 
