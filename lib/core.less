@@ -15,7 +15,6 @@
 @print-section-heading: lightgray;
 @table-header: #eee;
 @lesson-block-vertical-space: 1em;
-@ruby-height: 13px; /* Note(Emmanuel): use this for positioning and font size! */
 
 /* Spin animation for .quizLinksLoading (see div#body.LessonPlan below).
    @keyframes must live at the top level, not nested inside a selector. */
@@ -56,8 +55,6 @@ div#body {
   .prefix { font-style: italic; color: gray; }
   a       { color:  var(--link-color) !important; }
   p       { margin: 10px 0px; font-size: inherit; }
-  sup     { font-size: smaller; top: -0.15em; left: 2px; position: relative; }
-  sub     { font-size: smaller; bottom: -0.35em; }
   code    {
     border: none;
     font-family: @code-font;
@@ -107,8 +104,6 @@ div#body {
       line-height: 1;
       margin-left: 2px;
     }
-    sup { font-size: 65% !important; }
-    sub { font-size: 65% !important; }
   }
   .MathJax {
     margin: 0 !important;
@@ -309,34 +304,28 @@ div#body {
 
   .vspace { display: inline-block; }
 
-  .fitbruby::before, .fitb::before {
+  .fitb::before {
     content: '\00200b';
   }
-  .fitbruby {
-    margin-bottom: 0.75em;
+  ruby { ruby-position: under; ruby-overhang: none; }
+  /* a stretch blank is zero-width (its underline is an ::after), so ruby-align:center on the rt would
+     centre it under the caption and start the line mid-caption */
+  ruby:has(> .fitb.stretch) { ruby-align: start; }
+  ruby:has(> .fitb.stretch) rt { ruby-align: start; margin-left: 10px; }
+  ruby:has(> .fitb.stretch):first-child { padding-left: unset; }
+  rt {
+    font-size:    10.5px;
+    font-weight:  normal;
+    font-style:   normal;
+    font-family:  @text-font;
+    white-space:  nowrap;
+    user-select:  none;
+    ruby-align:   center;
   }
-  .fitbruby .ruby, .recipe .ruby:after, .data-cycle .ruby:after {
-    position:           absolute;
-    display:            inline-block;
-    bottom:             -11.85px;
-    left:               0;
-    font-size:          9.5px;
-    line-height:        14px;
-    font-weight:        normal;
-    width:              100%;
-    text-align:         center;
-    font-style:         normal;
-    font-family:        @text-font;
-    white-space:        nowrap;
-    user-select:        none;
-  }
-  /* Rubies are sensitive to line-height, so force
-    the same font and special superscript behavior
-  */
-  .ruby * { font-family: @text-font !important; background: none !important; }
-  .ruby  sup { top: -0.3em; font-size: 7px; }
+  /* rt is sensitive to line-height, so force the same font and special superscript behavior */
+  rt * { font-family: @text-font !important; background: none !important; }
 
-  .fitb.stretch, .fitbruby.stretch {
+  .fitb.stretch {
     margin-left:        5px;
     vertical-align:     baseline;
     width:              auto;
@@ -389,17 +378,10 @@ body.beta div#body::after {
   the bottom border. Height is derived from line-height so there's exactly
   one number to change.
 
-  vertical-align:baseline (not bottom) on the OUTER box, for both fitb and
-  fitbruby: fitbruby's ruby caption hangs below the box via
-  position:absolute (deliberately, so it doesn't inflate fitbruby's own
-  height past fitb's), and vertical-align:bottom anchors a box to the
-  LINE's bottom rather than its own text baseline -- when a plain fitb
-  (bottom) sat on the same line as a fitbruby (baseline, needed for the
-  reason above), the two anchors disagreed by ~11px, visibly misaligning
-  their blanks. baseline for both keeps every writing-line element
-  level whether or not fitb/fitbruby are mixed on the same line -- verified
-  with no page-height or layout change across the corpus for fitb used on
-  its own.
+  vertical-align:baseline (not bottom) on the OUTER box, so that all
+  writing-line elements stay level on the same line. With native <ruby>,
+  the browser handles placement of <rt> annotation text below the box
+  automatically via ruby-position: under.
 
   --blank-height is the shared, page/section-wide lever -- set it on a
   common ancestor to tighten fitb, fitbruby, AND any .blanklines in
@@ -408,7 +390,7 @@ body.beta div#body::after {
   where a page deliberately wants fitb/fitbruby to diverge from a
   nearby .blanklines.
   */
-.fitb, .fitbruby, .fitb.stretch::after, .fitbruby.stretch::after {
+.fitb, .fitb.stretch::after {
   position:           relative;
   display:            inline-flex;
   align-items:        flex-end;
@@ -426,14 +408,14 @@ body.beta div#body::after {
    anonymous flex item will be as tall as the container (--blank-height)
    and the glyphs would float centered inside a taller box. Set it here.
 */
-.fitb > .solution, .fitbruby > .solution, .fitb::before, .fitbruby::before {
+.fitb > .solution, .fitb::before {
   line-height: 1;
 }
 
 div#body:not(.LessonPlan, .narrativepage) p {
   overflow:     hidden;
   margin:       0px;
-  line-height:  1.3;
+  line-height:  1.25;
 }
 
 /* The acknowledgement section should never expand */
@@ -835,7 +817,7 @@ div#body.workbookpage #content .sect1.lesson-section-1 {
 div#body.workbookpage #content .sect1.lesson-section-1 .sectionbody { display: contents; }
 
 div#body.solution-page {
-  .fitbruby, .fitb { font-style: italic; }
+  ruby, .fitb { font-style: italic; }
   .MathJax .solution { font-style: italic; display: inline; }
 }
 
@@ -849,7 +831,7 @@ html div#body.workbookpage {
   /* Force acknowledgment section to the bottom of every page */
   .acknowledgment { position: absolute; top: calc(100% + 0.5in); opacity: 0.5; }
 
-  #header > h1:first-child { text-align: center; margin-bottom: 0;}
+  #header > h1:first-child { text-align: center; margin-bottom: 0; }
   h1 { font-weight: bold; }
   /* Code that shows up in headers should not have the usual background */
   h2 .editbox, h2 .editbox *, h2 .pyret { color: black; background: none; margin: 0 5px; }
@@ -1009,6 +991,7 @@ html div#body.workbookpage {
     wrapped in .solution only so its line-height:1 reset has a real element
     to target (see contract-type in preproc.rkt). Don't treat it as italic */
   .contract-type > .solution { font-style: normal !important; }
+  ruby.contract-type .fitb { min-width: 5em; }
 
   .solution:has(> .image-figure:only-child) .image-figure {
     border: 1px dashed; border-radius: 15px; padding: 5px;
@@ -1167,14 +1150,16 @@ div#body{
     td { padding: 0.2em 0.325em; }
     td p.tableblock { font-size: 1em; }
 
-    .fitbruby { text-align: left !important; }
-    .fitbruby.stretch { margin-left: 0 !important; }
+    ruby { text-align: left !important; }
+    ruby > .fitb.stretch { margin-left: 0 !important; }
+    ruby:has(> .fitb.stretch) rt { ruby-align: start; margin-left: 0px; }
 
-    /* Ruby text in the Data Cycle needs to be slightly larger than normal */
-    .fitbruby .ruby {
-      font-size:  0.75em !important;
+    /* rt in the Data Cycle needs to be slightly larger than normal */
+    rt {
       user-select: none;
-      &::after { bottom: 0 !important; color: black; text-align: left !important; }
+      color: black;
+      text-align: left !important;
+      margin-left: 0 !important;
     }
     .question_type { display: block; font-size: 10px; }
     .question_type.chosen {
@@ -1200,6 +1185,7 @@ div#body{
     tbody tr:nth-child(odd) td:first-child .tableblock { margin-left: 1em; }
     tbody tr:nth-child(odd) td:first-child::before { position: absolute;  }
     tbody tr:nth-child(even) * { font-family: monospace; white-space: pre; }
+    .fitb { line-height: 1.5; }
   }
 
   /* We use tables (perhaps not the best idea) for our DR headings */
@@ -1230,27 +1216,25 @@ div#body{
     /* all paragraph tags are full-width, with no margin. If pushed to a new line, they wrap */
     p { display: flex; flex-wrap: wrap; align-items: baseline;}
 
-    /* All student answers have a bottom-border, and a "ruby" printed in black */
-    p .fitb, p .fitbruby {
+    .fitb { display: flex; width: 100%; }
+
+    /* All student answers have a bottom-border */
+    p .fitb {
       word-spacing: 2pt;
       &:after { word-spacing: 0; }
     }
 
-    /* We're using the ruby itself to hang the content, and it's already positioned correctly */
-    .ruby:after { bottom: 0 !important; }
-
-    /* Format fitrubies: mostly left, but a few in the center or on the right */
-    .fitbruby { text-align: left !important; font-family: @code-font; }
-    .recipe_example_inputs, .recipe_variables, .recipe_domain { text-align: center !important; }
-
-    .fitbruby.recipe_name          { min-width: 20%; }
-    .fitbruby.recipe_range         { min-width: 12%; text-align: center !important; }
-    .fitbruby.recipe_example_inputs{ min-width: 20%; white-space: nowrap; }
-    .fitbruby.recipe_variables     { min-width: 30%; white-space: nowrap; }
-    .fitbruby.recipe_cond { flex-grow: unset !important; min-width:  10%; }
+    /* Format rubies: mostly left, but a few in the center or on the right */
+    ruby .fitb { font-family: @code-font; justify-content: center; }
+    ruby.recipe_name  .fitb   { min-width: 10em; justify-content: right; }
+    ruby.recipe_range         { min-width: 6em; }
+    ruby.recipe_example_inputs{ min-width: 10em; white-space: nowrap; }
+    ruby.recipe_variables     { min-width: 15em; white-space: nowrap; }
+    ruby.recipe_cond { flex-grow: unset !important; min-width:  10%; }
+    ruby.recipe_definition_body .fitb { justify-content: left; }
 
     /* Some things should grow to fill the width of their containing line */
-    .recipe_domain, .recipe_purpose, .fitbruby.questions, .fitbruby.answers { flex-grow: 1; }
+    .recipe_domain, .recipe_purpose, ruby.questions, ruby.answers { flex-grow: 1; }
 
     /* Contract and Purpose get lang-specific comment symbols. These go in ::after:
        ::before must stay the in-flow zero-width strut that gives every
@@ -1260,7 +1244,7 @@ div#body{
       padding-left: 1em;
       &::after { color: black; position: absolute; left: 0; line-height: 1; }
     }
-    &.fitbruby.recipe_condition *::before, *::after { color: @font-color; }
+    &ruby.recipe_condition *::before, *::after { color: @font-color; }
     /* If there's a section break between recipes, eat up all vertical space */
     &+div.paragraph:not(.recipe) { margin: auto 0; }
   }
@@ -1270,9 +1254,10 @@ div#body{
   &.pyret {
 
     .recipe_purpose, .recipe_contract .recipe_name {
-      &::after { content: '#'; }
+      position: relative;
+      &::after { content: '#'; top: 25%;}
     }
-    .recipe_name:has(> .solution) { text-align: right !important; min-width: 6em; } /* no whitespace in pyret */
+    ruby.recipe_name:has(.solution) { text-align: right !important; min-width: 6em; } /* no whitespace in pyret */
     /* Indenting for function body and example bodies */
     .recipe_example_line:not(.keyword_only) > .content,
     .recipe_definition_body { margin-left: 2ex; }
@@ -1283,24 +1268,26 @@ div#body{
       width: 90%;
       .answers { margin-left: 1em; text-align: left;}
       .questions { margin-left: 3em; text-align: left;}
-      .questions::after {
+      .questions .fitb::after {
         content: ":";
         position: absolute;
-        left: 100%;
+        right: -10px;
         top: 0px;
         width: 1em;
       }
-      +.recipe:nth-last-child(3) .answers:first-child::before,
+      +.recipe:nth-last-child(3) .answers:first-child .blank::before,
       .questions .blank::before {
         position: absolute;
         left: -2em;
-        color: #75328A;
+        color: black;
+
         font-weight: bold;
         font-family: @text-font;
       }
       /* The if/else-if labels live in .blank::before, not .questions::before:
          ::before must stay the in-flow zero-width strut that keeps every
          fitb/fitbruby on the same baseline. */
+      +.recipe:nth-last-child(3) .answers:first-child .blank::before,
       .questions .blank::before { bottom: 0; line-height: 1; }
       /* the 1st condition ("if") */
       .questions .blank::before { content: "if"; }
@@ -1311,14 +1298,10 @@ div#body{
       }
       /* the last condition ("else") */
       +.recipe:nth-last-child(3) {
-        .fitbruby:first-child {
-          margin-left: 3em;
-          &:before  { content: "else:"; }
-        }
+        ruby:first-child { margin-left: 3em; }
+        .answers:first-child .blank::before { content: "else:"; }
       }
-      +.recipe_line:not(.recipe_condition) .solution {
-        border-bottom: none; margin-left: 2em; font-style: normal; text-align: left;
-      }
+      +.recipe_line:not(.recipe_condition) .recipe_closing_end { margin-left: 2em; }
     }
     .wrapper p > *:nth-last-child(1) { flex-grow: 1; }
     strong { margin: 0; padding: 0; }
@@ -1327,7 +1310,8 @@ div#body{
 
   &.wescheme {
     .recipe_purpose, .recipe_contract .recipe_name {
-      &::after { content: ';'; }
+      position: relative;
+      &::after { content: ';'; top: 25%;}
     }
     .recipe_example_body { margin-left: 1em;}
     .recipe_condition {
@@ -1532,7 +1516,7 @@ div.leftColumn .obeyspaces, div.rightColumn .obeyspaces {
 
 code.pyret-comment { background-color: var(--code-bg) !important; color: @pyret-comment-color; }
 code.racket-comment { background-color: var(--code-bg) !important; color: @wescheme-comment-color; }
-code .ruby { word-spacing: 2px !important; }
+code ruby { word-spacing: 2px !important; }
 
 /************************************************************************************
 * SCREEN MEDIA

@@ -48,19 +48,21 @@
 (define (encoded-ans style s show?)
   (unless (string? s) (set! s (format "~a" s)))
   ; (printf "doing encoded-ans ~s ~s ~s\n" style s show?)
-  (let ([s-og (regexp-replace* #rx"{zwsp}" s "")])
+  (let* ([s-og (regexp-replace* #rx"{zwsp}" s "")]
+         ; .stretch belongs on the blank (.fitb.stretch), not on the <ruby> that wraps it
+         [stretch? (regexp-match? #px"\\.stretch\\b" style)]
+         [ruby-style (regexp-replace* #px"\\.stretch\\b" (regexp-replace* #rx"\\.fitbruby\\b" style "") "")])
     ;(printf "encoded-ans ~s\n ~s\n ~s ~s\n" show? s s-og (string-length s-og))
-    (enclose-span
-      (string-append
-        (if (string=? style "") "" ".fitbruby")
-        ; (if (string=? style ".recipe_purpose") "" ".fitbruby")
-        style)
-      (string-append
-        (if show?
-            (fitb-solution-wrap s)
-            (enclose-span ".blank" (string-multiply "&#x5f;" (string-length s-og))))
-        (enclose-span ".ruby" "")
-        ))))
+    (string-append
+      (create-begin-tag "ruby" ruby-style)
+      (create-begin-tag "span" (if stretch? ".fitb.stretch" ".fitb"))
+      (if show?
+          (fitb-solution-wrap s)
+          (enclose-span ".blank" (string-multiply "&#x5f;" (string-length s-og))))
+      (create-end-tag "span")
+      (create-begin-tag "rt" "")
+      (create-end-tag "rt")
+      (create-end-tag "ruby"))))
 
 (define (wescheme->wescheme e #:indent [indent #f] #:parens [parens #f])
   ; (printf "doing wescheme->wescheme ~s\n" e)
@@ -649,13 +651,16 @@
                       (write-large "):"))))
                 (apply string-append
                        (map write-body-line/pyret but-last-body-lines))
-                (write-wrapper ".recipe.recipe_line"
+                (write-wrapper (if (string-prefix? last-body-line "end")
+                                   ".recipe.recipe_line.keyword_only"
+                                   ".recipe.recipe_line")
                   (lambda ()
-                    (string-append
-                      (encoded-ans (if (= n 0) ".recipe_definition_body" "")
-                                   (highlight-keywords last-body-line)
-                                   (if (string-prefix? last-body-line "end") #t
-                                       *show-body?*)))))
+                    ; a closing "end" is given, not filled in: no blank around it
+                    (if (string-prefix? last-body-line "end")
+                        (enclose-span ".recipe_closing_end" (highlight-keywords last-body-line))
+                        (encoded-ans (if (= n 0) ".recipe_definition_body" "")
+                                     (highlight-keywords last-body-line)
+                                     *show-body?*))))
                 (write-wrapper ".recipe.recipe_line.keyword_only"
                   (lambda ()
                     (write-spaced (highlight-keywords "end"))

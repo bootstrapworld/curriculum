@@ -1,51 +1,17 @@
 = Quadratic Models for Covid in Michigan
 ++++
 <style>
+#content .autonum { padding-top: 0.8em !important; }
+#content .FillVerticalSpace { padding: 0; margin: 0 !important; }
+img { height: 1.6in; }
 
-/* Make autonums inside tables look consistent with those outside */
-.autonum { font-weight: bold; }
+/* Absolutely-positioned content takes up no space, so give each cell an explicit
+   height (260px-wide image is ~252px tall) to push the rest of the page below the table */
+#content .FillVerticalSpace td { height: 1.7in; padding: 0 !important; }
 
-.FillVerticalSpace { grid-gap: 20px; margin-top: 5px; }
-
-h2 .MathJax { float: right;  padding-right: 1em; }
-
-/*
-  "Graph" tables provide a pure-CSS solution for all coordinate planes.
-
-  They rely on a set up CSS variables, with reasonable defaults:
-    --width and --height determine the size of plane. Defaults to 3in x 3x.
-    --min-gap determines the minimum space between graphs. Defaults to 20px.
-
-    --top_pct and --left_pct determine the origin's position (btw 0 and 1). Defaults to (0.5, 0.5).
-    --minors determines how many "minor axes" (incl the one behind major). Defaults to 7.
-
-    --x_label defaults to 'x'
-    --y_label defaults to 'y'
-*/
-.graph {
-  --width:    2.0in;
-  --height:   1.5in;
-  --left_pct: 0.10;
-  --top_pct:  0.85;
-  --minors:   0;
-}
-
-/* Use table cells to host scatter plot image */
-html div#body.workbookpage table.graph td {
-    padding: 0 !important;
-    background-image: url(../images/a59337d6e72d7672.png);
-    background-size: 2in 1.75in;
-    max-height: 1.5in;
-    min-height: 1.5in;
-    background-position-x: -0.3in;
-    background-position-y: 0;
-    background-repeat: no-repeat;
-}
-
-.graph td::before, .graph td::after { content: '' !important; }
-html div#body.workbookpage table.graph td p > .mathunicode:first-child { position: unset; }
-td { --blank-height: calc(0 + 1em); }
-td .MathJax { min-width: 30px !important; display: inline-block; }
+/* Position mathjax and scatterplot image in table cells at the top */
+#content  td p { position: absolute; top: 0.2in; left: 0.2in; background: rgba(255,255,255,0.55); }
+#content  td .mathunicode { min-width: 25px !important; font-weight: bold !important; }
 </style>
 ++++
 
@@ -55,22 +21,28 @@ td .MathJax { min-width: 30px !important; display: inline-block; }
 For this section, you'll need to have *Slide 1: Quadratic Model for MI of *Modeling Covid Spread (Desmos)* open on your computer.
 }
 
-@n Try changing the values of @math{a}, @math{h} and @math{k} to find three promising quadratic models, graphing each one and labeling your values on the grids below.
+@n Change the values of @math{a}, @math{h} and @math{k} to find three promising quadratic models, graphing each one and labeling your values on the grids below.
 
-[.FillVerticalSpace.graph, cols="1,1,1", frame="none"]
+
+[.FillVerticalSpace, cols="1,1,1", frame="none", grid="none"]
 |===
-| @math{a=}@fitb{1em}{} +
-  @math{h=}@fitb{1em}{} +
-  @math{k=}@fitb{1em}{}
+| @image{../images/MI-covid.png}
 
-| @math{a=}@fitb{1em}{} +
-  @math{h=}@fitb{1em}{} +
-  @math{k=}@fitb{1em}{}
+@math{a=}@fitb{1em}{} +
+@math{h=}@fitb{1em}{} +
+@math{k=}@fitb{1em}{}
 
-| @math{a=}@fitb{1em}{} +
-  @math{h=}@fitb{1em}{} +
-  @math{k=}@fitb{1em}{}
+| @image{../images/MI-covid.png}
 
+@math{a=}@fitb{1em}{} +
+@math{h=}@fitb{1em}{} +
+@math{k=}@fitb{1em}{}
+
+| @image{../images/MI-covid.png}
+
+@math{a=}@fitb{1em}{} +
+@math{h=}@fitb{1em}{} +
+@math{k=}@fitb{1em}{}
 |===
 
 @n Do your quadratic models open up or down? @fitb{5em}{@ifsoln{Up}}. What does that tell us about @math{a}? @fitb{}{@ifsoln{It's positive.}}
@@ -79,8 +51,6 @@ For this section, you'll need to have *Slide 1: Quadratic Model for MI of *Model
 
 @n Which quadratic form would be the easiest to fit to this data? @hspace{3em} standard &#9744; @hspace{3em}
 factored &#9744; @hspace{3em}  @ifsoln-choice{vertex}@ifnotsoln{&#9744;}
-
-@vspace{1em}
 
 == Fitting the Model Programmatically  @math{f(x) = a(x-h)^2 + k}
 _For this section, open your copy of the @starter-file{alg2-covid-mi}._
@@ -91,21 +61,20 @@ _For this section, open your copy of the @starter-file{alg2-covid-mi}._
 
 `fun quadratic1(x): (` @fitbruby{10em}{@ifsoln{5.3}}{a} `* (sqr( x -` @fitbruby{10em}{@ifsoln{60}}{h} `))) +` @fitbruby{10em}{@ifsoln{0}}{k} `end`
 
-@n Return to @starter-file{alg2-covid-mi} and update the definitions for `quadratic1`, `quadratic2`, and `quadratic3`. +
-Then click "Run" to load your updated definition.
+@n Return to @starter-file{alg2-covid-mi} and update the definitions for `quadratic1`, `quadratic2`, and `quadratic3`. Then click "Run".
 
 @n Use `fit-model` to determine the @math{S}-value of each model using the `MI-table`.
 [.indentedpara]
 @ifnotsoln{_Hint: If you forgot the contract for `fit-model`, look it up in the @dist-link{Contracts.shtml, Contracts Pages}!_}
 @teacher{Answers will vary. The reference value provided here is based on the example above.}
 
-@hspace{1em} @math{S} for `quadratic1`: @fitb{5em}{@ifsoln{~48184}} @hspace{1em} @math{S} for `quadratic2`: @fitb{5em}{@ifsoln{varies}} @hspace{1em} @math{S} for `quadratic3`: @fitb{5em}{@ifsoln{varies}} @hspace{1em} @math{S} for `linear`: @fitb{}{~77135}
+@math{S} for `quadratic1`: @fitb{4em}{@ifsoln{~48184}} @hspace{1em} @math{S} for `quadratic2`: @fitb{4em}{@ifsoln{varies}} @hspace{1em} @math{S} for `quadratic3`: @fitb{4em}{@ifsoln{varies}} @hspace{1em} @math{S} for `linear`: @fitb{}{~77135}
 
 == What does this model actually mean?
 @teacher{Numerical values below will vary! We've filled them in using the example above for reference.}
 
 @n After experimenting, the best quadratic model I came up with for this dataset shows that @fitbruby{5em}{@ifsoln{days}}{x-variable} are correlated to @fitbruby{}{@ifsoln{positive COVID cases}}{y-variable} +
-The vertex of the parabola drawn by this model is a @fitbruby{10em}{@ifsoln{minima}}{minima or maxima?} at about @fitbruby{8em}{@ifsoln{(60, 0)}}{(x, y)}, which predicts that @fitb{}{}
+The vertex is a @fitbruby{10em}{@ifsoln{minima}}{minima or maxima?} at about @fitbruby{8em}{@ifsoln{(60, 0)}}{(x, y)}, which predicts that @fitb{}{}
 @fitb{}{@ifsoln{the lowest number of cases would be 0 at day 60}} +
 The error in the model is described by an @vocab{S-value} of about 
 @fitbruby{5em}{@ifsoln{48183.6}}{S}@fitbruby{11em}{@ifsoln{positive COVID cases}}{units}.  I

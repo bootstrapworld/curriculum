@@ -2,10 +2,13 @@
 ++++
 <style>
 /* Shrink fill in the blanks */
-.studentAnswerMedium { min-width: 8em !important; }
-.fitbruby { --fitb-height: calc(1em + 1em);}
+.studentAnswerMedium { min-width: 6em !important; }
 
-.sectionbody > .paragraph:first-child .autonum { padding-top: 0.3em; }
+/* Less top-padding if it's the first question under a section header*/
+.sectionbody > .paragraph:first-child .autonum { padding-top: 0.3em !important; }
+
+/* Extra height if a line contains a mathjax fraction */
+div#body:not(.LessonPlan, .narrativepage) p:has(.MathJax) { margin-top: 1em; }
 </style>
 ++++
 
@@ -41,10 +44,6 @@ _Based solely on data from Alabama and Alaska, we are seeing that a @fitbruby{10
 @indented{
 @fitbruby{10em}{@ifsoln{70760}}{y} @math{=} @fitbruby{10em}{@ifsoln{5613.67}}{slope (m)} @math{\times} @fitbruby{10em}{@ifsoln{27.5}}{x} @math{+} @hspace{2em} @fitbruby{10em}{@math{b}}{y-intercept / vertical shift}
 
-[.FillVerticalSpace, cols="1a", frame="none"]
-|===
-|
-|===
 
 - Find the @math{x} and @math{y} values from the `AK` row: (@fitbruby{12em}{@ifsoln{27.5}}{ *x* {two-colons} AK pct-college-or-higher}, @fitbruby{12em}{@ifsoln{70760}}{ *y* {two-colons} AK median-income})
 - Now, replace @math{y}, @math{m}, and @math{x} in the equation above with values from the `AK` row and the slope we just calculated in question 2.
@@ -54,7 +53,7 @@ _Based solely on data from Alabama and Alaska, we are seeing that a @fitbruby{10
 @n Use the slope and y-intercept you calculated to write the complete model below (in both Function and Pyret notation):
 
 @indented{
-@math{al-ak(x) =} @fitbruby{8em}{@ifsoln{5613.67}}{slope (m)}x + @fitbruby{11em}{@ifsoln{-83616.02}}{y-intercept / vertical shift} @hspace{3em} @show{(code '(define (al-ak x) (+ (* (?ANS 5613.67) x) (?ANS -83616.02))))}
+@math{al-ak(x) =} @fitbruby{8em}{@ifsoln{5613.67}}{slope (m)}x + @fitbruby{10em}{@ifsoln{-83616.02}}{y-intercept / vertical shift} @hspace{3em} @show{(code '(define (al-ak x) (+ (* (?ANS 5613.67) x) (?ANS -83616.02))))}
 }
 
 @vspace{1em}
