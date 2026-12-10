@@ -6,7 +6,7 @@ div#body td .fitbruby { min-width: 3em; }
 div#body .listingblock { width: 300px; margin: auto; }
 </style>
 ++++
-[cols="^1a, <1a", grid="none", frame="none"]
+[cols="^1a, <2a", grid="none", frame="none"]
 |===
 |
 ```
@@ -21,9 +21,15 @@ end
 |
 @link-instructions{Open your copy of the @starter-file{decision-tree} and click "Run".}
 
-@n Use the `classify` functions with the `swims-classifier` to complete the confusion matrix table below.
+@n Generate a confusion matrix showing the performance of the `swims-classifier` on the `training` table to predict `"species"`:
 
-- Fill in the first blank ("out of X")
+@vspace{1ex}
+
+@hspace{2em}`confusion-matrix(training, "species", swims-classifier)`
+
+@vspace{1ex}
+
+- Fill in the last blank ("out of X")
 - Then, convert the _count_ of correct predictions into a _percentage_
 - Finally, convert the _percentage_ of correct predictions into a _decimal_
 
@@ -33,44 +39,50 @@ end
 
 [cols="5a,^7a,^7a,^7a,^7a,^7a", options="header"]
 |===
-|actual-species|predicted-cat|predicted-dog|predicted-lizard|predicted-snail|predicted-tarantula
+| actual-species
+| predicted-cat
+| predicted-dog
+| predicted-lizard
+| predicted-snail
+| predicted-tarantula
+
 | *"cat"*
-| @fitbruby{1em}{4}{out of 5} = @fitbruby{1em}{80}{% pct} = @fitbruby{1em}{0.8}{decimal}
-| @fitbruby{1em}{@ifsoln{1}}{out of 5} = @fitbruby{1em}{@ifsoln{20}}{% pct} = @fitbruby{1em}{@ifsoln{0.2}}{decimal}
-| @fitbruby{1em}{0}{out of 5} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
-| @fitbruby{1em}{0}{out of 5} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
-| @fitbruby{1em}{0}{out of 5} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
+| @fitbruby{1em}{0.8}{decimal} = @fitbruby{1em}{80}{% pct} = @fitbruby{1em}{4}{out of 5}
+| @fitbruby{1em}{@ifsoln{0.2}}{decimal} = @fitbruby{1em}{@ifsoln{20}}{% pct} = @fitbruby{1em}{@ifsoln{1}}{out of 5}
+| @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 5}
+| @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 5}
+| @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 5}
 
 | *"dog"*
-|  @fitbruby{1em}{@ifsoln{0}}{out of 4} = @fitbruby{1em}{@ifsoln{0}}{% pct} = @fitbruby{1em}{@ifsoln{0}}{decimal}
-|  @fitbruby{1em}{@ifsoln{4}}{out of 4} = @fitbruby{1em}{@ifsoln{100}}{% pct} = @fitbruby{1em}{@ifsoln{1}}{decimal}
-|  @fitbruby{1em}{0}{out of 4} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
-|  @fitbruby{1em}{0}{out of 4} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
-|  @fitbruby{1em}{0}{out of 4} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
+|  @fitbruby{1em}{@ifsoln{0}}{decimal} = @fitbruby{1em}{@ifsoln{0}}{% pct} = @fitbruby{1em}{@ifsoln{0}}{out of 4}
+|  @fitbruby{1em}{@ifsoln{1}}{decimal} = @fitbruby{1em}{@ifsoln{100}}{% pct} = @fitbruby{1em}{@ifsoln{4}}{out of 4}
+|  @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 4}
+|  @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 4}
+|  @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 4}
 
 | *"lizard"*
-| @fitbruby{1em}{@ifsoln{1}}{out of 2} = @fitbruby{1em}{@ifsoln{50}}{% pct} = @fitbruby{1em}{@ifsoln{0.5}}{decimal}
-| @fitbruby{1em}{@ifsoln{1}}{out of 2} = @fitbruby{1em}{@ifsoln{50}}{% pct} = @fitbruby{1em}{@ifsoln{0.5}}{decimal}
-| @fitbruby{1em}{0}{out of 2} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
-| @fitbruby{1em}{0}{out of 2} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
-| @fitbruby{1em}{0}{out of 2} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
+| @fitbruby{1em}{@ifsoln{0.5}}{decimal} = @fitbruby{1em}{@ifsoln{50}}{% pct} = @fitbruby{1em}{@ifsoln{1}}{out of 2}
+| @fitbruby{1em}{@ifsoln{0.5}}{decimal} = @fitbruby{1em}{@ifsoln{50}}{% pct} = @fitbruby{1em}{@ifsoln{1}}{out of 2}
+| @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 2}
+| @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 2}
+| @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 2}
 
 | *"snail"*
-| @fitbruby{1em}{@ifsoln{2}}{out of 2} = @fitbruby{1em}{@ifsoln{100}}{% pct} = @fitbruby{1em}{@ifsoln{1}}{decimal}
-| @fitbruby{1em}{@ifsoln{0}}{out of 2} = @fitbruby{1em}{@ifsoln{0}}{% pct} = @fitbruby{1em}{@ifsoln{0}}{decimal}
-| @fitbruby{1em}{0}{out of 2} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
-| @fitbruby{1em}{0}{out of 2} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
-| @fitbruby{1em}{0}{out of 2} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
+| @fitbruby{1em}{@ifsoln{1}}{decimal} = @fitbruby{1em}{@ifsoln{100}}{% pct} = @fitbruby{1em}{@ifsoln{2}}{out of 2}
+| @fitbruby{1em}{@ifsoln{0}}{decimal} = @fitbruby{1em}{@ifsoln{0}}{% pct} = @fitbruby{1em}{@ifsoln{0}}{out of 2}
+| @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 2}
+| @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 2}
+| @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 2}
 
 | *"tarantula"*
-| @fitbruby{1em}{@ifsoln{2}}{out of 2} = @fitbruby{1em}{@ifsoln{100}}{% pct} = @fitbruby{1em}{@ifsoln{1}}{decimal}
-| @fitbruby{1em}{@ifsoln{0}}{out of 2} = @fitbruby{1em}{@ifsoln{0}}{% pct} = @fitbruby{1em}{@ifsoln{0}}{decimal}
-| @fitbruby{1em}{0}{out of 2} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
-| @fitbruby{1em}{0}{out of 2} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
-| @fitbruby{1em}{0}{out of 2} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{decimal}
+| @fitbruby{1em}{@ifsoln{1}}{decimal} = @fitbruby{1em}{@ifsoln{100}}{% pct} = @fitbruby{1em}{@ifsoln{2}}{out of 2}
+| @fitbruby{1em}{@ifsoln{0}}{decimal} = @fitbruby{1em}{@ifsoln{0}}{% pct} = @fitbruby{1em}{@ifsoln{0}}{out of 2}
+| @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 2}
+| @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 2}
+| @fitbruby{1em}{0}{decimal} = @fitbruby{1em}{0}{% pct} = @fitbruby{1em}{0}{out of 2}
 |===
 
 == Let Pyret Make the Report
 
-@n Have Pyret generate a `confusion-matrix` for our `swims-classifier` using the `testing` table. What can we learn? How does the `swims-classifer` performance with the `testing` table compare to its performance with the `training` table? @fitb{}{} +
+@n Have Pyret generate a `confusion-matrix` for our `swims-classifier` using the `testing` table. What can we learn? How does the `swims-classifier`'s performance with the `testing` table compare to its performance with the `training` table? @fitb{}{} +
 @blanklines{2}{@ifsoln{It does equally well at predicting species for all of the animals that were in the training dataset. But it misclassified all of the rabbits as dogs.}}
