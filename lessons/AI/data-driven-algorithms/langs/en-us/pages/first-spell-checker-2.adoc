@@ -1,0 +1,63 @@
+= The First Spell Checker (2)
+
+++++
+<style>
+.sectionbody > .paragraph:first-child .autonum { padding-top: 0 !important; }
+.big { font-style: italic; border: 1px dashed; padding: 5px; }
+</style>
+++++
+
+The very first spell checker would use misspelled words as inputs. For each misspelled word, it would:
+
+[.indentedpara]
+--
+(1) Develop a list of _alternative words_ by *deleting*, *substituting*, or *inserting* at each position within the misspelled word, or *swapping* the positions of two adjacent letters.
+
+(2) Search its dictionary of correct spellings to see which of the alternatives on the list were real words, and throw away the other "nonsense" spellings.
+
+(3) Produce a list of real, correctly spelled words for the user to choose from.
+--
+
+@vspace{1em}
+
+@center{@big{*Misspelled Word: `frend`*}}
+
+== Deleting
+
+@n For each of the five letters in "frend", write an alternative spelling with one character deleted. _We’ve done the first two to get you started._
+
+@hspace{3em} @fitbruby{8em}{rend}{delete 1st letter} @hspace{3em} @fitbruby{8em}{fend}{delete 2nd letter} @hspace{3em} @fitbruby{8em}{@ifsoln{frnd}}{delete 3rd letter} @hspace{3em} @fitbruby{8em}{@ifsoln{fred}}{delete 4th letter} @hspace{3em} @fitbruby{8em}{@ifsoln{fren}}{delete 5th letter}
+
+@star How many alternate "spellings" can be created from _every_ possible deletion? @fitb{}{@ifsoln{5 letters, 1 possibility for each one gives us @math{1 \times 5 = 5}}}
+
+== Substituting
+
+@n For each of the five letters in "frend", replace them with a different one. _We’ve done the first two to get you started._
+
+@hspace{3em} @fitbruby{8em}{trend}{replace 1st letter} @hspace{3em} @fitbruby{8em}{fsend}{replace 2nd letter} @hspace{3em} @fitbruby{8em}{}{replace 3rd letter} @hspace{3em} @fitbruby{8em}{}{replace 4th letter} @hspace{3em} @fitbruby{8em}{}{replace 5th letter}
+
+@hspace{3em} @fitbruby{8em}{@ifsoln{**b**rend}}{replace 1st letter} @hspace{3em} @fitbruby{8em}{@ifsoln{f**l**end}}{replace 2nd letter} @hspace{3em} @fitbruby{8em}{@ifsoln{fr**a**nd}}{replace 3rd letter} @hspace{3em} @fitbruby{8em}{@ifsoln{fre**e**d}}{replace 4th letter} @hspace{3em} @fitbruby{8em}{@ifsoln{fren**s**}}{replace 5th letter}
+
+@n How many possible substitutions _could_ you make for the 1st letter? @fitb{}{@ifsoln{25 (because "f" is taken)}}
+
+@star How many alternate "spelling" can be created from _every_ possible substitution? @fitb{}{@ifsoln{5 letters, 25 possibilities for each one gives us @math{25 \times 5 = 125!}}}
+
+== Inserting
+
+@n For each of the five letters in "frend", write an alternative "spelling" with one character inserted before each position. _We’ve done the first two to get you started._
+
+@hspace{3em} @fitbruby{8em}{**a**frend}{before 1st letter} @hspace{3em} @fitbruby{8em}{f**a**rend}{before 2nd letter} @hspace{3em} @fitbruby{8em}{@ifsoln{fr**i**end}}{before 3rd letter} @hspace{3em} @fitbruby{8em}{@ifsoln{fre**s**nd}}{before 4th letter} @hspace{3em} @fitbruby{8em}{@ifsoln{fren**s**d}}{before 5th letter}
+
+@hspace{3em} @fitbruby{8em}{@ifsoln{**o**frend}}{before 1st letter} @hspace{3em} @fitbruby{8em}{@ifsoln{f**l**rend}}{before 2nd letter} @hspace{3em} @fitbruby{8em}{@ifsoln{fr**o**end}}{before 3rd letter} @hspace{3em} @fitbruby{8em}{@ifsoln{fre**e**nd}}{before 4th letter} @hspace{3em} @fitbruby{8em}{@ifsoln{fren**e**d}}{before 5th letter}
+
+@n How many possible insertions _could_ you make before the 1st letter? @fitb{}{@ifsoln{26 (any letter of the alphabet)}}
+
+@star How many alternate "spelling" can be created from _every_ possible insertion? @fitb{}{@ifsoln{5 positions, 26 possibilities for each one gives us @math{26 \times 5 = 130}}}
+
+== Swapping
+
+@n Swap the positions of each pair of *adjacent* letters. _We’ve done the first two to get you started._
+
+@hspace{3em} @fitbruby{8em}{**rf**end}{1st pair (FR)} @hspace{3em} @fitbruby{8em}{f**er**nd}{2nd pair (RE)} @hspace{3em} @fitbruby{8em}{@ifsoln{fr**ne**d}}{3rd pair (EN)} @hspace{3em} @fitbruby{8em}{@ifsoln{fre**dn**}}{4th pair (ND)}
+
+@n How many possible swaps could you make for this "spelling"? @fitb{8em}{@ifsoln{4}}
