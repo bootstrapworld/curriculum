@@ -71,7 +71,7 @@ import { glob } from "glob"
 import fs from "fs"
 
 const indexHTML = process.env.MDQUIZ_INDEX_HTML;
-const mdquizLib = fs.readFileSync("node_modules/mdquiz/dist/lib.js", "utf8")
+const mdquizLib = fs.readFileSync("node_modules/swyk-client/dist/lib.js", "utf8")
   .replace(`["localhost", "127.0.0.1"]`, `["localhost", "127.0.0.1", ""]`);
 
 for (const d of glob.sync("distribution/*/{lessons,courses}/*/assessments/*")) {
@@ -130,7 +130,7 @@ for (const d of assessmentDirs) {
 
 // Content hash of everything under a quiz'"'"'s assessments dir except
 // index.html and lib.js: both are build-system-generated (the stub above,
-// lib.js copied from node_modules/mdquiz) rather than authored content, so
+// lib.js copied from node_modules/swyk-client) rather than authored content, so
 // neither reflects whether the quiz itself actually changed.
 function hashQuiz(dir) {
   const hash = crypto.createHash("sha256");
@@ -173,7 +173,7 @@ if (staleQuizzes.length === 0) {
   // quiz keeps its already-built (bundled, self-contained) index.html
   // exactly as it was; overwriting it with the raw pre-build stub here
   // would break it until it next happened to be rebuilt.
-  const mdquizLib = fs.readFileSync("node_modules/mdquiz/dist/lib.js", "utf8")
+  const mdquizLib = fs.readFileSync("node_modules/swyk-client/dist/lib.js", "utf8")
     .replace(`["localhost", "127.0.0.1"]`, `["localhost", "127.0.0.1", ""]`);
   for (const q of staleQuizzes) {
     fs.writeFileSync(q + "/index.html", indexHTML);
@@ -221,13 +221,22 @@ for (const filePath of quizzes) {
       }
 }
 ' > $outputf 2>&1
+nodestatus=$?
 
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
 phrase="✗ Build failed"
 
-if ! grep "$phrase" $outputf; then
+# A crash before Vite runs (e.g. a missing lib.js) prints no "✗ Build
+# failed", so check node's exit status too: saving the new hashes after a
+# failed run would mark every quiz as built, and later runs would skip them.
+if test $nodestatus -ne 0; then
+  echo -e "${RED}✗ Quiz build failed${NC}"
+  cat $outputf
+  rm -f "$newhashesf"
+  exit 1
+elif ! grep "$phrase" $outputf; then
   cat $outputf
   test -f "$newhashesf" && mv "$newhashesf" "$cachef"
 else
