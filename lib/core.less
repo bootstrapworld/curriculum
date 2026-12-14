@@ -116,6 +116,10 @@ div#body {
     font-size: inherit !important;
     line-height: 0;
     i+sup { margin-left: 2px; }
+    /* Variables: use MathJax's math-italic face, as MathJax itself does, instead
+       of slanting the roman face, so a bare x looks the same whether the @math
+       was rendered as .mathunicode or by MathJax (e.g. when it has a fraction). */
+    i { font-family: MJXZERO, 'MJXTEX-I'; font-style: normal; }
   }
   /* In FillVerticalSpace (stretch) tables the cell's div.paragraph is a flex
      container with align-items:center, and its <p> is display:contents -- so the
