@@ -319,6 +319,18 @@
             [(char=? c #\newline) (read-char i) #t]
             [else #f]))))
 
+; Add TERM's glossary entry to the lesson's glossary (or note it as missing,
+; with a warning). Returns the entry, or #f if TERM isn't in the glossary.
+(define (register-glossary-term! term)
+  (let ([s (assoc-glossary term)])
+    (cond [s (unless (member s *glossary-items*)
+               (set! *glossary-items* (cons s *glossary-items*)))]
+          [else
+            (unless (member term *missing-glossary-items*)
+              (set! *missing-glossary-items* (cons term *missing-glossary-items*)))
+            (warnmsg "Item ~s not found in glossary" term)])
+    s))
+
 (define (assoc-glossary term)
   ; (printf "doing assoc-glossary ~s ~n" term)
   (let ([terms (cons term
@@ -1852,22 +1864,22 @@
                               (display (enclose-span ".vocab"
                                          (format "link:#glossary_~a[~a]"
                                                  arg-link-form arg-as-given)) o))]
+                           [(string=? directive "vocab-quiet")
+                            ; like @vocab, adds terms to the lesson's glossary, but renders
+                            ; nothing in the text. Takes a comma-separated list of terms.
+                            (for ([arg (map string-trim (read-commaed-group i directive read-group))])
+                              (if (string=? arg "")
+                                  (warnmsg "Directive @vocab-quiet has an empty term")
+                                  (register-glossary-term! arg)))]
                            [(string=? directive "vocab")
                             (let* ([arg (read-group i directive)]
-                                   [s (assoc-glossary arg)]
+                                   [s (register-glossary-term! arg)]
                                    [def (if s (second s) "missing")])
                               (when (string=? arg "")
                                 (warnmsg "Directive @vocab has ill-formed argument"))
                               (display (enclose-span
                                           ".vocab" arg
-                                          #:attribs (string-append "title=\"" def "\"")) o)
-                              (cond [s (unless (member s *glossary-items*)
-                                         (set! *glossary-items* (cons s *glossary-items*)))]
-                                    [else
-                                      (unless (member arg *missing-glossary-items*)
-                                        (set! *missing-glossary-items* (cons arg *missing-glossary-items*)))
-                                      (warnmsg "Item ~s not found in glossary"
-                                              arg)]))]
+                                          #:attribs (string-append "title=\"" def "\"")) o))]
                            [(string=? directive "lesson-prereqs")
                             (let* ([raw (read-group i directive)]
                                    [expanded (string-trim (expand-directives:string->string raw))]

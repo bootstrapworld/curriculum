@@ -800,6 +800,9 @@
                             (let ([exprs (string-to-form (read-group i directive #:scheme? #t))])
                               (for ([s exprs])
                                 (display (massage-arg s) o)))]
+                           [(string=? directive "vocab-quiet")
+                            ; only affects the lesson's glossary; nothing to show on slides
+                            (read-group i directive)]
                            [(string=? directive "vocab")
                             (let ([arg (read-group i directive)])
                               (display "<b><i>" o)
