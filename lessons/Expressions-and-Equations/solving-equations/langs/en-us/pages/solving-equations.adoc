@@ -15,12 +15,12 @@ div#body .big { font-size: 2em !important; }
 
 /* equation grid styling */
 #content .equation-grid p {
-  padding-top:			0.25em;
+  padding-top:			    1em;
   display:              grid;
   grid-template-columns:repeat(4, max-content);
   gap:                  3em 0.75em; /* Row gap, Column gap */
   justify-content:      center;
-  align-items: 			center;
+  align-items: 			    center;
   counter-reset:        eq-counter; /* Initialize the counter */
 }
 
@@ -33,7 +33,7 @@ div#body .big { font-size: 2em !important; }
   color: #666;
 }
 /*#content .equation-grid p .stepNum::before { content: counter(eq-counter) ". "; }*/
-#content .equation-grid p .stepNum { text-align: left; width:18em; }
+#content .equation-grid p .stepNum { text-align: left; width:14em; }
 
 .equation-grid p .mathunicode, .equation-grid p .MathJax { line-height: unset !important; }
 #content .equation-grid p *:nth-child(4n + 1) { text-align: right;  }
@@ -44,39 +44,24 @@ div#body .big { font-size: 2em !important; }
 </style>
 ++++
 
+
 Using the example below, solve the other equations on this page. _(Stuck? Grab some scrap paper and try drawing a Circle of Evaluation!)_
 
-[cols="3a,4a", frame="none"]
+@n *@math{−15 + n = -9}* @hspace{2em} *Which moves are available?* @hspace{1em} _Properties of Equality:_ &nbsp; ❏ Addition &nbsp; ❏ Subtract &nbsp; ❏ Mult &nbsp; ❏ Division &nbsp; ❏ Symmetric +
+@hspace{11em}_Properties of Arithmetic:_ &nbsp;❏ Assoc &nbsp; ❏ Comm &nbsp;❏ Distributive &nbsp; ❏ Add. Id &nbsp; ❏ Mult. Identity &nbsp; ❏ Add. Inv &nbsp; ❏ Mult. Inverse 
+
+[cols="1a,1a", frame="none", grid="none"]
 |===
 |
-*Which moves are available?*
-
-[%autowidth.stretch, cols="~,~", frame="none", grid="none"]
-!===
-!
-@fitb{2em}{}            Associative +
-@fitb{2em}{✔️}          Commutative +
-@fitb{2em}{}            Distribution
-@fitb{2em}{✔️}          Additive Identity
-@fitb{2em}{✔️}          Multiplicative Identity +
-@fitb{2em}{✔️}          Additive Inverse +
-!
-@fitb{2em}{✔️}          Multiplicative Inverse +
-@fitb{2em}{  }          Addition Property of Equality +
-@fitb{2em}{  }          Subtraction Property of Equality +
-@fitb{2em}{  }          Multiplication Property of Equality +
-@fitb{2em}{  }          Division Property of Equality +
-@fitb{2em}{  }          Symmetric Property of Equality
-!===
-
-*Which move(s) are BEST?* @fitb{}{Computation w/Additive Identity:} +
-@fitb{}{add 15 to cancel out the -15}
-
-|
 [.equation-grid]
-@math{-15 + n}      @math{=} @math{-9}    	@span{.stepNum}{Original Equation}
-@math{15 + -15 + n} @math{=} @math{15 + -9} @span{.stepNum}{Add 15 to both sides}
-@math{n} 			@math{=} @math{25}     	@span{.stepNum}{Additive Inverse and Computation}
+@math{-15 + n}      @math{=} @math{-9}      @span{.stepNum}{Original Equation}
+@math{15 + -15 + n} @math{=} @math{15 + -9} @span{.stepNum}{}
+@math{n}            @math{=} @math{25}      @span{.stepNum}{Solution}
+|
+We want to @fitb{15em}{cancel out the -15} on the @fitbruby{5em}{}{left / right} +
+so we need to @fitb{11em}{add 15 } on @fitbruby{}{}{the L / the R / both sides} +
+The change on the left is justified by @fitb{}{additive inverse} +
+The change on right is justified by @fitb{}{addition property of equality}
 |===
 
 @n *@math{−104 = 8x}*
