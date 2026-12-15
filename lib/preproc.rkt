@@ -1852,15 +1852,16 @@
                               (display (enclose-span ".vocab"
                                          (format "link:#glossary_~a[~a]"
                                                  arg-link-form arg-as-given)) o))]
-                           [(string=? directive "vocab")
+                           [(member directive '("vocab" "vocab-quiet"))
                             (let* ([arg (read-group i directive)]
                                    [s (assoc-glossary arg)]
                                    [def (if s (second s) "missing")])
                               (when (string=? arg "")
                                 (warnmsg "Directive @vocab has ill-formed argument"))
-                              (display (enclose-span
-                                          ".vocab" arg
-                                          #:attribs (string-append "title=\"" def "\"")) o)
+                              (unless (string=? directive "vocab-quiet") 
+                                (display (enclose-span
+                                           ".vocab" arg
+                                           #:attribs (string-append "title=\"" def "\"")) o))
                               (cond [s (unless (member s *glossary-items*)
                                          (set! *glossary-items* (cons s *glossary-items*)))]
                                     [else
