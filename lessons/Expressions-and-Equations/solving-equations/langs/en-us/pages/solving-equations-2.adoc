@@ -1,0 +1,122 @@
+= Solving Equations (2)
+
+++++
+<style>
+div#body .big { font-size: 2em !important; }
+.fitb{ min-width: unset !important; }
+
+/* Blanks where students just write a check (in a table) should be short */
+#content table table { --fitb-height: 1.5em; margin-bottom: 0.5em !important; }
+#content table table td { padding: 0 !important; }
+
+.FillVerticalSpace { row-gap: 20px; }
+.FillVerticalSpace td { border-bottom: 0 !important; }
+
+/* equation grid styling */
+#content .equation-grid p {
+  padding-top:          1em;
+  display:              grid;
+  grid-template-columns:repeat(4, max-content);
+  gap:                  2em 0.75em; /* Row gap, Column gap */
+  justify-content:      center;
+  align-items:          center;
+  counter-reset:        eq-counter; /* Initialize the counter */
+}
+
+/* Make the first row in our grid (the OG equation) bold */
+#content .equation-grid p > :nth-child(-n + 4) { font-weight: bold !important; }
+
+#content .equation-grid p .stepNum {
+  counter-increment: eq-counter;
+  padding-left: 2em; /* Extra breathing room between equation and number */
+  color: #666;
+}
+/*#content .equation-grid p .stepNum::before { content: counter(eq-counter) ". "; }*/
+#content .equation-grid p .stepNum { text-align: left; }
+
+.equation-grid p .mathunicode, .equation-grid p .MathJax { line-height: unset !important; }
+#content .equation-grid p *:nth-child(4n + 1) { text-align: right;  }
+#content .equation-grid p *:nth-child(4n + 2) { text-align: center; }
+#content .equation-grid p *:nth-child(4n + 3) { text-align: left;   }
+
+#content .tableblock { margin-bottom: 0 !important; }
+</style>
+++++
+
+
+[cols="^1a,^1a,^1a,^1a,^1a", stripes="none", frame="none"]
+|===
+| Associative
+| Commutative
+| Distributive
+| Identity
+| Inverse
+
+| Addition +
+Property of Equality
+| Subtraction +
+Property of Equality
+| Multiplication +
+Property of Equality
+| Division +
+Property of Equality
+| Symmetric +
+Property of Equality
+|===
+
+@vspace{1em}
+
+*Solve each equation on this page by choosing the best moves from the possible moves above.* _(Stuck? Try drawing a Circle of Evaluation!)_
+
+[.FillVerticalSpace, cols=".^1a,.^11a,.^13a", frame="none", stripes="none"]
+|===
+| @n
+|
+[.equation-grid]
+@math{{{2}\over{3}}x}                                           @math{=}                 @math{8}                                           @span{.stepNum}{Original Equation}
+@span{}{@ifsoln{@math{{{3}\over{2}} \times {{2}\over{3}}x}}}    @ifsoln{@math{=}}        @span{}{@ifsoln{@math{8 \times {{3}\over{2}}}}}    @span{.stepNum}{}
+@span{}{@ifsoln{@math{x}}}                                      @ifsoln{@math{=}}        @span{}{@ifsoln{@math{{{24}\over{2}}}}}            @span{.stepNum}{}
+@span{}{@ifsoln{@math{x}}}                                      @ifsoln{@math{=}}        @span{}{@ifsoln{@math{12}}}                        @span{.stepNum}{}
+|
+@hspace{1em}We want to @fitb{15em}{@ifsoln{cancel out the @math{\frac{2}{3}}}} on the @fitbruby{}{@ifsoln{left}}{left / right} +
+@hspace{1em}so we need to @fitb{11em}{@ifsoln{multiply by @math{{{3}\over{2}}}}} on @fitbruby{}{@ifsoln{both sides}}{the L / the R / both sides} +
+@hspace{1em}The change on the left is justified by @fitb{}{@ifsoln{multiplicative inverse}} +
+@hspace{1em}The change on right is justified by @fitb{}{@ifsoln{mult. prop of equality}}
+
+| @n
+|
+[.equation-grid]
+@math{96}                               @math{=}            @math{-x}                               @span{.stepNum}{Original Equation}
+@span{}{@ifsoln{@math{96 \div -1}}}     @ifsoln{@math{=}}   @span{}{@ifsoln{@math{-1x \div -1}}}     @span{.stepNum}{}
+@span{}{@ifsoln{@math{-96}}}            @ifsoln{@math{=}}  @span{}{@ifsoln{@math{x}}}              @span{.stepNum}{@ifsoln{Solution}}
+|
+@hspace{1em}We want to @fitb{15em}{@ifsoln{cancel out the negative}} on the @fitbruby{}{@ifsoln{right}}{left / right} +
+@hspace{1em}so we need to @fitb{11em}{@ifsoln{divide by the implicit -1}} on @fitbruby{}{@ifsoln{both sides}}{the L / the R / both sides} +
+@hspace{1em}The change on the left is justified by @fitb{}{@ifsoln{division property of equality}} +
+@hspace{1em}The change on right is justified by @fitb{}{@ifsoln{multiplicative inverse}}
+
+| @n
+|
+[.equation-grid]
+@math{x}                          @math{=}              @math{5 + -8}                                     @span{.stepNum}{Original Equation}
+@span{}{@ifsoln{@math{x}}}        @ifsoln{@math{=}}     @span{}{@ifsoln{@math{-3}}}                       @span{.stepNum}{@ifsoln{Solution}}
+|
+@hspace{1em}We want to @fitb{15em}{@ifsoln{combine 5 and -8}} on the @fitbruby{}{@ifsoln{right}}{left / right} +
+@hspace{1em}so we need to @fitb{11em}{@ifsoln{compute}} on @fitbruby{}{@ifsoln{the right}}{the L / the R / both sides} +
+@hspace{1em}The change on the left is justified by @fitb{}{@ifsoln{n/a}} +
+@hspace{1em}The change on right is justified by @fitb{}{@ifsoln{simplifying the existing expression}}
+
+| @star
+|
+[.equation-grid]
+@math{\frac{8}{x}}                                @math{=}              @math{5}                                  @span{.stepNum}{Original Equation}
+@span{}{@ifsoln{@math{x \times \frac{8}{x}}}}     @ifsoln{@math{=}}     @span{}{@ifsoln{@math{5 \times x}}}       @span{.stepNum}{@ifsoln{}}
+@span{}{@ifsoln{@math{8}}}                        @ifsoln{@math{=}}     @span{}{@ifsoln{@math{5x}}}               @span{.stepNum}{@ifsoln{}}
+@span{}{@ifsoln{@math{8 \div 5}}}                 @ifsoln{@math{=}}     @span{}{@ifsoln{@math{5x \div 5}}}        @span{.stepNum}{@ifsoln{}}
+@span{}{@ifsoln{@math{\frac{8}{5}}}}              @ifsoln{@math{=}}     @span{}{@ifsoln{@math{x}}}                @span{.stepNum}{@ifsoln{Solution}}
+|
+@hspace{1em}We want to @fitb{15em}{@ifsoln{move x out from the bottom}} on the @fitbruby{}{@ifsoln{left}}{left / right} +
+@hspace{1em}so we need to @fitb{11em}{@ifsoln{multiply by x}} on @fitbruby{}{@ifsoln{both sides}}{the L / the R / both sides} +
+@hspace{1em}The change on the left is justified by @fitb{}{@ifsoln{multiplicative inverse}} +
+@hspace{1em}The change on right is justified by @fitb{}{@ifsoln{mult. property of equality}}
+|===
