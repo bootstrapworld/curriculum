@@ -8,19 +8,16 @@ div#body .big { font-size: 2em !important; }
 #content table table { --fitb-height: 1.5em; margin-bottom: 0.5em !important; }
 #content table table td { padding: 0 !important; }
 
-#content p:has(.autonum) {
-	border-top: solid 1px lightgray !important;
-	margin-top: 2em! important;
-}
+.FillVerticalSpace { row-gap: 20px; }
 
 /* equation grid styling */
 #content .equation-grid p {
-  padding-top:			    1em;
+  padding-top:          1em;
   display:              grid;
   grid-template-columns:repeat(4, max-content);
   gap:                  3em 0.75em; /* Row gap, Column gap */
   justify-content:      center;
-  align-items: 			    center;
+  align-items:          center;
   counter-reset:        eq-counter; /* Initialize the counter */
 }
 
@@ -66,12 +63,12 @@ Property of Equality
 
 @vspace{1em}
 
-Solve each equation on this page by choosing the best moves from the possible moves above. _(Stuck? Try drawing a Circle of Evaluation!)_
+*Solve each equation on this page by choosing the best moves from the possible moves above.* _(Stuck? Try drawing a Circle of Evaluation!)_
 
-@n
 
-[cols="5a,6a", frame="none"] 
+[.FillVerticalSpace, cols=".^1a,.^10a,.^12a", frame="none", stripes="none"]
 |===
+| @n
 |
 [.equation-grid]
 @math{-15 + n}      @math{=} @math{-9}      @span{.stepNum}{Original Equation}
@@ -82,13 +79,8 @@ Solve each equation on this page by choosing the best moves from the possible mo
 @hspace{1em}so we need to @fitb{11em}{add 15 } on @fitbruby{}{}{the L / the R / both sides} +
 @hspace{1em}The change on the left is justified by @fitb{}{additive inverse} +
 @hspace{1em}The change on right is justified by @fitb{}{addition property of equality}
-|===
 
-
-@n
-
-[cols="5a,6a", frame="none"]
-|===
+| @n
 |
 [.equation-grid]
 @math{−104}                             @math{=}  @math{8x}                               @span{.stepNum}{Original Equation}
@@ -99,12 +91,8 @@ Solve each equation on this page by choosing the best moves from the possible mo
 @hspace{1em}so we need to @fitb{11em}{@ifsoln{multiply by 8}} on @fitbruby{}{@ifsoln{both sides}}{the L / the R / both sides} +
 @hspace{1em}The change on the left is justified by @fitb{}{@ifsoln{multipication property of equality}} +
 @hspace{1em}The change on right is justified by @fitb{}{@ifsoln{multiplicative inverse}}
-|===
 
-@n
-
-[cols="5a,6a", frame="none"]
-|===
+| @n
 |
 [.equation-grid]
 @math{6}                                @math{=}  @math{\frac{b}{18}}                               @span{.stepNum}{Original Equation}
@@ -115,16 +103,13 @@ Solve each equation on this page by choosing the best moves from the possible mo
 @hspace{1em}so we need to @fitb{11em}{@ifsoln{multiply by 18}} on @fitbruby{}{@ifsoln{both sides}}{the L / the R / both sides} +
 @hspace{1em}The change on the left is justified by @fitb{}{@ifsoln{multiplicative inverse}} +
 @hspace{1em}The change on right is justified by @fitb{}{@ifsoln{multiplication property of equality}}
-|===
 
-@n
-
-[cols="5a,6a", frame="none"]
-|===
+| @n
 |
 [.equation-grid]
 @math{24}                     @math{=}  @math{x + 0}                    @span{.stepNum}{Original Equation}
 @span{}{@ifsoln{@math{24}}}   @math{=}  @span{}{@ifsoln{@math{x}}}      @span{.stepNum}{}
+@span{}{}                     @math{=}  @span{}{}                       @span{.stepNum}{}
 |
 @hspace{1em}We want to @fitb{15em}{@ifsoln{cancel out the 0}} on the @fitbruby{}{@ifsoln{right}}{left / right} +
 @hspace{1em}so we need to @fitb{11em}{@ifsoln{combine x and 0}} on @fitbruby{}{@ifsoln{right}}{the L / the R / both sides} +
