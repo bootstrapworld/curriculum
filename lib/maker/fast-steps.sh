@@ -89,8 +89,19 @@ for src in "$@"; do
   bare=$(basename "${src%/langs/*}")
   # FRESH_LESSONS: wipe and re-copy, so every file in the lesson is stale and gets rebuilt
   case " $FRESH_LESSONS " in *" $bare "*)
-    for dir in $(lesson_dirs "$src"); do rm -rf "$D/lessons/$dir"; done
+    # keep the PDFs a `make book` already built (the edited page's gets refreshed below; the others are
+    # unaffected by the edit, and the re-copy would otherwise delete them all)
+    top=$PWD
+    for dir in $(lesson_dirs "$src"); do
+      (cd "$D/lessons/$dir" 2>/dev/null && find . -name '*.pdf' -print0 | while IFS= read -r -d '' f; do
+         mkdir -p "$keepdir/pdfs/$dir/${f%/*}" && mv "$f" "$keepdir/pdfs/$dir/$f"; done) || true
+      rm -rf "$D/lessons/$dir"
+    done
     "$MAKE_DIR"massage-distribution-lesson.sh "$src" "$D/lessons/$bare"
+    for dir in $(lesson_dirs "$src"); do
+      (cd "$keepdir/pdfs/$dir" 2>/dev/null && find . -name '*.pdf' -print0 | while IFS= read -r -d '' f; do
+         test -d "$top/$D/lessons/$dir/${f%/*}" && mv "$f" "$top/$D/lessons/$dir/$f"; done) || true
+    done
     continue ;;
   esac
   for f in .page.starterfiles .page.optstarterfiles; do
@@ -158,6 +169,15 @@ add_stale() { # setup-file, adoc...
 add_stale "$SETUP_WORKBOOKPAGE" "${all_adocs[@]}"
 add_stale "$SETUP_LESSONPLAN" "${lp_adocs[@]}"
 test ${#pwdist[@]} -gt 0 && add_stale "$SETUP_PATHWAYRESOURCE" "${pwdist[@]}"
+# Pages whose PDF already exists (a `make book` built it) get it refreshed too, so it doesn't go stale
+# behind the html; fast-rebuild.sh runs that after the html is done. Pages with no PDF are left alone.
+add_stale_pdf() { # setup-file, adoc...
+  local f; for f in "${@:2}"; do test -f "${f%.adoc}.pdf" && add_stale "$1" "$f"; done
+  return 0
+}
+add_stale_pdf "$SETUP_WORKBOOKPAGE_PDF" "${all_adocs[@]}"
+add_stale_pdf "$SETUP_LESSONPLAN_PDF" "${lp_adocs[@]}"
+test ${#pwdist[@]} -gt 0 && add_stale_pdf "$SETUP_PATHWAYRESOURCE_PDF" "${pwdist[@]}"
 for v in SETUP_PATHWAYINDEPENDENT SETUP_WORKBOOKPAGE SETUP_LESSONPLAN SETUP_PATHWAYRESOURCE \
          SETUP_PATHWAYNARRATIVE SETUP_PATHWAYINDEPENDENT_PDF SETUP_WORKBOOKPAGE_PDF \
          SETUP_LESSONPLAN_PDF SETUP_PATHWAYRESOURCE_PDF SETUP_CONTRACTS_PDF; do
@@ -165,7 +185,7 @@ for v in SETUP_PATHWAYINDEPENDENT SETUP_WORKBOOKPAGE SETUP_LESSONPLAN SETUP_PATH
 done
 
 # 3. preprocess, convert, collect info, postprocess -- only what is stale
-"$MAKE_DIR"do-setup.lua
+BOOK=yes "$MAKE_DIR"do-setup.lua  # BOOK only makes it also write the PDF job list ($PUPPETEER_INPUT)
 if test -s "$ADOCABLES_INPUT"; then "$PROGDIR"/adocables-preproc.rkt "$ADOCABLES_INPUT"; fi
 if test -s "$ADOC_INPUT"; then "$MAKE_DIR"run-asciidoctor.sh; fi
 LESSONS_LIST_FILE="$lessons_txt" "$MAKE_DIR"collect-specials.lua 1/1

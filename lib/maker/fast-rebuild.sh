@@ -131,4 +131,17 @@ if test $rc -ne 0 || printf '%s\n' "$out" | grep -v '^WARNING' | grep -qE '(ERRO
   rollback; exit 4
 fi
 rm -rf "$BK"
+
+# Refresh the PDFs of pages that already had one, in the background so the browser can reload on the html
+# right away. Its warnings (a page running over one page, ...) still go to stderr, i.e. the author server's
+# terminal. A failure here never undoes the html above.
+if grep -q '"input"' "distribution/$NATLANG/.cached/.do-puppeteer.json" 2>/dev/null; then
+  n=$(grep -c '"input"' "distribution/$NATLANG/.cached/.do-puppeteer.json")
+  echo "fast path: refreshing $n PDF(s) in the background" >&2
+  ( t0=$SECONDS
+    make -s -f lib/maker/Makefile.fast LESSONSRC= fast-pdf >/dev/null \
+      && echo "fast path: PDFs refreshed in $((SECONDS - t0))s" >&2 \
+      || echo "fast path: PDF refresh failed (the html is fine; run make book to retry)" >&2 ) &
+  disown 2>/dev/null
+fi
 exit 0

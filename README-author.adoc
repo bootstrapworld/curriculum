@@ -17,10 +17,15 @@ Flags:
 
   ./author --port 8001    # default 8000, or $PORT. Port 9000 is special: it adds a "Review" band to the top of every page
   ./author --nomake       # skip the initial build; serve what's already in distribution/
+  ./author --noclean      # keep distribution/ (and any PDFs or book already built) and run an incremental make on startup, instead of `make clean` first
   ./author --no-open      # don't open a browser window (also stops pages opening on edit, below)
   ./author --no-open-changed  # keep the startup window, but don't open a tab for each page you edit
   ./author --no-watch     # don't watch for changes or rebuild
   ./author --fastpath     # (experimental) rebuild just the edited page/lesson plan when 1-3 existing ones change (~1s, not ~7s); falls back to make
+
+With `--fastpath`, a page that already has a PDF (from `make book`, or the `b` hotkey) gets that PDF refreshed too, in the background right after its html is rebuilt, so the PDF doesn't go stale and any "more than 1 page" warning shows up while you iterate. Pages with no PDF yet are left alone. Combine with `--noclean` to keep a book you built before starting the server:
+
+  ./author --noclean --fastpath
 
 `NATLANG` selects the language tree, same as everywhere else (default `en-us`).
 
