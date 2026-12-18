@@ -1,0 +1,332 @@
+[.beta]
+= Project: Animal Shelter
+
+@description{Students apply every machine-learning technique from the AI unit (decision trees, similarity, centroids, regression, and statistical language models) to a single, made-up dataset of animals at a shelter, and compare what each technique can and cannot do.}
+
+@lesson-prereqs{decision-trees-evaluating, measuring-similarity-2, regression-models-multiple, natural-language, stat-lang-models-generating-text}
+
+[@lesson-intro-table]
+|===
+| Lesson Goals
+| Students will be able to...
+@objectives
+@objective{ai-create-tree}
+@objective{ai-confusion-matrix}
+@objective{ai-similarity}
+@objective{ai-centroids}
+@objective{ai-supervised-v-unsupervised}
+@objective{ai-high-dimensions-regression}
+@objective{ai-bag-of-words}
+@objective{ai-slm-create}
+
+| Student-facing Lesson Goals
+|
+
+- Let's use *one* dataset to try out every kind of machine learning we've learned.
+- Let's find out which techniques work best for which kinds of questions.
+- Let's see what happens when a dataset contains a few surprises.
+
+| Materials
+|[.materials-links]
+@material-links
+
+| Preparation
+|
+@preparation{
+- None of the handouts for this project are in the workbook, so be sure to print copies of whatever you'll be distributing. There is one single-page handout for each part of the project.
+- Students use the @starter-file{ai-shelter}, which already contains the dataset as two tables: `animals` (the numbers) and `bios` (the adoption bio), plus a `testing` table of 12 brand-new animals for checking models on data they weren't built from. In every table, the `ID` column is the animal's name. The same data are in `resources/animals.csv` (62 rows) and `resources/animals-testing.csv` (12 rows) in this lesson's folder, if you'd like to look at them in a spreadsheet.
+- Teachers are welcome and encouraged to edit and adapt the student-facing @handout{rubric-ai-animal-shelter.adoc} for their unique classroom context and distribute it to help students understand the scope of the project -- and your expectations -- at the outset.
+- Students are expected to have *already completed* the lessons listed under Prerequisites. The handouts do not re-teach the techniques; they ask students to apply them.
+- Teachers are welcome and encouraged to pick and choose among the parts. Each part is independent, but Parts 3, 5 and 8 refer back to earlier results.
+}
+
+| Facilitation Note
+|
+
+- Allow roughly one class period per part. The whole project takes about 9 class periods, but it can be shortened by assigning only some of the parts (for example, Parts 1, 3, 4 and 8 for a quick tour).
+- The `testing` table holds 12 animals that no model is built from. Students check their tree (Part 1), centroids (Part 3) and regression models (Part 5) on it, then compare in Part 8.
+- The data are *made up*, but not random. They were built so that every technique has something real to find (see the Teacher Notes in each section), and so that several "surprises" are waiting: young animals with half the numbers of an older animal of their species, and a standout (Duke) that stretches every model.
+- Pairs work well, with each pair dividing up the dot plots or scatter plots in each part.
+|===
+
+== Part 0: Meet the Data
+
+=== Overview
+Students get to know the table: its columns, its species, and what a balanced dataset means.
+
+=== Launch
+
+Every animal at our shelter has a record: some numbers that describe it, its species, a short adoption bio, and how many days it waited to be adopted. We're going to see how many different ways a computer can learn from a table like this one.
+
+@lesson-instruction{
+- Open the @starter-file{ai-shelter}, save a copy, and click "Run". Take a look at the `animals` and `bios` tables.
+- Open @handout{shelter-part-0-meet-the-data.adoc}.
+- Complete questions 1 through 6 using the class table.
+}
+
+=== Synthesize
+
+- Which columns could a computer treat as *numbers*? As *categories*? As *words*?
+- Which techniques from our AI lessons would be a good fit for each?
+
+@teacher{
+Question 5 ("which two do you think are most alike?") sets up Part 2. Have students save their answers.
+}
+
+
+== Part 1: Decision Trees
+
+=== Overview
+Students build a decision tree to predict a animal's species, measure its accuracy, and examine its mistakes.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{shelter-part-1-decision-trees.adoc}.
+- Make a dot plot of each number, with the dots colored by species, and use the plots to decide which question belongs at the top of the tree.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Write your tree as a function and measure its accuracy on every row.
+- Build a *confusion table* and look closely at the animals your tree got wrong.
+}
+
+=== Synthesize
+
+- Does the order of the questions matter?
+- Why is a tree that memorizes every animal not a good tree?
+
+@teacher{
+*Expected results:* a reasonable greedy tree is: `weight > 38` -> dog; else `friendliness <= 23` -> lizard; else `energy > 62` -> bird; else `energy > 53` -> rabbit; else cat. It gets 55 of 62 (89%) right on the main table, and 9 out of 12 on the `testing` table (it misses: Ruby, Zelda, Bella).
+
+Its mistakes on the main table are: Hopper, Scout, Rosie, Nibbles, Ivy, Waldo, Benny. Of the half-size ones, Scout, Nibbles are misclassified by this tree.
+}
+
+
+== Part 2: Measuring Similarity
+
+=== Overview
+Students ignore the species column and find animals that are similar by distance and by angle. The "half-size" pairs show where the two measures disagree.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{shelter-part-2-similarity.adoc}.
+- Compare the pair you chose in Part 0 using *distance* and *angle*.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Complete the table for the three half-size pairs.
+- Find the nearest neighbor of Scout by distance, then by angle.
+}
+
+=== Synthesize
+
+- When is distance a better measure of "similar"? When is angle better?
+
+@teacher{
+*Expected results:* each half-size animal has about half its partner's numbers, so they lie on almost the same ray from the origin.
+
+[cols="3,1,1", options="header"]
+|===
+| Pair | Distance | Angle
+| Scout / Rufus | ≈ 65 | ≈ 0.6°
+| Pip / Mittens | ≈ 46 | ≈ 0.0°
+| Nibbles / Hopper | ≈ 51 | ≈ 0.8°
+|===
+
+Scout's nearest neighbor by distance is Pip; by angle it's Rufus. Distance finds animals of similar *size*; angle finds animals of similar *shape*.
+}
+
+
+== Part 3: Centroids
+
+=== Overview
+Students compute each species's centroid, and use those centroids to build a supervised classifier with distance and with angle.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{shelter-part-3-centroids.adoc}.
+- Compute the centroid of every species.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Build a classifier that labels each animal with the species of the closest centroid. Do it once with distance, and once with angle.
+- Compare its accuracy with your decision tree from Part 1.
+}
+
+=== Synthesize
+
+- Why is this "learning", when the similarity search in Part 2 was not?
+- What happened with Duke?
+
+@teacher{
+*Expected results:* centroids, rounded: dog (72, 40, 76, 83); cat (23, 48, 42, 63); rabbit (17, 44, 59, 47); lizard (10, 62, 24, 15); bird (10, 56, 70, 34) (in the order weight, age, energy, friendliness).
+
+Distance classifies 56 of 62 correctly and angle 59 of 62; on the 12 `testing` animals, distance gets 11 right and angle gets 11.
+
+Duke (97, 80, 92, 96) is classified as *dog* by the distance version and as *dog* by the angle version. It is about 52 away from the dog centroid, where a typical dog is about 19 away.
+}
+
+
+== Part 4: Simple Regression
+
+=== Overview
+Students predict days-to-adoption from one column using linear regression, and discover that a column can look important without being so.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{shelter-part-4-simple-regression.adoc}.
+- Make four scatter plots of `days-to-adoption` against each of the numeric columns.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Build a predictor from your best column, and measure how large its errors are.
+- Look at `energy`. Is it a good predictor?
+}
+
+=== Synthesize
+
+- What does the slope of the line mean, in words?
+- Which animal does the model get the most wrong, and why?
+
+@teacher{
+*Expected results:*
+
+- `friendliness` only: `days-to-adoption = 109.4 + -0.69*friendliness`, R² = 0.89, average error about 6.4 (5.0 on `testing`).
+- `age` only: `days-to-adoption = 24.0 + 1.04*age`, R² = 0.44, average error about 14.5.
+- `energy` only: `days-to-adoption = 102.9 + -0.50*energy`, R² = 0.31, average error about 16.2. It looks related only because of which species tend to have high or low values of it, not because it directly changes how long an animal waits.
+}
+
+
+== Part 5: Multiple Regression
+
+=== Overview
+Students add a second column to their model and compare errors, then reflect on why a bigger model isn't always a better model.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{shelter-part-5-multiple-regression.adoc}.
+- Build a model that predicts days-to-adoption from `friendliness` and `age` together.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Compare its errors with the one-column model.
+- Try adding the other two columns.
+}
+
+=== Synthesize
+
+- What does each scatter plot in Part 4 correspond to in the 3D picture?
+- Why can't we use regression to predict species?
+
+@teacher{
+*Expected results:* `days-to-adoption = 80.1 + -0.59*friendliness + 0.49*age`, R² = 0.97, average error about 3.3 (1.7 on `testing`). Using all four columns gives an average error of about 3.2. Almost no improvement: the extra coefficients are close to zero. A bigger model is not necessarily a better one.
+
+Duke's actual days-to-adoption is 60; the two-column model predicts about 62. That is an *extrapolation* beyond the data the model was fit on.
+}
+
+
+== Part 6: Natural Language
+
+=== Overview
+Students apply a bag-of-words model to the adoption bio, compare text-based similarity with number-based similarity, and build a text-only species classifier.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{shelter-part-6-natural-language.adoc}.
+- Read a handful of documents. Which words give away a animal's species?
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Build a bag-of-words table, then find the animals most similar to one you choose.
+- Build a text-only classifier using bag-of-words centroids.
+}
+
+=== Synthesize
+
+- Which gives a better prediction of species: the numbers, or the words?
+- What does it mean that a model can't tell a cat from a dog when we feed it the right words?
+
+@teacher{
+The text was generated from a small set of phrases per species, plus closing phrases shared by *all* of them, which makes the shared words natural stop words. Words that most give away each species: dog: giant, naps, couch; cat: cat, cuddly, lap; rabbit: bunny, playful, zooms; lizard: lizard, crickets, calm; bird: chatty, parrot, whistles.
+
+A text-only centroid classifier gets 62 of 62 right on the main table and 12 of 12 on `testing`. It is measured on the same documents the centroids were built from, so it also opens a conversation about held-out testing.
+}
+
+
+== Part 7: Language Models
+
+=== Overview
+Students build a statistical language model from one species's adoption bio and use it to generate new text.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{shelter-part-7-language-models.adoc}.
+- Choose a species and build a corpus from all of its adoption bio.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Fill in the table of words that follow "a".
+- Generate three new pieces of text with `generate-sentence`, and find the `<end>` token in the model.
+- Optional: `generate-text` shows the words appearing one at a time.
+}
+
+=== Synthesize
+
+- Which of the generated sentences are *fluent but false*?
+- How does the training data change the output?
+
+@teacher{
+Each species has only 12 animals, built from a small set of phrases, so a model trained on one species will often reproduce a whole real example. This is on purpose: it shows how a model trained on very little data repeats itself, and what changes when you pool all of the species. (We haven't run the generator, so check what your own samples produce.)
+}
+
+
+== Part 8: Putting It All Together
+
+=== Overview
+Students match each technique to the kind of question it answers, revisit the surprises in the data, and consider the real-world consequences of using these models.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{shelter-part-8-putting-it-together.adoc}.
+- Complete the table matching jobs with techniques.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Compare how each technique handled the half-size animals and Duke.
+- Answer the questions about what could go wrong when these models are used to make decisions.
+}
+
+=== Synthesize
+
+- If you could add one more column to the table, what would it be?
+- Which technique would you trust the most? The least?
+
+@teacher{
+Expected matching: classify -> centroids or tree; find similar -> angle similarity; predict a number -> regression; write new text -> language model.
+
+Question 4 is a good opportunity to talk about models trusting numbers outside what they were trained on, and question 5 to talk about consequences when models are used to make decisions about people, animals, products or places.
+}

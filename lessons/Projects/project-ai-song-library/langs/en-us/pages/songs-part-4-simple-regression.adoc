@@ -1,0 +1,34 @@
+= Song Library, Part 4: Simple Regression
+
+@link-instructions{This page is designed for use with the @starter-file{ai-songs}}
+
+*Goal:* predict a song's `streams` (millions of streams) from one other column.
+
+@n Make a scatter plot of `streams` against each of the four numeric columns. Describe each plot, then rank the columns from best to worst predictor.
+
+[cols="1,3,1", options="header", stripes="none"]
+|===
+| Column | Shape of the plot | Rank
+| `energy` | @ifsoln{Line going up, more spread out} | @ifsoln{3}
+| `danceability` | @ifsoln{Strong line going up} | @ifsoln{1}
+| `loudness` | @ifsoln{Weak, slopes up} | @ifsoln{4}
+| `acousticness` | @ifsoln{Line going down, more spread out} | @ifsoln{2}
+|===
+
+@n Use linear regression to build a predictor from your *best* column. Write down the formula Pyret gives you. +
+@math{streams = (}@fitb{}{@ifsoln{0.65}}@math{\times danceability) + }@fitb{}{@ifsoln{24.7}}
+
+@n In plain English: "For every 1 more point of danceability, streams goes @fitb{}{@ifsoln{up or down}} by about @fitb{}{@ifsoln{0.65}}."
+
+@n Use your predictor to estimate the streams of a song with `danceability` 65: @fitb{}{@ifsoln{≈ 67}} +
+Find a real song with a `danceability` near 65. How close was your prediction? +
+@blanklines{2}{}
+
+@n Measure how good your model is: for each song, compute (actual - predicted). What is the *average size* of the errors? +
+@fitb{}{@ifsoln{About 6.1 for danceability alone}}
+
+@n Plot `loudness` against `streams`. Is `loudness` a good predictor? Does the slope make sense? +
+@blanklines{3}{@ifsoln{It is much weaker than the best predictor (R² ≈ 0.11), and the slope is positive (0.21). It looks related only because of which genres tend to have high or low values of it, not because it directly changes how often a song is streamed.}}
+
+@n Find the song with the *biggest error* in your model. Why might your model be wrong about it? +
+@blanklines{3}{}

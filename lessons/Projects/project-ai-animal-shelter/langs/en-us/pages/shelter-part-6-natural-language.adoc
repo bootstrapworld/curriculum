@@ -1,0 +1,37 @@
+= Animal Shelter, Part 6: Natural Language
+
+@link-instructions{This page is designed for use with the @starter-file{ai-shelter}}
+
+Each animal's adoption bio is a *document*. Let's use the bag-of-words idea to compare them.
+
+@n Read the adoption bio for five animals of different species. Which words *give away* the species? Which words appear on almost every one? +
+@fitb{}{@ifsoln{Words that give away the species: dog: giant, naps, couch; cat: cat, cuddly, lap; rabbit: bunny, playful, zooms; lizard: lizard, crickets, calm; bird: chatty, parrot, whistles.}} +
+@fitb{}{}
+
+@n Words that appear on nearly every document are called *stop words*. Why might we want to remove them? What might we lose? +
+@blanklines{2}{}
+
+@n Build a bag-of-words table for *three* animals of your choice. Include only the words you decided to keep.
+
+[cols="2,1,1,1,1,1,1,1,1", options="header", stripes="none"]
+|===
+| ID | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+|===
+
+@n Pick a animal. Find the 5 animals most similar to it by *angle similarity on the text*. Are they the same species? +
+@blanklines{2}{}
+
+@n Compare to Part 2. How many of the 5 most similar animals by *numbers* are also among the 5 most similar by *text*? +
+@fitb{}{}
+
+@n Build a species classifier from the text alone: compute a bag-of-words centroid for each species, then label each animal by the closest one. How accurate is it compared with the numbers-only classifier from Part 3? +
+Text-only: @fitb{}{@ifsoln{62 out of 62 (and 12 out of 12 on `testing`)}} Numbers-only: @fitb{}{@ifsoln{56 out of 62}}
+
+@n Which gives a better prediction of species, the numbers or the words? What would happen if you used *both*? +
+@blanklines{2}{}
+
+@n Write a adoption bio for a *cat* animal using only "dog" words. What species does your classifier assign it? What does that tell you about what the model "understands"? +
+@blanklines{3}{@ifsoln{It will say dog. The model only counts words: it doesn't know what the words mean.}}

@@ -1,0 +1,37 @@
+= Song Library, Part 6: Natural Language
+
+@link-instructions{This page is designed for use with the @starter-file{ai-songs}}
+
+Each song's lyrics is a *document*. Let's use the bag-of-words idea to compare them.
+
+@n Read the lyrics for five songs of different genres. Which words *give away* the genre? Which words appear on almost every one? +
+@fitb{}{@ifsoln{Words that give away the genre: pop: you, heart, summer; rock: going, hold, us; hip-hop: yeah, built, crown; electronic: neon, grid, glowing; folk: old, harvest, moon.}} +
+@fitb{}{}
+
+@n Words that appear on nearly every document are called *stop words*. Why might we want to remove them? What might we lose? +
+@blanklines{2}{}
+
+@n Build a bag-of-words table for *three* songs of your choice. Include only the words you decided to keep.
+
+[cols="2,1,1,1,1,1,1,1,1", options="header", stripes="none"]
+|===
+| ID | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+|===
+
+@n Pick a song. Find the 5 songs most similar to it by *angle similarity on the text*. Are they the same genre? +
+@blanklines{2}{}
+
+@n Compare to Part 2. How many of the 5 most similar songs by *numbers* are also among the 5 most similar by *text*? +
+@fitb{}{}
+
+@n Build a genre classifier from the text alone: compute a bag-of-words centroid for each genre, then label each song by the closest one. How accurate is it compared with the numbers-only classifier from Part 3? +
+Text-only: @fitb{}{@ifsoln{58 out of 62 (and 9 out of 12 on `testing`)}} Numbers-only: @fitb{}{@ifsoln{59 out of 62}}
+
+@n Which gives a better prediction of genre, the numbers or the words? What would happen if you used *both*? +
+@blanklines{2}{}
+
+@n Write a lyrics for a *rock* song using only "pop" words. What genre does your classifier assign it? What does that tell you about what the model "understands"? +
+@blanklines{3}{@ifsoln{It will say pop. The model only counts words: it doesn't know what the words mean.}}

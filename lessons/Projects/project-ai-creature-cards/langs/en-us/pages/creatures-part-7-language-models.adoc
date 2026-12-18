@@ -19,8 +19,11 @@ Now let's write *new* flavor text with a statistical language model.
 @n How many *different* words are in your corpus? @fitb{}{} +
 Which word has the most possible followers? @fitb{}{}
 
-@n Generate 3 new flavor texts. Start at "Found" and repeatedly *sample* the next word from the table. Write them here. +
-@blanklines{5}{}
+@n Generate 3 new flavor texts by evaluating `generate-sentence(fire-model, 50)` three times. (The 50 is the *heat*: how adventurous the model is.) Write them here. +
+@blanklines{4}{}
+
+@n How does the model know when to stop? Use `completions` on the last few words of a real card's text, and look for a special "word". What is it, and where did the model learn it? +
+@blanklines{2}{@ifsoln{`<end>`. The periods in the corpus: the model counts how often each phrase ends a sentence, just like any other next word.}}
 
 @n Are any of your texts *identical* to a real card? Are any of them *new*? +
 @blanklines{2}{}

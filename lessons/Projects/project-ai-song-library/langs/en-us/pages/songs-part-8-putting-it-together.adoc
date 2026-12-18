@@ -1,0 +1,29 @@
+= Song Library, Part 8: Putting It All Together
+
+@link-instructions{This page is designed for use with the @starter-file{ai-songs}}
+
+@n For each job, choose the best technique from this project and say why.
+
+[cols="3,2,4", options="header", stripes="none"]
+|===
+| Job | Technique | Why?
+| "Tell me the genre of this new song." | @ifsoln{Decision tree or centroids} | @ifsoln{Predicting a category from numbers}
+| "Show me songs like this one." | @ifsoln{Angle similarity} | @ifsoln{Finds songs of similar shape; no labels needed}
+| "What will this song's streams be?" | @ifsoln{Regression} | @ifsoln{Predicts a number}
+| "Write me a brand-new lyrics." | @ifsoln{Language model} | @ifsoln{Generates new text}
+|===
+
+@n Which part of the project gave the *most accurate* results? The *least* accurate? Was that because of the data, the technique, or both? Which technique did best on the *new* songs in `testing`? +
+@blanklines{3}{}
+
+@n *Glitter Rush (Demo)*, *Neon Pulse (Demo)* and *River Home (Demo)* are "half-size" versions of other songs. Which techniques handled them correctly? Which did not? What does that tell you about the "shape" of the data each technique pays attention to? +
+@blanklines{3}{@ifsoln{Those are "demo" recordings with about half the numbers of the finished song. Cutoffs that work for the full-size version often fail for the half-size one, but their proportions (their shape) are the same, which is why angle similarity still recognizes them.}}
+
+@n *Midnight Anthem* is a standout that is far outside the rest of the data. Which of your models would you trust to predict its streams? Which would you *not* trust? (Hint: what happens when a model sees numbers outside the ones it was trained on?) +
+@blanklines{3}{}
+
+@n Imagine a streaming app uses models like yours to decide which new artists get promoted to listeners. What could go wrong? Who is affected? What would you check first? +
+@blanklines{4}{}
+
+@n If you could add *one new column* to the table to make your models better, what would it be? Which model would it help the most? +
+@blanklines{3}{}

@@ -1,0 +1,37 @@
+= Headline Lab, Part 6: Natural Language
+
+@link-instructions{This page is designed for use with the @starter-file{ai-headlines}}
+
+Each headline's headline and subhead is a *document*. Let's use the bag-of-words idea to compare them.
+
+@n Read the headline and subhead for five headlines of different sections. Which words *give away* the section? Which words appear on almost every one? +
+@fitb{}{@ifsoln{Words that give away the section: sports: final, tigers, rainy; news: school, updated, bus; opinion: why, deserves, change; entertainment: opening, night, costumes; school-life: students, started, small.}} +
+@fitb{}{}
+
+@n Words that appear on nearly every document are called *stop words*. Why might we want to remove them? What might we lose? +
+@blanklines{2}{}
+
+@n Build a bag-of-words table for *three* headlines of your choice. Include only the words you decided to keep.
+
+[cols="2,1,1,1,1,1,1,1,1", options="header", stripes="none"]
+|===
+| ID | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+|===
+
+@n Pick a headline. Find the 5 headlines most similar to it by *angle similarity on the text*. Are they the same section? +
+@blanklines{2}{}
+
+@n Compare to Part 2. How many of the 5 most similar headlines by *numbers* are also among the 5 most similar by *text*? +
+@fitb{}{}
+
+@n Build a section classifier from the text alone: compute a bag-of-words centroid for each section, then label each headline by the closest one. How accurate is it compared with the numbers-only classifier from Part 3? +
+Text-only: @fitb{}{@ifsoln{62 out of 62 (and 12 out of 12 on `testing`)}} Numbers-only: @fitb{}{@ifsoln{57 out of 62}}
+
+@n Which gives a better prediction of section, the numbers or the words? What would happen if you used *both*? +
+@blanklines{2}{}
+
+@n Write a headline and subhead for a *news* headline using only "sports" words. What section does your classifier assign it? What does that tell you about what the model "understands"? +
+@blanklines{3}{@ifsoln{It will say sports. The model only counts words: it doesn't know what the words mean.}}

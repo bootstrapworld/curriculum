@@ -1,0 +1,29 @@
+= Headline Lab, Part 5: Multiple Regression
+
+@link-instructions{This page is designed for use with the @starter-file{ai-headlines}}
+
+@n Your best single predictor from Part 4 still makes errors. Look at the headlines it gets most wrong. Is there *another* column that might explain them? +
+@blanklines{2}{}
+
+@n Build a model that uses `hype` *and* `emotion` together. +
+@math{clicks = (}@fitb{}{@ifsoln{0.64}}@math{\times hype) + (}@fitb{}{@ifsoln{0.24}}@math{\times emotion) + }@fitb{}{@ifsoln{7.9}}
+
+@n Compare errors. Is the two-column model better than the one-column model? By how much? +
+@fitb{}{@ifsoln{Average error drops from about 4.0 to about 2.8}} +
+Check both models on the 12 *new* headlines in `testing`. Do they do as well on headlines they have never seen? @fitb{}{@ifsoln{Slightly worse: about 3.8 and 2.9. The two-column model is still better.}}
+
+@n Predict the clicks of a headline with `hype` 60 and `emotion` 75: @fitb{}{@ifsoln{≈ 64}} +
+Then look for real headlines with similar numbers. Does your prediction look right? +
+@blanklines{2}{}
+
+@n Try adding the other two columns as well. Does the model get better? Is a bigger model always a better model? +
+@blanklines{3}{@ifsoln{Almost no improvement: the extra coefficients are close to zero. A bigger model is not necessarily a better one.}}
+
+@n In Part 4 you made a *line*. Now your model is a *plane* in 3D. What did each scatter plot from Part 4 turn out to be, in the 3D picture? (Hint: shadows!) +
+@blanklines{3}{@ifsoln{Each 2D scatter plot is a "shadow" of the 3D cloud of points, seen from one side.}}
+
+@n A student says: "emotion doesn't matter, because it looked weak in my plot." Use your model to explain why that's not quite right. +
+@blanklines{3}{@ifsoln{emotion has its own effect. Once hype is already in the model, emotion explains much of what is left over. Looking at one column at a time can hide that.}}
+
+@n Could we use regression to predict `section`? Why or why not? Which tool from this project is better for that job? +
+@blanklines{2}{@ifsoln{section is a category, not a number, so a line can't predict it. Use a decision tree or centroids.}}

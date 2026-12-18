@@ -1,0 +1,38 @@
+= Song Library, Part 7: Language Models
+
+@link-instructions{This page is designed for use with the @starter-file{ai-songs}}
+
+Now let's write *new* lyrics with a statistical language model.
+
+@n Choose one genre, such as rock. Put all of that genre's lyrics together into a single corpus. My genre is: @fitb{}{}
+
+@n For the word "the", which words come next in your corpus, and how many times does each one appear? Turn the counts into probabilities.
+
+[cols="2,1,1", options="header", stripes="none"]
+|===
+| Word that follows "the" | Count | Probability
+| | |
+| | |
+| | |
+|===
+
+@n How many *different* words are in your corpus? @fitb{}{} +
+Which word has the most possible followers? @fitb{}{}
+
+@n Generate 3 new lyrics pieces by evaluating `generate-sentence(rock-model, 50)` three times. (The 50 is the *heat*: how adventurous the model is.) Write them here. +
+@blanklines{4}{}
+
+@n How does the model know when to stop? Use `completions` on the last few words of a real song's text, and look for a special "word". What is it, and where did the model learn it? +
+@blanklines{2}{@ifsoln{`<end>`. The periods in the corpus: the model counts how often each phrase ends a sentence, just like any other next word.}}
+
+@n Are any of your texts *identical* to a real one? Are any of them *new*? +
+@blanklines{2}{}
+
+@n Find a sentence your model wrote that sounds fluent but is *false* or doesn't fit the genre. Why did the model write it? +
+@blanklines{3}{@ifsoln{The model only knows which words tend to follow other words. It has no idea what's true. A corpus that mixes several genres makes this more likely.}}
+
+@n Build a second model from a *different* genre, then a third from *all* of the songs. How does the training data change the output? +
+@blanklines{3}{}
+
+@n Why does a model trained on just 12 songs keep repeating itself? What would you need to get more varied text? +
+@blanklines{3}{@ifsoln{With so little data, each word has only a few possible followers, so the model keeps retracing the same paths. More (and more varied) training text gives it more choices.}}

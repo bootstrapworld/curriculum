@@ -1,0 +1,44 @@
+= Animal Shelter, Part 2: Measuring Similarity
+
+@link-instructions{This page is designed for use with the @starter-file{ai-shelter}}
+
+Now we *ignore* `species`. Each animal is a point in 4-dimensional space: (`weight`, `age`, `energy`, `friendliness`).
+
+@n Pick the two animals you chose as "most alike" in Part 0. Compute their *distance* and their *angle*. +
+@blanklines{2}{}
+Which pair did the math say was most alike? Did you guess correctly? @fitb{}{}
+
+@n Write a function that takes a animal's ID and finds the *5 most similar* animals. Do it once using distance and once using angle. Try both on *Duke*. Do the two lists agree? +
+@blanklines{2}{}
+
+@n Look at these two animals from the table:
+
+[cols="2,1,1,1,1", options="header", stripes="none"]
+|===
+| ID | weight | age | energy | friendliness
+| Scout | 30 | 20 | 34 | 42
+| Rufus | 60 | 40 | 69 | 83
+|===
+
+What is the relationship between their numbers? +
+@fitb{}{@ifsoln{Rufus's numbers are about double Scout's.}}
+
+@n Fill in the table. (The starter file will compute these for you.)
+
+[cols="3,2,2", options="header", stripes="none"]
+|===
+| Pair | Distance | Angle
+| Scout / Rufus | @ifsoln{≈ 65} | @ifsoln{≈ 0.6°}
+| Pip / Mittens | @ifsoln{≈ 46} | @ifsoln{≈ 0.0°}
+| Nibbles / Hopper | @ifsoln{≈ 51} | @ifsoln{≈ 0.8°}
+|===
+
+@n Scout's *nearest neighbor by distance* is @fitb{}{@ifsoln{Pip}}. Its *nearest neighbor by angle* is @fitb{}{@ifsoln{Rufus}}. +
+Which answer seems better, and why? +
+@blanklines{2}{}
+
+@n In your own words: when is *distance* a good measure of "similar", and when is *angle* better? +
+@blanklines{3}{@ifsoln{Distance finds animals of similar SIZE (overall level). Angle finds animals of similar SHAPE (the proportions of the numbers), no matter how big or small.}}
+
+@n *Challenge:* invent a new animal with an angle of 0 from Hopper, but a distance of more than 100 from it. What are its numbers? +
+@fitb{}{@ifsoln{Any multiple of Hopper's numbers (17, 47, 75, 48), such as 3 × those = (51, 141, 225, 144)}}

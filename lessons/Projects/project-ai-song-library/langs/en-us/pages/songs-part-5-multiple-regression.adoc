@@ -1,0 +1,29 @@
+= Song Library, Part 5: Multiple Regression
+
+@link-instructions{This page is designed for use with the @starter-file{ai-songs}}
+
+@n Your best single predictor from Part 4 still makes errors. Look at the songs it gets most wrong. Is there *another* column that might explain them? +
+@blanklines{2}{}
+
+@n Build a model that uses `danceability` *and* `energy` together. +
+@math{streams = (}@fitb{}{@ifsoln{0.57}}@math{\times danceability) + (}@fitb{}{@ifsoln{0.24}}@math{\times energy) + }@fitb{}{@ifsoln{13.8}}
+
+@n Compare errors. Is the two-column model better than the one-column model? By how much? +
+@fitb{}{@ifsoln{Average error drops from about 6.1 to about 3.3}} +
+Check both models on the 12 *new* songs in `testing`. Do they do as well on songs they have never seen? @fitb{}{@ifsoln{Slightly worse: about 7.9 and 4.6. The two-column model is still better.}}
+
+@n Predict the streams of a song with `danceability` 65 and `energy` 90: @fitb{}{@ifsoln{≈ 73}} +
+Then look for real songs with similar numbers. Does your prediction look right? +
+@blanklines{2}{}
+
+@n Try adding the other two columns as well. Does the model get better? Is a bigger model always a better model? +
+@blanklines{3}{@ifsoln{Almost no improvement: the extra coefficients are close to zero. A bigger model is not necessarily a better one.}}
+
+@n In Part 4 you made a *line*. Now your model is a *plane* in 3D. What did each scatter plot from Part 4 turn out to be, in the 3D picture? (Hint: shadows!) +
+@blanklines{3}{@ifsoln{Each 2D scatter plot is a "shadow" of the 3D cloud of points, seen from one side.}}
+
+@n A student says: "energy doesn't matter, because it looked weak in my plot." Use your model to explain why that's not quite right. +
+@blanklines{3}{@ifsoln{energy has its own effect. Once danceability is already in the model, energy explains much of what is left over. Looking at one column at a time can hide that.}}
+
+@n Could we use regression to predict `genre`? Why or why not? Which tool from this project is better for that job? +
+@blanklines{2}{@ifsoln{genre is a category, not a number, so a line can't predict it. Use a decision tree or centroids.}}

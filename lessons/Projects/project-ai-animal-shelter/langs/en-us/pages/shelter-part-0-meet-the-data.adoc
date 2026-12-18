@@ -1,0 +1,37 @@
+= Animal Shelter, Part 0: Meet the Data
+
+@link-instructions{This page is designed for use with the @starter-file{ai-shelter}}
+
+Every animal at our shelter has a record: some numbers that describe it, its species, a short adoption bio, and how many days it waited to be adopted. We're going to see how many different ways a computer can learn from a table like this one.
+
+[cols="2,1,1,1,1,1,1", options="header", stripes="none"]
+|===
+| ID | species | weight | age | energy | friendliness | days-to-adoption
+| Yogi | cat | 16 | 45 | 30 | 78 | 54
+| Bear | rabbit | 19 | 39 | 59 | 48 | 73
+| Zoe | bird | 5 | 52 | 65 | 30 | 92
+| Tilly | lizard | 5 | 65 | 17 | 14 | 103
+| Tango | dog | 73 | 41 | 84 | 75 | 58
+|===
+
+The adoption bio for *Yogi* reads: _"A shy kitty who warms up after a few treats. Ready to meet you today."_
+
+@n Which columns are *numbers*? Which are *categories*? Which one is *free text*? +
+@fitb{}{@ifsoln{Numbers: weight, age, energy, friendliness, days-to-adoption. Categories: species (and ID, which is just a label). Free text: the adoption bio.}} +
+@fitb{}{}
+
+@n Open the class table. How many rows does it have? @fitb{}{@ifsoln{62}}
+
+@n Which animal has the *highest* days-to-adoption? @fitb{}{@ifsoln{Pearl (112)}} The *lowest*? @fitb{}{@ifsoln{Hazel (33)}} +
+Does anything about those two surprise you? +
+@blanklines{2}{}
+
+@n Make a bar chart of how many animals there are of each species. Is the dataset *balanced*? What would it mean for our models if it weren't? +
+@blanklines{3}{@ifsoln{Pretty balanced (dog 13, cat 12, rabbit 12, lizard 12, bird 13). If one species had only a few examples, a model would have very little to learn from for it.}}
+
+@n Pick any *three* animals in the table. Without doing any math, which two do you think are the most alike? Why? +
+@blanklines{3}{}
+_Keep your answer: you'll check it with math in Part 2._
+
+@n Look at the whole table, but ignore the `species` column. If you had to guess a animal's species just from its numbers, which would be the easiest to spot? The hardest? +
+@blanklines{3}{}

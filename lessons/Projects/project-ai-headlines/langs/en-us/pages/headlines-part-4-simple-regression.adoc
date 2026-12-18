@@ -1,0 +1,34 @@
+= Headline Lab, Part 4: Simple Regression
+
+@link-instructions{This page is designed for use with the @starter-file{ai-headlines}}
+
+*Goal:* predict a headline's `clicks` (hundreds of clicks) from one other column.
+
+@n Make a scatter plot of `clicks` against each of the four numeric columns. Describe each plot, then rank the columns from best to worst predictor.
+
+[cols="1,3,1", options="header", stripes="none"]
+|===
+| Column | Shape of the plot | Rank
+| `hype` | @ifsoln{Strong line going up} | @ifsoln{1}
+| `emotion` | @ifsoln{Line going up, more spread out} | @ifsoln{3}
+| `formality` | @ifsoln{Weak, slopes down} | @ifsoln{4}
+| `punchiness` | @ifsoln{Line going up, more spread out} | @ifsoln{2}
+|===
+
+@n Use linear regression to build a predictor from your *best* column. Write down the formula Pyret gives you. +
+@math{clicks = (}@fitb{}{@ifsoln{0.73}}@math{\times hype) + }@fitb{}{@ifsoln{16.8}}
+
+@n In plain English: "For every 1 more point of hype, clicks goes @fitb{}{@ifsoln{up or down}} by about @fitb{}{@ifsoln{0.73}}."
+
+@n Use your predictor to estimate the clicks of a headline with `hype` 60: @fitb{}{@ifsoln{≈ 61}} +
+Find a real headline with a `hype` near 60. How close was your prediction? +
+@blanklines{2}{}
+
+@n Measure how good your model is: for each headline, compute (actual - predicted). What is the *average size* of the errors? +
+@fitb{}{@ifsoln{About 4.0 for hype alone}}
+
+@n Plot `formality` against `clicks`. Is `formality` a good predictor? Does the slope make sense? +
+@blanklines{3}{@ifsoln{It is much weaker than the best predictor (R² ≈ 0.24), and the slope is negative (-0.34). It looks related only because of which sections tend to have high or low values of it, not because it directly changes how many clicks a headline gets.}}
+
+@n Find the headline with the *biggest error* in your model. Why might your model be wrong about it? +
+@blanklines{3}{}

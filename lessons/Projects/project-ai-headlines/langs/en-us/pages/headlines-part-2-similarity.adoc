@@ -1,0 +1,44 @@
+= Headline Lab, Part 2: Measuring Similarity
+
+@link-instructions{This page is designed for use with the @starter-file{ai-headlines}}
+
+Now we *ignore* `section`. Each headline is a point in 4-dimensional space: (`hype`, `emotion`, `formality`, `punchiness`).
+
+@n Pick the two headlines you chose as "most alike" in Part 0. Compute their *distance* and their *angle*. +
+@blanklines{2}{}
+Which pair did the math say was most alike? Did you guess correctly? @fitb{}{}
+
+@n Write a function that takes a headline's ID and finds the *5 most similar* headlines. Do it once using distance and once using angle. Try both on *H80*. Do the two lists agree? +
+@blanklines{2}{}
+
+@n Look at these two headlines from the table:
+
+[cols="2,1,1,1,1", options="header", stripes="none"]
+|===
+| ID | hype | emotion | formality | punchiness
+| H71-short | 44 | 32 | 20 | 40
+| H71 | 87 | 63 | 41 | 81
+|===
+
+What is the relationship between their numbers? +
+@fitb{}{@ifsoln{H71's numbers are about double H71-short's.}}
+
+@n Fill in the table. (The starter file will compute these for you.)
+
+[cols="3,2,2", options="header", stripes="none"]
+|===
+| Pair | Distance | Angle
+| H71-short / H71 | @ifsoln{≈ 70} | @ifsoln{≈ 0.8°}
+| H72-short / H72 | @ifsoln{≈ 53} | @ifsoln{≈ 0.6°}
+| H73-short / H73 | @ifsoln{≈ 70} | @ifsoln{≈ 0.5°}
+|===
+
+@n H71-short's *nearest neighbor by distance* is @fitb{}{@ifsoln{H73-short}}. Its *nearest neighbor by angle* is @fitb{}{@ifsoln{H71}}. +
+Which answer seems better, and why? +
+@blanklines{2}{}
+
+@n In your own words: when is *distance* a good measure of "similar", and when is *angle* better? +
+@blanklines{3}{@ifsoln{Distance finds headlines of similar SIZE (overall level). Angle finds headlines of similar SHAPE (the proportions of the numbers), no matter how big or small.}}
+
+@n *Challenge:* invent a new headline with an angle of 0 from H73, but a distance of more than 100 from it. What are its numbers? +
+@fitb{}{@ifsoln{Any multiple of H73's numbers (99, 75, 11, 68), such as 3 × those = (297, 225, 33, 204)}}

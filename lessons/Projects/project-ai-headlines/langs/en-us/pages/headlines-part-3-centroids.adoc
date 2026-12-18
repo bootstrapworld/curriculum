@@ -1,0 +1,39 @@
+= Headline Lab, Part 3: Centroids
+
+@link-instructions{This page is designed for use with the @starter-file{ai-headlines}}
+
+In Part 2 the computer didn't learn anything: we just measured. Now we bring `section` back in and let the computer *learn*.
+
+@n For each section, compute the *average* of each number. This "average headline" is the section's *centroid*.
+
+[cols="2,1,1,1,1", options="header", stripes="none"]
+|===
+| section | hype | emotion | formality | punchiness
+| sports | @ifsoln{80} | @ifsoln{57} | @ifsoln{36} | @ifsoln{75}
+| news | @ifsoln{46} | @ifsoln{44} | @ifsoln{82} | @ifsoln{48}
+| opinion | @ifsoln{59} | @ifsoln{72} | @ifsoln{56} | @ifsoln{35}
+| entertainment | @ifsoln{85} | @ifsoln{73} | @ifsoln{16} | @ifsoln{69}
+| school-life | @ifsoln{34} | @ifsoln{54} | @ifsoln{46} | @ifsoln{43}
+|===
+
+@n In one sentence each, describe a *typical* sports headline and a typical news headline. +
+@blanklines{2}{}
+
+@n Write a function that takes a headline and returns the section whose centroid is *closest*. Build one version that uses distance and one that uses angle. +
+@blanklines{2}{}
+
+@n How many headlines does each version classify correctly? +
+Distance: @fitb{}{@ifsoln{57}} out of 62. Angle: @fitb{}{@ifsoln{60}} out of 62. +
+How does that compare with your tree from Part 1? @fitb{}{} +
+On the 12 *new* headlines in `testing`: @fitb{}{@ifsoln{12 (distance) and 11 (angle) out of 12}}
+
+@n Which headlines does the centroid method get wrong? Are they the same ones your tree got wrong? +
+@blanklines{2}{}
+
+@n In Part 2 the computer found *similar* headlines. Why does Part 3 count as *learning* when Part 2 did not? (Hint: what did the computer have to be told in each case?) +
+@blanklines{2}{@ifsoln{Part 2 only needed the numbers. Part 3 was given the correct section for each headline in advance (supervised learning) and used them to build the centroids it uses to make predictions.}}
+
+@n *H80* is a brand-new standout: (97, 92, 15, 90). Which section does each version of your classifier say it is? +
+Distance: @fitb{}{@ifsoln{entertainment}} Angle: @fitb{}{@ifsoln{entertainment}} +
+Do they agree? Which would you trust? Is there something strange about H80's numbers compared with every other entertainment headline? +
+@blanklines{2}{@ifsoln{Its numbers are much bigger than almost any other headline's, so it sits far from every centroid; distance and angle look at different things (size and shape), so they can disagree. It is about 31 from the entertainment centroid, where a typical entertainment headline is about 19 away.}}

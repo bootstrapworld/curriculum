@@ -1,0 +1,37 @@
+= Headline Lab, Part 0: Meet the Data
+
+@link-instructions{This page is designed for use with the @starter-file{ai-headlines}}
+
+Our school newspaper has a headline for every story. Text-analysis tools score each one for things like how much *hype* it has, and the paper tracks which section it ran in and how many clicks it got. We're going to see how many different ways a computer can learn from a table like this one.
+
+[cols="2,1,1,1,1,1,1", options="header", stripes="none"]
+|===
+| ID | section | hype | emotion | formality | punchiness | clicks
+| H01 | news | 47 | 43 | 97 | 43 | 51
+| H71 | sports | 87 | 63 | 41 | 81 | 80
+| H29 | school-life | 41 | 59 | 49 | 44 | 46
+| H05 | opinion | 60 | 77 | 67 | 30 | 61
+| H59 | entertainment | 87 | 73 | 25 | 81 | 83
+|===
+
+The headline and subhead for *H01* reads: _"The city council shares updated bus routes. The vote followed a public meeting on Tuesday."_
+
+@n Which columns are *numbers*? Which are *categories*? Which one is *free text*? +
+@fitb{}{@ifsoln{Numbers: hype, emotion, formality, punchiness, clicks. Categories: section (and ID, which is just a label). Free text: the headline and subhead.}} +
+@fitb{}{}
+
+@n Open the class table. How many rows does it have? @fitb{}{@ifsoln{62}}
+
+@n Which headline has the *highest* clicks? @fitb{}{@ifsoln{H57 (93)}} The *lowest*? @fitb{}{@ifsoln{H72-short (23)}} +
+Does anything about those two surprise you? +
+@blanklines{2}{}
+
+@n Make a bar chart of how many headlines there are of each section. Is the dataset *balanced*? What would it mean for our models if it weren't? +
+@blanklines{3}{@ifsoln{Pretty balanced (sports 12, news 12, opinion 13, entertainment 13, school-life 12). If one section had only a few examples, a model would have very little to learn from for it.}}
+
+@n Pick any *three* headlines in the table. Without doing any math, which two do you think are the most alike? Why? +
+@blanklines{3}{}
+_Keep your answer: you'll check it with math in Part 2._
+
+@n Look at the whole table, but ignore the `section` column. If you had to guess a headline's section just from its numbers, which would be the easiest to spot? The hardest? +
+@blanklines{3}{}

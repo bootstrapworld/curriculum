@@ -1,0 +1,37 @@
+= Song Library, Part 0: Meet the Data
+
+@link-instructions{This page is designed for use with the @starter-file{ai-songs}}
+
+Every song on our streaming app has a profile: some numbers that describe how it sounds, its genre, its lyrics, and how many times people have streamed it. We're going to see how many different ways a computer can learn from a table like this one.
+
+[cols="2,1,1,1,1,1,1", options="header", stripes="none"]
+|===
+| ID | genre | energy | danceability | loudness | acousticness | streams
+| Glitter Rush | pop | 75 | 59 | 77 | 30 | 68
+| Burning Engine | rock | 80 | 40 | 93 | 11 | 58
+| Quiet Rain | folk | 21 | 48 | 25 | 84 | 45
+| Boss Flow | hip-hop | 66 | 84 | 52 | 5 | 76
+| Hyper Grid | electronic | 94 | 70 | 53 | 6 | 75
+|===
+
+The lyrics for *Glitter Rush* reads: _"Hey baby I can not stop thinking about you. Sing it with me."_
+
+@n Which columns are *numbers*? Which are *categories*? Which one is *free text*? +
+@fitb{}{@ifsoln{Numbers: energy, danceability, loudness, acousticness, streams. Categories: genre (and ID, which is just a label). Free text: the lyrics.}} +
+@fitb{}{}
+
+@n Open the class table. How many rows does it have? @fitb{}{@ifsoln{62}}
+
+@n Which song has the *highest* streams? @fitb{}{@ifsoln{Midnight Anthem (89)}} The *lowest*? @fitb{}{@ifsoln{Lantern Home (33)}} +
+Does anything about those two surprise you? +
+@blanklines{2}{}
+
+@n Make a bar chart of how many songs there are of each genre. Is the dataset *balanced*? What would it mean for our models if it weren't? +
+@blanklines{3}{@ifsoln{Pretty balanced (pop 13, rock 12, hip-hop 12, electronic 12, folk 13). If one genre had only a few examples, a model would have very little to learn from for it.}}
+
+@n Pick any *three* songs in the table. Without doing any math, which two do you think are the most alike? Why? +
+@blanklines{3}{}
+_Keep your answer: you'll check it with math in Part 2._
+
+@n Look at the whole table, but ignore the `genre` column. If you had to guess a song's genre just from its numbers, which would be the easiest to spot? The hardest? +
+@blanklines{3}{}

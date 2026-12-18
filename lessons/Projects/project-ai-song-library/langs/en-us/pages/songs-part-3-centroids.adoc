@@ -1,0 +1,39 @@
+= Song Library, Part 3: Centroids
+
+@link-instructions{This page is designed for use with the @starter-file{ai-songs}}
+
+In Part 2 the computer didn't learn anything: we just measured. Now we bring `genre` back in and let the computer *learn*.
+
+@n For each genre, compute the *average* of each number. This "average song" is the genre's *centroid*.
+
+[cols="2,1,1,1,1", options="header", stripes="none"]
+|===
+| genre | energy | danceability | loudness | acousticness
+| pop | @ifsoln{68} | @ifsoln{72} | @ifsoln{72} | @ifsoln{26}
+| rock | @ifsoln{83} | @ifsoln{42} | @ifsoln{92} | @ifsoln{11}
+| hip-hop | @ifsoln{62} | @ifsoln{89} | @ifsoln{59} | @ifsoln{10}
+| electronic | @ifsoln{88} | @ifsoln{77} | @ifsoln{52} | @ifsoln{8}
+| folk | @ifsoln{34} | @ifsoln{46} | @ifsoln{31} | @ifsoln{86}
+|===
+
+@n In one sentence each, describe a *typical* pop song and a typical rock song. +
+@blanklines{2}{}
+
+@n Write a function that takes a song and returns the genre whose centroid is *closest*. Build one version that uses distance and one that uses angle. +
+@blanklines{2}{}
+
+@n How many songs does each version classify correctly? +
+Distance: @fitb{}{@ifsoln{59}} out of 62. Angle: @fitb{}{@ifsoln{60}} out of 62. +
+How does that compare with your tree from Part 1? @fitb{}{} +
+On the 12 *new* songs in `testing`: @fitb{}{@ifsoln{12 (distance) and 12 (angle) out of 12}}
+
+@n Which songs does the centroid method get wrong? Are they the same ones your tree got wrong? +
+@blanklines{2}{}
+
+@n In Part 2 the computer found *similar* songs. Why does Part 3 count as *learning* when Part 2 did not? (Hint: what did the computer have to be told in each case?) +
+@blanklines{2}{@ifsoln{Part 2 only needed the numbers. Part 3 was given the correct genre for each song in advance (supervised learning) and used them to build the centroids it uses to make predictions.}}
+
+@n *Midnight Anthem* is a brand-new standout: (96, 95, 92, 35). Which genre does each version of your classifier say it is? +
+Distance: @fitb{}{@ifsoln{pop}} Angle: @fitb{}{@ifsoln{pop}} +
+Do they agree? Which would you trust? Is there something strange about Midnight Anthem's numbers compared with every other pop song? +
+@blanklines{2}{@ifsoln{Its numbers are much bigger than almost any other song's, so it sits far from every centroid; distance and angle look at different things (size and shape), so they can disagree. It is about 42 from the pop centroid, where a typical pop song is about 20 away.}}

@@ -1,0 +1,34 @@
+= Animal Shelter, Part 4: Simple Regression
+
+@link-instructions{This page is designed for use with the @starter-file{ai-shelter}}
+
+*Goal:* predict a animal's `days-to-adoption` (days until the animal is adopted) from one other column.
+
+@n Make a scatter plot of `days-to-adoption` against each of the four numeric columns. Describe each plot, then rank the columns from best to worst predictor.
+
+[cols="1,3,1", options="header", stripes="none"]
+|===
+| Column | Shape of the plot | Rank
+| `weight` | @ifsoln{Line going down, more spread out} | @ifsoln{2}
+| `age` | @ifsoln{Line going up, more spread out} | @ifsoln{3}
+| `energy` | @ifsoln{Line going down, more spread out} | @ifsoln{4}
+| `friendliness` | @ifsoln{Strong line going down} | @ifsoln{1}
+|===
+
+@n Use linear regression to build a predictor from your *best* column. Write down the formula Pyret gives you. +
+@math{days-to-adoption = (}@fitb{}{@ifsoln{-0.69}}@math{\times friendliness) + }@fitb{}{@ifsoln{109.4}}
+
+@n In plain English: "For every 1 more point of friendliness, days-to-adoption goes @fitb{}{@ifsoln{up or down}} by about @fitb{}{@ifsoln{-0.69}}."
+
+@n Use your predictor to estimate the days-to-adoption of a animal with `friendliness` 50: @fitb{}{@ifsoln{≈ 75}} +
+Find a real animal with a `friendliness` near 50. How close was your prediction? +
+@blanklines{2}{}
+
+@n Measure how good your model is: for each animal, compute (actual - predicted). What is the *average size* of the errors? +
+@fitb{}{@ifsoln{About 6.4 for friendliness alone}}
+
+@n Plot `energy` against `days-to-adoption`. Is `energy` a good predictor? Does the slope make sense? +
+@blanklines{3}{@ifsoln{It is much weaker than the best predictor (R² ≈ 0.31), and the slope is negative (-0.50). It looks related only because of which species tend to have high or low values of it, not because it directly changes how long an animal waits.}}
+
+@n Find the animal with the *biggest error* in your model. Why might your model be wrong about it? +
+@blanklines{3}{}

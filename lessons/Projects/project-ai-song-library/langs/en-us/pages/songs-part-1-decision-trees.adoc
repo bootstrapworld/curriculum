@@ -1,0 +1,40 @@
+= Song Library, Part 1: Decision Trees
+
+@link-instructions{This page is designed for use with the @starter-file{ai-songs}}
+
+*Goal:* predict a song's `genre` from its numbers. Pretend we can't see the `genre` column!
+
+@n Make a dot plot of `acousticness`, with the dots colored by `genre`. Is there a value that separates one genre from the rest? What number would you use? +
+@fitb{}{@ifsoln{Answers will vary: see the table below for the best cutoffs.}} +
+Do the same for the other columns, then fill in the table.
+
+[cols="1,1,1", options="header", stripes="none"]
+|===
+| genre | Best column to separate it | Cutoff
+| pop | @ifsoln{energy} | @ifsoln{> 99}
+| rock | @ifsoln{loudness} | @ifsoln{> 79}
+| hip-hop | @ifsoln{danceability} | @ifsoln{> 79}
+| electronic | @ifsoln{energy} | @ifsoln{> 85}
+| folk | @ifsoln{acousticness} | @ifsoln{> 40}
+|===
+
+@n Sketch your *decision tree* on the back of this page. Each node should be a yes/no question about a number.
+
+@n Write your tree as a function in code. (Hint: a chain of `if` expressions.) +
+@blanklines{3}{}
+
+@n Run your function on every row. How many songs did it get right? +
+@fitb{}{@ifsoln{57 of 62 (92%) for the tree in the teacher notes}} out of @fitb{}{} = @fitb{}{}% +
+Now try it on the `testing` table of 12 *brand-new* songs: @fitb{}{@ifsoln{11 out of 12 for the tree in the teacher notes}}.
+
+@n Make a *confusion table*: rows are the real genre, columns are what your tree predicted. Which two genres does your tree mix up most? +
+@blanklines{2}{}
+
+@n Look at the songs your tree got wrong, especially *Glitter Rush (Demo)*, *Neon Pulse (Demo)* and *River Home (Demo)*. What do they have in common? +
+@blanklines{3}{@ifsoln{Those are "demo" recordings with about half the numbers of the finished song. Cutoffs that work for the full-size version often fail for the half-size one, but their proportions (their shape) are the same, which is why angle similarity still recognizes them.}}
+
+@n Build a second tree that asks its questions in a different order. Is it better, worse, or the same? Does the *order* of questions matter? +
+@blanklines{2}{}
+
+@n A friend says: "Just ask 62 questions, one per song, and you'll get 100%." Why is that a bad tree? +
+@blanklines{2}{@ifsoln{It memorizes the data. A brand-new song won't match any of the memorized questions, so the tree has learned nothing it can reuse (overfitting).}}

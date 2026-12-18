@@ -1,0 +1,40 @@
+= Headline Lab, Part 1: Decision Trees
+
+@link-instructions{This page is designed for use with the @starter-file{ai-headlines}}
+
+*Goal:* predict a headline's `section` from its numbers. Pretend we can't see the `section` column!
+
+@n Make a dot plot of `formality`, with the dots colored by `section`. Is there a value that separates one section from the rest? What number would you use? +
+@fitb{}{@ifsoln{Answers will vary: see the table below for the best cutoffs.}} +
+Do the same for the other columns, then fill in the table.
+
+[cols="1,1,1", options="header", stripes="none"]
+|===
+| section | Best column to separate it | Cutoff
+| sports | @ifsoln{punchiness} | @ifsoln{> 72}
+| news | @ifsoln{formality} | @ifsoln{> 71}
+| opinion | @ifsoln{punchiness} | @ifsoln{<= 31}
+| entertainment | @ifsoln{formality} | @ifsoln{<= 25}
+| school-life | @ifsoln{hype} | @ifsoln{<= 37}
+|===
+
+@n Sketch your *decision tree* on the back of this page. Each node should be a yes/no question about a number.
+
+@n Write your tree as a function in code. (Hint: a chain of `if` expressions.) +
+@blanklines{3}{}
+
+@n Run your function on every row. How many headlines did it get right? +
+@fitb{}{@ifsoln{57 of 62 (92%) for the tree in the teacher notes}} out of @fitb{}{} = @fitb{}{}% +
+Now try it on the `testing` table of 12 *brand-new* headlines: @fitb{}{@ifsoln{11 out of 12 for the tree in the teacher notes}}.
+
+@n Make a *confusion table*: rows are the real section, columns are what your tree predicted. Which two sections does your tree mix up most? +
+@blanklines{2}{}
+
+@n Look at the headlines your tree got wrong, especially *H71-short*, *H72-short* and *H73-short*. What do they have in common? +
+@blanklines{3}{@ifsoln{Those are "short versions" of another headline, with about half its numbers. Cutoffs that work for the full-size version often fail for the half-size one, but their proportions (their shape) are the same, which is why angle similarity still recognizes them.}}
+
+@n Build a second tree that asks its questions in a different order. Is it better, worse, or the same? Does the *order* of questions matter? +
+@blanklines{2}{}
+
+@n A friend says: "Just ask 62 questions, one per headline, and you'll get 100%." Why is that a bad tree? +
+@blanklines{2}{@ifsoln{It memorizes the data. A brand-new headline won't match any of the memorized questions, so the tree has learned nothing it can reuse (overfitting).}}

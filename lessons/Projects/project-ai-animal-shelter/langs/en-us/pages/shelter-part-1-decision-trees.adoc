@@ -1,0 +1,40 @@
+= Animal Shelter, Part 1: Decision Trees
+
+@link-instructions{This page is designed for use with the @starter-file{ai-shelter}}
+
+*Goal:* predict a animal's `species` from its numbers. Pretend we can't see the `species` column!
+
+@n Make a dot plot of `weight`, with the dots colored by `species`. Is there a value that separates one species from the rest? What number would you use? +
+@fitb{}{@ifsoln{Answers will vary: see the table below for the best cutoffs.}} +
+Do the same for the other columns, then fill in the table.
+
+[cols="1,1,1", options="header", stripes="none"]
+|===
+| species | Best column to separate it | Cutoff
+| dog | @ifsoln{weight} | @ifsoln{> 38}
+| cat | @ifsoln{weight} | @ifsoln{> 97}
+| rabbit | @ifsoln{weight} | @ifsoln{> 97}
+| lizard | @ifsoln{friendliness} | @ifsoln{<= 23}
+| bird | @ifsoln{weight} | @ifsoln{<= 5}
+|===
+
+@n Sketch your *decision tree* on the back of this page. Each node should be a yes/no question about a number.
+
+@n Write your tree as a function in code. (Hint: a chain of `if` expressions.) +
+@blanklines{3}{}
+
+@n Run your function on every row. How many animals did it get right? +
+@fitb{}{@ifsoln{55 of 62 (89%) for the tree in the teacher notes}} out of @fitb{}{} = @fitb{}{}% +
+Now try it on the `testing` table of 12 *brand-new* animals: @fitb{}{@ifsoln{9 out of 12 for the tree in the teacher notes}}.
+
+@n Make a *confusion table*: rows are the real species, columns are what your tree predicted. Which two species does your tree mix up most? +
+@blanklines{2}{}
+
+@n Look at the animals your tree got wrong, especially *Scout*, *Pip* and *Nibbles*. What do they have in common? +
+@blanklines{3}{@ifsoln{Those are young animals with about half the numbers of an older animal of the same species. Cutoffs that work for the full-size version often fail for the half-size one, but their proportions (their shape) are the same, which is why angle similarity still recognizes them.}}
+
+@n Build a second tree that asks its questions in a different order. Is it better, worse, or the same? Does the *order* of questions matter? +
+@blanklines{2}{}
+
+@n A friend says: "Just ask 62 questions, one per animal, and you'll get 100%." Why is that a bad tree? +
+@blanklines{2}{@ifsoln{It memorizes the data. A brand-new animal won't match any of the memorized questions, so the tree has learned nothing it can reuse (overfitting).}}

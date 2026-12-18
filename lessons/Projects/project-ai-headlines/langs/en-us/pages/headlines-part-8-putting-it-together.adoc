@@ -1,0 +1,29 @@
+= Headline Lab, Part 8: Putting It All Together
+
+@link-instructions{This page is designed for use with the @starter-file{ai-headlines}}
+
+@n For each job, choose the best technique from this project and say why.
+
+[cols="3,2,4", options="header", stripes="none"]
+|===
+| Job | Technique | Why?
+| "Tell me the section of this new headline." | @ifsoln{Decision tree or centroids} | @ifsoln{Predicting a category from numbers}
+| "Show me headlines like this one." | @ifsoln{Angle similarity} | @ifsoln{Finds headlines of similar shape; no labels needed}
+| "What will this headline's clicks be?" | @ifsoln{Regression} | @ifsoln{Predicts a number}
+| "Write me a brand-new headline and subhead." | @ifsoln{Language model} | @ifsoln{Generates new text}
+|===
+
+@n Which part of the project gave the *most accurate* results? The *least* accurate? Was that because of the data, the technique, or both? Which technique did best on the *new* headlines in `testing`? +
+@blanklines{3}{}
+
+@n *H71-short*, *H72-short* and *H73-short* are "half-size" versions of other headlines. Which techniques handled them correctly? Which did not? What does that tell you about the "shape" of the data each technique pays attention to? +
+@blanklines{3}{@ifsoln{Those are "short versions" of another headline, with about half its numbers. Cutoffs that work for the full-size version often fail for the half-size one, but their proportions (their shape) are the same, which is why angle similarity still recognizes them.}}
+
+@n *H80* is a standout that is far outside the rest of the data. Which of your models would you trust to predict its clicks? Which would you *not* trust? (Hint: what happens when a model sees numbers outside the ones it was trained on?) +
+@blanklines{3}{}
+
+@n Imagine the school paper uses a "clickbait detector" built like yours to decide which student writers get their stories featured. What could go wrong? Who is affected? What would you check first? +
+@blanklines{4}{}
+
+@n If you could add *one new column* to the table to make your models better, what would it be? Which model would it help the most? +
+@blanklines{3}{}

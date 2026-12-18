@@ -1,0 +1,44 @@
+= Song Library, Part 2: Measuring Similarity
+
+@link-instructions{This page is designed for use with the @starter-file{ai-songs}}
+
+Now we *ignore* `genre`. Each song is a point in 4-dimensional space: (`energy`, `danceability`, `loudness`, `acousticness`).
+
+@n Pick the two songs you chose as "most alike" in Part 0. Compute their *distance* and their *angle*. +
+@blanklines{2}{}
+Which pair did the math say was most alike? Did you guess correctly? @fitb{}{}
+
+@n Write a function that takes a song's ID and finds the *5 most similar* songs. Do it once using distance and once using angle. Try both on *Midnight Anthem*. Do the two lists agree? +
+@blanklines{2}{}
+
+@n Look at these two songs from the table:
+
+[cols="2,1,1,1,1", options="header", stripes="none"]
+|===
+| ID | energy | danceability | loudness | acousticness
+| Glitter Rush (Demo) | 38 | 30 | 38 | 15
+| Glitter Rush | 75 | 59 | 77 | 30
+|===
+
+What is the relationship between their numbers? +
+@fitb{}{@ifsoln{Glitter Rush's numbers are about double Glitter Rush (Demo)'s.}}
+
+@n Fill in the table. (The starter file will compute these for you.)
+
+[cols="3,2,2", options="header", stripes="none"]
+|===
+| Pair | Distance | Angle
+| Glitter Rush (Demo) / Glitter Rush | @ifsoln{≈ 63} | @ifsoln{≈ 0.8°}
+| Neon Pulse (Demo) / Neon Pulse | @ifsoln{≈ 74} | @ifsoln{≈ 0.2°}
+| River Home (Demo) / River Home | @ifsoln{≈ 59} | @ifsoln{≈ 0.4°}
+|===
+
+@n Glitter Rush (Demo)'s *nearest neighbor by distance* is @fitb{}{@ifsoln{Neon Pulse (Demo)}}. Its *nearest neighbor by angle* is @fitb{}{@ifsoln{Glitter Rush}}. +
+Which answer seems better, and why? +
+@blanklines{2}{}
+
+@n In your own words: when is *distance* a good measure of "similar", and when is *angle* better? +
+@blanklines{3}{@ifsoln{Distance finds songs of similar SIZE (overall level). Angle finds songs of similar SHAPE (the proportions of the numbers), no matter how big or small.}}
+
+@n *Challenge:* invent a new song with an angle of 0 from River Home, but a distance of more than 100 from it. What are its numbers? +
+@fitb{}{@ifsoln{Any multiple of River Home's numbers (30, 50, 31, 99), such as 3 × those = (90, 150, 93, 297)}}

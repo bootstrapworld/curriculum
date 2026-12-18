@@ -1,0 +1,29 @@
+= Animal Shelter, Part 5: Multiple Regression
+
+@link-instructions{This page is designed for use with the @starter-file{ai-shelter}}
+
+@n Your best single predictor from Part 4 still makes errors. Look at the animals it gets most wrong. Is there *another* column that might explain them? +
+@blanklines{2}{}
+
+@n Build a model that uses `friendliness` *and* `age` together. +
+@math{days-to-adoption = (}@fitb{}{@ifsoln{-0.59}}@math{\times friendliness) + (}@fitb{}{@ifsoln{0.49}}@math{\times age) + }@fitb{}{@ifsoln{80.1}}
+
+@n Compare errors. Is the two-column model better than the one-column model? By how much? +
+@fitb{}{@ifsoln{Average error drops from about 6.4 to about 3.3}} +
+Check both models on the 12 *new* animals in `testing`. Do they do as well on animals they have never seen? @fitb{}{@ifsoln{Slightly worse: about 5.0 and 1.7. The two-column model is still better.}}
+
+@n Predict the days-to-adoption of a animal with `friendliness` 50 and `age` 60: @fitb{}{@ifsoln{≈ 80}} +
+Then look for real animals with similar numbers. Does your prediction look right? +
+@blanklines{2}{}
+
+@n Try adding the other two columns as well. Does the model get better? Is a bigger model always a better model? +
+@blanklines{3}{@ifsoln{Almost no improvement: the extra coefficients are close to zero. A bigger model is not necessarily a better one.}}
+
+@n In Part 4 you made a *line*. Now your model is a *plane* in 3D. What did each scatter plot from Part 4 turn out to be, in the 3D picture? (Hint: shadows!) +
+@blanklines{3}{@ifsoln{Each 2D scatter plot is a "shadow" of the 3D cloud of points, seen from one side.}}
+
+@n A student says: "age doesn't matter, because it looked weak in my plot." Use your model to explain why that's not quite right. +
+@blanklines{3}{@ifsoln{age has its own effect. Once friendliness is already in the model, age explains much of what is left over. Looking at one column at a time can hide that.}}
+
+@n Could we use regression to predict `species`? Why or why not? Which tool from this project is better for that job? +
+@blanklines{2}{@ifsoln{species is a category, not a number, so a line can't predict it. Use a decision tree or centroids.}}
