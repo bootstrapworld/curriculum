@@ -1,0 +1,40 @@
+= Creature Cards, Part 1: Decision Trees
+
+@link-instructions{This page is designed for use with the @starter-file{ai-creatures}}
+
+*Goal:* predict a creature's `element` from its numbers. Pretend we can't see the `element` column!
+
+@n Make a dot plot of `speed`, with the dots colored by `element`. Is there a speed that separates one element from the rest? What number would you use? +
+@fitb{}{@ifsoln{Yes: electric creatures are all fast. A cutoff near 70 works.}} +
+Do the same for `defense`, `attack` and `hp`, then fill in the table.
+
+[cols="1,1,1", options="header", stripes="none"]
+|===
+| Element 		| Best column to separate it 	| Cutoff
+| electric 	| @ifsoln{speed} 				| @ifsoln{> 70}
+| rock 		| @ifsoln{defense} 				| @ifsoln{> 75}
+| fire 		| @ifsoln{attack} 				| @ifsoln{> 70}
+| grass 	| @ifsoln{hp} 					| @ifsoln{> 80}
+| water 	| @ifsoln{(whatever is left)} 	| @ifsoln{ }
+|===
+
+@n Sketch your *decision tree* on the back of this page. Each node should be a yes/no question about a number.
+
+@n Write your tree as a function in code. (Hint: a chain of `if` expressions.) +
+@blanklines{4}{}
+
+@n Run your function on every row. How many creatures did it get right? +
+@fitb{}{@ifsoln{About 53 of 62 (85%) for the tree above}} out of @fitb{}{} = @fitb{}{}% +
+Now try it on the `testing` table of 12 *brand-new* creatures: @fitb{}{@ifsoln{11 out of 12 for the tree above}} out of 12.
+
+@n Make a *confusion table*: rows are the real element, columns are what your tree predicted. Which two elements does your tree mix up most? +
+@blanklines{2}{}
+
+@n Look at the creatures your tree got wrong, especially *Pebblet*, *Zaplet* and *Cindling*. What do they have in common? +
+@blanklines{3}{@ifsoln{All three are "baby" creatures with half the stats of their grown-up forms. Their numbers are all small, so they fall through every question and land on "water".}}
+
+@n Build a second tree that asks its questions in a different order. Is it better, worse, or the same? Does the *order* of questions matter? +
+@blanklines{2}{}
+
+@n A friend says: "Just ask 62 questions, one per creature, and you'll get 100%." Why is that a bad tree? +
+@blanklines{2}{@ifsoln{It memorizes the data. A brand-new creature won't match any of the memorized questions, so the tree has learned nothing it can reuse (overfitting).}}

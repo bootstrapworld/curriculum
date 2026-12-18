@@ -1,0 +1,341 @@
+[.beta]
+= Project: Creature Cards
+
+@description{Students apply every machine-learning technique from the AI unit (decision trees, similarity, centroids, regression, and statistical language models) to a single dataset of 62 imaginary creature cards, and compare what each technique can and cannot do.}
+
+@lesson-prereqs{decision-trees-evaluating, measuring-similarity-2, regression-models-multiple, natural-language, stat-lang-models-generating-text}
+
+[@lesson-intro-table]
+|===
+| Lesson Goals
+| Students will be able to...
+@objectives
+@objective{ai-create-tree}
+@objective{ai-confusion-matrix}
+@objective{ai-similarity}
+@objective{ai-centroids}
+@objective{ai-supervised-v-unsupervised}
+@objective{ai-high-dimensions-regression}
+@objective{ai-bag-of-words}
+@objective{ai-slm-create}
+
+| Student-facing Lesson Goals
+|
+
+- Let's use *one* dataset to try out every kind of machine learning we've learned.
+- Let's find out which techniques work best for which kinds of questions.
+- Let's see what happens when a dataset contains a few surprises.
+
+| Materials
+|[.materials-links]
+@material-links
+
+| Preparation
+|
+@preparation{
+- None of the handouts for this project are in the workbook, so be sure to print copies of whatever you'll be distributing. There is one single-page handout for each part of the project.
+- Students use the @starter-file{ai-creatures}, which already contains the dataset as two tables: `creatures` (the numbers) and `texts` (the flavor text). In both tables, the `ID` column is the creature's name. The starter file also has code stubs for each part of the project. There is also a `testing` table of 12 brand-new creatures for checking models on data they weren't built from. The same data are in `resources/creatures.csv` (62 creatures) and `resources/creatures-testing.csv` (12 creatures) in this lesson's folder, if you'd like to look at them in a spreadsheet.
+- Teachers are welcome and encouraged to edit and adapt the student-facing @handout{rubric-ai-creature-cards.adoc} for their unique classroom context and distribute it to help students understand the scope of the project -- and your expectations -- at the outset.
+- Students are expected to have *already completed* the lessons listed under Prerequisites. The handouts do not re-teach the techniques; they ask students to apply them.
+- Teachers are welcome and encouraged to pick and choose among the parts. Each part is independent, but Parts 3, 5 and 8 refer back to earlier results.
+}
+
+| Facilitation Note
+|
+
+- The `testing` table holds 12 creatures that no model is built from. Students check their tree (Part 1), centroids (Part 3) and regression models (Part 5) on it, then compare in Part 8.
+- Allow roughly one class period per part. The whole project takes about 9 class periods, but it can be shortened by assigning only some of the parts (for example, Parts 1, 3, 4 and 8 for a quick tour).
+- The data are *made up*, but not random. The creatures were built so that every technique has something real to find (see the Teacher Notes at the end of each section), and so that several "surprises" are waiting: baby creatures that fool a decision tree but not angle similarity, and a legendary outlier (Voltrex) that stretches every model.
+- Pairs work well, with each pair dividing up the dot plots or scatter plots in each part.
+
+| Project Origins
+|
+
+- The dataset and activities were written for Bootstrap:AI to reuse a single, familiar dataset across techniques, so that students compare *methods* rather than re-learning a new dataset in every lesson.
+|===
+
+== Part 0: Meet the Data
+
+=== Overview
+Students get to know the creature-cards table: its columns, its elements, and what a balanced dataset means.
+
+=== Launch
+
+Every creature in our game has a card. Some cards list a creature's *element*, some list its *stats*, and some are full of words! We're going to see how many different ways a computer can learn from a table like this one.
+
+@lesson-instruction{
+- Open the @starter-file{ai-creatures}, save a copy, and click "Run". Take a look at the `creatures` and `texts` tables.
+- Open @handout{creatures-part-0-meet-the-data.adoc}.
+- Complete questions 1 through 6 using the class table.
+}
+
+=== Synthesize
+
+- Which columns could a computer treat as *numbers*? As *categories*? As *words*?
+- Which techniques from our AI lessons would be a good fit for each?
+
+@teacher{
+Question 5 ("which two do you think are most alike?") sets up Part 2. Have students save their answers.
+}
+
+
+== Part 1: Decision Trees
+
+=== Overview
+Students build a decision tree to predict a creature's element, measure its accuracy, and examine its mistakes.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{creatures-part-1-decision-trees.adoc}.
+- Make a dot plot of each stat, with the dots colored by element, and use the plots to decide which question belongs at the top of the tree.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Write your tree as a function and measure its accuracy on every row.
+- Build a *confusion table* and look closely at the creatures your tree got wrong.
+}
+
+=== Synthesize
+
+- Does the order of the questions matter?
+- Why is a tree that memorizes every creature not a good tree?
+
+@teacher{
+*Expected results:* a reasonable tree is `speed > 70` -> electric; else `defense > 75` -> rock; else `attack > 70` -> fire; else `hp > 80` -> grass; else water. It gets 53 of 62 right (85%).
+
+On the 12 `testing` creatures, the same tree gets 11 right (92%); the one it misses is Dripfin, a water creature with unusually high hp that lands in grass.
+
+Its 9 mistakes are Pebblet, Zaplet, Cindling, Ashus, Charoar, Magmaix, Rocketeer, Lagoonite and Thornite. Three of them (Pebblet, Zaplet, Cindling) are *baby creatures*: their stats are all small, so they fall through to "water". Rocketeer is a *fast rock creature* that looks electric. This sets up Part 2.
+}
+
+
+== Part 2: Measuring Similarity
+
+=== Overview
+Students ignore the `element` column and find creatures that are similar by distance and by angle. Baby/adult pairs show where the two measures disagree.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{creatures-part-2-similarity.adoc}.
+- Compare the pair you chose in Part 0 using *distance* and *angle*.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Complete the table for the three baby/adult pairs.
+- Find the nearest neighbor of Cindling by distance, then by angle.
+}
+
+=== Synthesize
+
+- When is distance a better measure of "similar"? When is angle better?
+
+@teacher{
+*Expected results:* each baby has about half its adult's stats, so they lie on almost the same ray from the origin.
+
+[cols="3,1,1", options="header"]
+|===
+| Pair | Distance | Angle
+| Cindling / Cinderoar | ≈ 63 | ≈ 0.8°
+| Pebblet / Boulderon | ≈ 65 | ≈ 0.6°
+| Zaplet / Zapstorm | ≈ 59 | ≈ 1.0°
+|===
+
+Cindling's nearest neighbor by distance is Zaplet (another small baby); by angle it's Cinderoar. Distance finds creatures of similar *size*; angle finds creatures of similar *shape*.
+}
+
+
+== Part 3: Centroids
+
+=== Overview
+Students compute each element's centroid, and use those centroids to build a supervised classifier with distance and with angle.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{creatures-part-3-centroids.adoc}.
+- Compute the centroid of every element.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Build a classifier that labels each creature with the element of the closest centroid. Do it once with distance, and once with angle.
+- Compare its accuracy with your decision tree from Part 1.
+}
+
+=== Synthesize
+
+- Why is this "learning", when the similarity search in Part 2 was not?
+- What happened with Voltrex?
+
+@teacher{
+*Expected results:* centroids (attack, defense, speed, hp), rounded: electric (63, 38, 87, 49); fire (80, 32, 59, 56); grass (50, 57, 34, 90); rock (60, 83, 25, 71); water (50, 64, 53, 67).
+
+Both versions classify about 60 of 62 creatures correctly (97%), which is better than the hand-built tree. On the 12 `testing` creatures, each version gets 11 right (92%). The babies are no longer a problem for the angle version.
+
+Voltrex (98, 70, 97, 85) is classified as *electric* by the distance version and as *fire* by the angle version. It is about 60 away from the electric centroid, where a typical electric creature is about 18 away.
+}
+
+
+== Part 4: Simple Regression
+
+=== Overview
+Students predict `win-rate` from one column using linear regression, and discover that a column can look important without being so.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{creatures-part-4-simple-regression.adoc}.
+- Make four scatter plots of `win-rate` against each of the other numeric columns.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Build a predictor from your best column, and measure how large its errors are.
+- Look at `hp`. Is it a good predictor?
+}
+
+=== Synthesize
+
+- What does the slope of the line mean, in words?
+- Which creature does the model get the most wrong, and why?
+
+@teacher{
+*Expected results:* correlation with win-rate: attack 0.88, speed 0.69, defense -0.34, hp -0.32.
+
+- attack only: `win-rate = 21.8 + 0.70*attack`. R² = 0.78, average error about 6.3 points.
+- On the 12 `testing` creatures, the average error of the attack-only model is about 5.2 points.
+- speed only: `win-rate = 45.3 + 0.37*speed`. R² = 0.48, average error about 9.5 points.
+- hp only: `win-rate = 80.3 - 0.24*hp`. R² = 0.10, average error about 12.5 points. This is the *decoy*: the slope is negative only because grass creatures have high hp and low attack.
+}
+
+
+== Part 5: Multiple Regression
+
+=== Overview
+Students add a second column to their model and compare errors, then reflect on why a bigger model isn't always a better model.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{creatures-part-5-multiple-regression.adoc}.
+- Build a model that predicts `win-rate` from `attack` and `speed` together.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Compare its errors with the one-column model.
+- Try adding `defense` and `hp`.
+}
+
+=== Synthesize
+
+- What does each scatter plot in Part 4 correspond to in the 3D picture?
+- Why can't we use regression to predict `element`?
+
+@teacher{
+*Expected results:* `win-rate = 16.8 + 0.58*attack + 0.24*speed`. R² = 0.96, average error about 2.8 points. On the 12 `testing` creatures the average error is about 3.7 points (versus 5.2 for attack alone). Adding defense and hp only improves the training error to about 2.6, and their coefficients are near zero (0.06 and -0.04).
+
+Voltrex's actual win-rate is 95, and the attack+speed model predicts about 97. That is close, but it is an *extrapolation* beyond the data the model was fit on.
+}
+
+
+== Part 6: Natural Language
+
+=== Overview
+Students apply a bag-of-words model to the flavor text, compare text-based similarity with number-based similarity, and build a text-only element classifier.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{creatures-part-6-natural-language.adoc}.
+- Read a handful of cards. Which words give away a creature's element?
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Build a bag-of-words table, then find the cards most similar to one you choose.
+- Build a text-only classifier using bag-of-words centroids.
+}
+
+=== Synthesize
+
+- Which gives a better prediction of element: the numbers, or the words?
+- What does it mean that a model can't tell a "rock" creature from a "water" one when we feed it the right words?
+
+@teacher{
+Every card follows the pattern "Found near <place>. It has <feature>. <behavior> <closing line>." The closing lines are shared by *all* elements ("Trainers say it is very loyal."), so words like "found", "near", "it", "has" and "is" are natural stop words.
+
+A text-only centroid classifier gets all 62 right, with or without stop words removed. It also gets all 12 `testing` creatures right. Removing stop words matters more for the similarity ranking than for this classifier.
+}
+
+
+== Part 7: Language Models
+
+=== Overview
+Students build a statistical language model from an element's flavor texts and use it to generate new cards.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{creatures-part-7-language-models.adoc}.
+- Choose an element and build a corpus from all of its flavor texts.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Fill in the table of words that follow "It".
+- Generate three new flavor texts by sampling.
+}
+
+=== Synthesize
+
+- Which of the generated sentences are *fluent but false*?
+- How does the training data change the output?
+
+@teacher{
+Each element has only 4 places, 4 features and 4 behaviors, so the corpus has a small vocabulary and a model trained on one element will often reproduce a whole real card. This is on purpose: it shows how a model trained on very little data repeats itself, and what changes when you pool all of the elements.
+
+With the all-elements corpus, the model can follow "It has" with a fire feature and continue with a water behavior. That's the "fluent but false" case in question 6. (We haven't run the generator, so check what your own samples produce.)
+}
+
+
+== Part 8: Putting It All Together
+
+=== Overview
+Students match each technique to the kind of question it answers, revisit the surprises in the data, and consider the real-world consequences of using these models.
+
+=== Launch
+
+@lesson-instruction{
+- Turn to @handout{creatures-part-8-putting-it-together.adoc}.
+- Complete the table matching jobs with techniques.
+}
+
+=== Investigate
+
+@lesson-instruction{
+- Compare how each technique handled the baby creatures and Voltrex.
+- Answer the questions about what could go wrong when a game company uses these models.
+}
+
+=== Synthesize
+
+- If you could add one more column to the table, what would it be?
+- Which technique would you trust the most? The least?
+
+@teacher{
+Expected matching: classify -> centroids or tree; find similar -> angle similarity; predict a number -> regression; write a new card -> language model.
+
+Question 4 is a good opportunity to talk about models trusting numbers outside what they were trained on, and question 5 to talk about consequences when models are used to make decisions about people, products or places.
+}

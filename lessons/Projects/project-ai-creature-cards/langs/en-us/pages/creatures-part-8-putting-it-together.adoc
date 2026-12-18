@@ -1,0 +1,29 @@
+= Creature Cards, Part 8: Putting It All Together
+
+@link-instructions{This page is designed for use with the @starter-file{ai-creatures}}
+
+@n For each job, choose the best technique from this project and say why.
+
+[cols="3,2,4", options="header", stripes="none"]
+|===
+| Job 													| Technique 		| Why?
+| "Tell me what element this new creature is." 			| @ifsoln{Decision tree or centroids} | @ifsoln{Predicting a category from numbers}
+| "Show me creatures like this one." 					| @ifsoln{Angle similarity} | @ifsoln{Finds creatures of similar shape; no labels needed}
+| "How often will this creature win?" 					| @ifsoln{Regression} | @ifsoln{Predicts a number}
+| "Write me a card for a brand-new creature." 			| @ifsoln{Language model} | @ifsoln{Generates new text}
+|===
+
+@n Which part of the project gave the *most accurate* results? The *least* accurate? Was that because of the data, the technique, or both? Which technique did best on the *new* creatures in `testing`? +
+@blanklines{3}{}
+
+@n *Pebblet*, *Zaplet* and *Cindling* are babies with half the stats of their grown-up forms. Which techniques handled them correctly? Which did not? What does that tell you about the "shape" of the data each technique pays attention to? +
+@blanklines{3}{@ifsoln{The tree failed on them (low numbers all fall through to "water"). Angle similarity and the angle centroid handled them, because they look only at proportions.}}
+
+@n *Voltrex* is stronger than any other creature in the data. Which of your models would you trust to predict its win-rate? Which would you *not* trust? (Hint: what happens when a model sees numbers outside the ones it was trained on?) +
+@blanklines{3}{}
+
+@n Imagine a game company uses your models to decide which creatures to remove from the game. What could go wrong? Who is affected? What would you check first? +
+@blanklines{4}{}
+
+@n If you could add *one new column* to the table to make your models better, what would it be? Which model would it help the most? +
+@blanklines{3}{}

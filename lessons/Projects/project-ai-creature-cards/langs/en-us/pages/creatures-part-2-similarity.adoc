@@ -1,0 +1,44 @@
+= Creature Cards, Part 2: Measuring Similarity
+
+@link-instructions{This page is designed for use with the @starter-file{ai-creatures}}
+
+Now we *ignore* `element`. Each creature is a point in 4-dimensional space: (`attack`, `defense`, `speed`, `hp`).
+
+@n Pick the two creatures you chose as "most alike" in Part 0. Compute their *distance* and their *angle*. +
+@blanklines{2}{}
+Which pair did the math say was most alike? Did you guess correctly? @fitb{}{}
+
+@n Write a function that takes a creature's name and finds the *5 most similar* creatures. Do it once using distance and once using angle. Try both on *Voltrex*. Do the two lists agree? +
+@blanklines{2}{}
+
+@n Look at these two creatures from the table:
+
+[cols="2,1,1,1,1", options="header", stripes="none"]
+|===
+| name 			| attack | defense | speed | hp
+| Cindling 		| 41 	 | 14 	   | 32 	| 32
+| Cinderoar 	| 82 	 | 29 	   | 63 	| 65
+|===
+
+What is the relationship between their numbers? +
+@fitb{}{@ifsoln{Cinderoar's numbers are about double Cindling's. Cindling is a baby with half the stats.}}
+
+@n Fill in the table. (The starter file will compute these for you.)
+
+[cols="3,2,2", options="header", stripes="none"]
+|===
+| Pair 					| Distance 			| Angle
+| Cindling / Cinderoar 	| @ifsoln{≈ 63} 	| @ifsoln{≈ 0.8°}
+| Pebblet / Boulderon 	| @ifsoln{≈ 65} 	| @ifsoln{≈ 0.6°}
+| Zaplet / Zapstorm 	| @ifsoln{≈ 59} 	| @ifsoln{≈ 1.0°}
+|===
+
+@n Cindling's *nearest neighbor by distance* is @fitb{}{@ifsoln{Zaplet}}. Its *nearest neighbor by angle* is @fitb{}{@ifsoln{Cinderoar}}. +
+Which answer seems better, and why? +
+@blanklines{2}{}
+
+@n In your own words: when is *distance* a good measure of "similar", and when is *angle* better? +
+@blanklines{3}{@ifsoln{Distance finds creatures of similar SIZE (overall strength). Angle finds creatures of similar SHAPE (the proportion of attack, defense, speed and hp), no matter how big or small.}}
+
+@n *Challenge:* invent a new creature with an angle of 0 from Zapstorm, but a distance of more than 100 from it. What are its numbers? +
+@fitb{}{@ifsoln{Any multiple of Zapstorm's numbers, such as 3 × (47, 43, 89, 43) = (141, 129, 267, 129)}}

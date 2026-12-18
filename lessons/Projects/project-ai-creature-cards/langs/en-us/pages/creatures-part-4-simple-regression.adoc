@@ -1,0 +1,34 @@
+= Creature Cards, Part 4: Simple Regression
+
+@link-instructions{This page is designed for use with the @starter-file{ai-creatures}}
+
+*Goal:* predict a creature's `win-rate` (a number) from one other column.
+
+@n Make a scatter plot of `win-rate` against each of `attack`, `defense`, `speed` and `hp`. Describe each plot, then rank the four columns from best to worst predictor.
+
+[cols="1,3,1", options="header", stripes="none"]
+|===
+| Column 		| Shape of the plot 				| Rank
+| `attack` 		| @ifsoln{Strong line going up} 	| @ifsoln{1}
+| `speed` 		| @ifsoln{Line going up, more spread out} | @ifsoln{2}
+| `defense` 	| @ifsoln{Weak, slopes down} 		| @ifsoln{3 or 4}
+| `hp` 			| @ifsoln{Very weak, slopes down} 	| @ifsoln{3 or 4}
+|===
+
+@n Use linear regression to build a predictor from your *best* column. Write down the formula Pyret gives you. +
+@math{win\text{-}rate = (}@fitb{}{@ifsoln{0.70}}@math{\times attack) + }@fitb{}{@ifsoln{21.8}}
+
+@n In plain English: "For every 1 more point of attack, the win-rate goes up by about @fitb{}{@ifsoln{0.7 points}}."
+
+@n Use your predictor to estimate the win-rate of a creature with `attack` 70: @fitb{}{@ifsoln{≈ 71}} +
+Find a real creature with an attack near 70. How close was your prediction? +
+@blanklines{2}{}
+
+@n Measure how good your model is: for each creature, compute (actual - predicted). What is the *average size* of the errors? +
+@fitb{}{@ifsoln{About 6 points for attack alone}}
+
+@n `hp` sounds like it should matter ("hit points!"). Plot it. Is `hp` a good predictor of `win-rate`? Does the slope make sense? +
+@blanklines{3}{@ifsoln{It isn't (R² ≈ 0.10), and the slope is negative. Grass creatures have high hp and low attack, so high hp looks "bad" only because of which elements have it. It does not mean extra hp makes a creature lose.}}
+
+@n Find the creature with the *biggest error* in your model. Why might your model be wrong about it? +
+@blanklines{3}{}

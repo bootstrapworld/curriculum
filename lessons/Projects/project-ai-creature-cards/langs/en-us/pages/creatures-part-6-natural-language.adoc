@@ -1,0 +1,37 @@
+= Creature Cards, Part 6: Natural Language
+
+@link-instructions{This page is designed for use with the @starter-file{ai-creatures}}
+
+Each creature's `flavor-text` is a *document*. Let's use the bag-of-words idea to compare them.
+
+@n Read the cards for five creatures of different elements. Which words *give away* the element? Which words appear on almost every card? +
+@fitb{}{@ifsoln{Element words: lava, volcano, waves, thunderstorm, boulders, vines... Words on almost every card: found, near, it, has, is, the.}} +
+@fitb{}{}
+
+@n Words that appear on nearly every card are called *stop words*. Why might we want to remove them? What might we lose? +
+@blanklines{2}{}
+
+@n Build a bag-of-words table for *three* creatures of your choice. Include only the words you decided to keep.
+
+[cols="2,1,1,1,1,1,1,1,1", options="header", stripes="none"]
+|===
+| name | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+|===
+
+@n Pick a creature. Find the 5 cards most similar to it by *angle similarity on the text*. Are they the same element? +
+@blanklines{2}{}
+
+@n Compare to Part 2. How many of the 5 most similar creatures by *numbers* are also among the 5 most similar by *text*? +
+@fitb{}{}
+
+@n Build an element classifier from the text alone: compute a bag-of-words centroid for each element, then label each card by the closest one. How accurate is it compared with the numbers-only classifier from Part 3? +
+Text-only: @fitb{}{@ifsoln{62 out of 62}} Numbers-only: @fitb{}{@ifsoln{≈ 60 out of 62}}
+
+@n Which gives a better prediction of element, the numbers or the words? What would happen if you used *both*? +
+@blanklines{2}{}
+
+@n Write a flavor-text for a *rock* creature using only "water" words. What element does your classifier assign it? What does that tell you about what the model "understands"? +
+@blanklines{3}{@ifsoln{It will say water. The model only counts words: it doesn't know what the words mean.}}

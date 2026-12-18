@@ -1,0 +1,39 @@
+= Creature Cards, Part 3: Centroids
+
+@link-instructions{This page is designed for use with the @starter-file{ai-creatures}}
+
+In Part 2 the computer didn't learn anything: we just measured. Now we bring `element` back in and let the computer *learn*.
+
+@n For each element, compute the *average* attack, defense, speed and hp. This "average creature" is the element's *centroid*.
+
+[cols="2,1,1,1,1", options="header", stripes="none"]
+|===
+| element 		| attack 			| defense 			| speed 			| hp
+| fire 		| @ifsoln{80} 		| @ifsoln{32} 		| @ifsoln{59} 		| @ifsoln{56}
+| water 	| @ifsoln{50} 		| @ifsoln{64} 		| @ifsoln{53} 		| @ifsoln{67}
+| electric 	| @ifsoln{63} 		| @ifsoln{38} 		| @ifsoln{87} 		| @ifsoln{49}
+| rock 		| @ifsoln{60} 		| @ifsoln{83} 		| @ifsoln{25} 		| @ifsoln{71}
+| grass 	| @ifsoln{50} 		| @ifsoln{57} 		| @ifsoln{34} 		| @ifsoln{90}
+|===
+
+@n In one sentence each, describe a *typical* fire creature and a typical rock creature. +
+@blanklines{2}{}
+
+@n Write a function that takes a creature and returns the element whose centroid is *closest*. Build one version that uses distance and one that uses angle. +
+@blanklines{2}{}
+
+@n How many creatures does each version classify correctly? +
+Distance: @fitb{}{@ifsoln{≈ 60}} out of 62. Angle: @fitb{}{@ifsoln{≈ 60}} out of 62. +
+How does that compare with your tree from Part 1? @fitb{}{} +
+On the 12 *new* creatures in `testing`: @fitb{}{@ifsoln{11 out of 12}}
+
+@n Which creatures does the centroid method get wrong? Are they the same ones your tree got wrong? +
+@blanklines{2}{}
+
+@n In Part 2 the computer found *similar* creatures. Why does Part 3 count as *learning* when Part 2 did not? (Hint: what did the computer have to be told in each case?) +
+@blanklines{2}{@ifsoln{Part 2 only needed the numbers. Part 3 was given the correct element for each creature in advance (supervised learning) and used them to build the centroids it uses to make predictions.}}
+
+@n *Voltrex* is a brand-new legendary creature: (98, 70, 97, 85). Which element does each version of your classifier say it is? +
+Distance: @fitb{}{@ifsoln{electric}} Angle: @fitb{}{@ifsoln{fire}} +
+Do they agree? Which would you trust? Is there something strange about Voltrex's numbers compared with every other electric creature? +
+@blanklines{2}{@ifsoln{Its numbers are far bigger than any other creature's: about 60 from the electric centroid, when a typical electric creature is about 18 away. Angle only looks at its shape, which happens to point toward fire.}}

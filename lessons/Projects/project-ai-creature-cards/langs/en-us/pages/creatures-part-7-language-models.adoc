@@ -1,0 +1,35 @@
+= Creature Cards, Part 7: Language Models
+
+@link-instructions{This page is designed for use with the @starter-file{ai-creatures}}
+
+Now let's write *new* flavor text with a statistical language model.
+
+@n Choose one element, such as fire. Put all of that element's flavor texts together into a single corpus. My element is: @fitb{}{}
+
+@n For the word "It", which words come next in your corpus, and how many times does each one appear? Turn the counts into probabilities.
+
+[cols="2,1,1", options="header", stripes="none"]
+|===
+| Word that follows "It" | Count | Probability
+| | |
+| | |
+| | |
+|===
+
+@n How many *different* words are in your corpus? @fitb{}{} +
+Which word has the most possible followers? @fitb{}{}
+
+@n Generate 3 new flavor texts. Start at "Found" and repeatedly *sample* the next word from the table. Write them here. +
+@blanklines{5}{}
+
+@n Are any of your texts *identical* to a real card? Are any of them *new*? +
+@blanklines{2}{}
+
+@n Find a sentence your model wrote that sounds fluent but is *false*. (A fire creature "gliding through the water", for instance.) Why did the model write it? +
+@blanklines{3}{@ifsoln{The model only knows which words tend to follow other words. It has no idea what's true. A mixed corpus makes this more likely.}}
+
+@n Build a second model from a *different* element, then a third from *all* of the cards. How does the training data change the output? +
+@blanklines{3}{}
+
+@n Why does a model trained on just 12 cards keep repeating itself? What would you need to get more varied text? +
+@blanklines{3}{@ifsoln{With so little data, each word has only a few possible followers, so the model keeps retracing the same paths. More (and more varied) training text gives it more choices.}}
