@@ -15,4 +15,28 @@
 
 export NATLANG=${NATLANG:-en-us}
 
-exec node "$(dirname "$0")/lib/maker/author-server.mjs" "$@"
+# Check node's version up front. An old one makes the imports in
+# author-server.mjs (or its dependencies) die with a cryptic SyntaxError
+# before any of our own code gets to run -- so the check has to live here,
+# in syntax that even very old versions of node understand.
+TOPDIR="$(dirname "$0")"
+NEED="$(tr -d 'v[:space:]' < "$TOPDIR/.nvmrc")"
+
+if ! command -v node > /dev/null; then
+  echo "author: this repo needs Node $NEED or newer, but node was not found. Run 'nvm use', then try again." >&2
+  exit 1
+fi
+
+if ! node -e '
+  var need = process.argv[1].split(".").map(Number);
+  var have = process.versions.node.split(".").map(Number);
+  for (var i = 0; i < 3; i++) {
+    if (have[i] !== need[i]) process.exit(have[i] > need[i] ? 0 : 1);
+  }
+' "$NEED"; then
+  echo "author: this repo needs Node $NEED or newer, but this terminal is using $(node --version) ($(command -v node))." >&2
+  echo "Run 'nvm use', then try again." >&2
+  exit 1
+fi
+
+exec node "$TOPDIR/lib/maker/author-server.mjs" "$@"
