@@ -1,0 +1,81 @@
+= Variable Expressions with Exponents
+
+++++
+<style>
+table {grid-auto-rows: 1fr;}
+#content td { padding: 0 3px !important; }
+#preamble_disabled { flex-grow: 0 !important; }
+</style>
+++++
+
+Draw a Circle of Evaluation for each expression. Then evaluate the expression by substituting in the value provided in the last column. The first one in each section is done for you.
+
+== Exponents and Variables
+
+[.FillVerticalSpace, cols="^.^1a,^.^3a,^.^5a,^.5a", stripes="none", options="header"]
+|===
+|   | Expression | Circle of Evaluation | Evaluate
+
+| @n
+| @math{3x^2}
+| @show{(coe '(* 3 (expt x 2)))}
+| Evaluate @math{3x^2} for @math{x=5}. +
+@vspace{0.5em} +
+@math{3(5)^2 = 3(25) = 75}
+
+| @n
+| @math{{m^2\over4}}
+| @showsoln{(coe '(/ (expt m 2) 4))}
+| Evaluate @math{m^2\over4} for @math{m=10}. +
+@vspace{0.5em} +
+@ifsoln{@math{\frac{10^2}{4} = 25}}
+
+| @n
+| @math{\frac{1}{25} \times 5^b}
+| @showsoln{(coe '(* 1/25 (expt 5 b)))}
+| Evaluate @math{\frac{1}{25} \times 5^b} for @math{b=3}. +
+@vspace{0.5em} +
+@ifsoln{@math{\frac{1}{25} \times 5^3 = 5}}
+
+| @n
+| @math{(7 + c)^2}
+| @showsoln{(coe '(expt (+ 7 c) 2))}
+| Evaluate @math{(7 + c)^2} for @math{c=13}. +
+@vspace{0.5em} +
+@ifsoln{@math{(7 + 13)^2 = 400}}
+|===
+
+== Exponents, Variables, and Negatives
+
+[.FillVerticalSpace, cols="^.^1a,^.^3a,^.^5a,^.5a", stripes="none", options="header"]
+|===
+|   | Expression | Circle of Evaluation | Evaluate
+
+| @n
+| @math{-3h^2}
+| @show{(coe '(* -3 (expt h 2)))}
+| Evaluate @math{-3h^2} for @math{h=-5}. +
+@vspace{0.5em} +
+@math{-3(-5)^2 = -3(25) = -75}
+
+| @n
+| @math{-2r^n}
+| @showsoln{(coe '(* -2 (expt r n)))}
+| Evaluate @math{-2r^n} for @math{r=-3} and @math{n=3}. +
+@vspace{0.5em} +
+@ifsoln{@math{-2(-3)^3 = 54}}
+
+| @n
+| @math{-g^2 + -g^3}
+| @showsoln{(coe '(+ (negate (expt g 2)) (negate (expt g 3))))}
+| Evaluate @math{-g^2 + -g^3} for @math{g=2}. +
+@vspace{0.5em} +
+@ifsoln{@math{-2^2 + -2^3 = -12}}
+
+| @n
+| @math{(-f)^2 + (-f)^3}
+| @showsoln{(coe '(+ (expt -f 2) (expt -f 3)))}
+| Evaluate @math{(-f)^2 + (-f)^3} for @math{f=2}. +
+@vspace{0.5em} +
+@ifsoln{@math{(-2)^2 + (-2)^3 = -4}}
+|===

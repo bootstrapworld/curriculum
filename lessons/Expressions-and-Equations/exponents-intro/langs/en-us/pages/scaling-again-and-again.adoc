@@ -1,0 +1,86 @@
+= Scaling Again and Again
+
+++++
+<style>
+#content td { padding: 0 3px !important; }
+#content { --blank-height: calc(0.5em + 1em); }
+td.tableblock code { line-height: 1.2 !important; }
+#preamble_disabled { flex-grow: 0 !important; }
+.sect1 { padding-bottom: 0.75em !important; }
+</style>
+++++
+
+@link-instructions{This page is designed for use with the @starter-file{exponents}.}
+
+== Scaling by 2
+
+@n Type `butterfly` into the Interactions Area, then try @show{(code '(scale 2 (scale 2 butterfly)))}. What happened to the butterfly? +
+@fitb{}{@ifsoln{It got twice as big, and then _that_ butterfly got twice as big.}}
+
+@n What _single_ scale factor would make a butterfly that is exactly the same size? @fitb{5em}{@ifsoln{4}} Test it out!
+
+@n Complete the table. For each row, *predict* the single scale factor before you test it.
+
+[.FillVerticalSpace, cols="^.^3a,^.^10a,^.^6a", options="header", stripes="none"]
+|===
+| How many times do we scale by 2?
+| Scaling again and again
+| Scaling just once
+
+| 0
+| `butterfly`
+| @show{(code '(scale (?ANS 1) butterfly))}
+
+| 1
+| @show{(code '(scale 2 butterfly))}
+| @show{(code '(scale (?ANS 2) butterfly))}
+
+| 2
+| @show{(code '(scale 2 (scale 2 butterfly)))}
+| @show{(code '(scale (?ANS 4) butterfly))}
+
+| 3
+| @show{(code '(scale 2 (scale 2 (scale 2 butterfly))))}
+| @show{(code '(scale (?ANS 8) butterfly))}
+
+| 4
+| @showsoln{(code '(scale 2 (scale 2 (scale 2 (scale 2 butterfly)))))}
+| @show{(code '(scale (?ANS 16) butterfly))}
+|===
+
+@n What pattern do you see in the "Scaling just once" column? @fitb{}{@ifsoln{Each scale factor is 2 times the one before it.}}
+
+== Scaling by 3
+
+@n Predict: What single scale factor will match @show{(code '(scale 3 (scale 3 butterfly)))}? @fitb{5em}{@ifsoln{9}} Test it out! Were you right?
+
+@n Complete the table, making a *prediction* for each row before you test it.
+
+[.FillVerticalSpace, cols="^.^3a,^.^10a,^.^6a", options="header", stripes="none"]
+|===
+| How many times do we scale by 3?
+| Scaling again and again
+| Scaling just once
+
+| 0
+| @ifsoln{`butterfly`}
+| @show{(code '(scale (?ANS 1) butterfly))}
+
+| 1
+| @showsoln{(code '(scale 3 butterfly))}
+| @show{(code '(scale (?ANS 3) butterfly))}
+
+| 2
+| @show{(code '(scale 3 (scale 3 butterfly)))}
+| @show{(code '(scale (?ANS 9) butterfly))}
+
+| 3
+| @showsoln{(code '(scale 3 (scale 3 (scale 3 butterfly))))}
+| @show{(code '(scale (?ANS 27) butterfly))}
+|===
+
+@n *Without testing:* What single scale factor would match scaling by 3 _four_ times? @fitb{5em}{@ifsoln{81}} How do you know? +
+@fitb{}{@ifsoln{Scaling 3 times matched a scale factor of 27, and scaling once more makes it 3 times bigger: @math{3 \times 27 = 81}.}}
+
+@n If we know what number we're scaling by and how many times, how can we predict the single scale factor? +
+@fitb{}{@ifsoln{Start with 1 (the original image), then multiply by that number once for each time we scale.}}

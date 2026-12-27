@@ -1,0 +1,379 @@
+= Expressions with Exponents
+
+@description{Students use Circles of Evaluation to visualize the structure of expressions that combine exponents with other operations, variables, and negative values.}
+
+@lesson-prereqs{exponents-intro}
+
+@keywords{Circle of Evaluation, exponent, base}
+
+[@lesson-intro-table]
+|===
+| Lesson Goals
+| Students will be able to...
+@objectives
+@objective{Translate between words, mathematical expressions, and Circles of Evaluation.}
+@objective{Determine the order in which we negate and apply exponents in expressions both with and without grouping symbols.}
+
+| Student-facing Lesson Goals
+|
+- Let's use Circles of Evaluation to visualize the structure of expressions with exponents, variables, and negative values.
+
+| Materials
+|[.materials-links]
+@material-links
+
+| Key Points For The Facilitator
+|
+- Every section of this lesson asks the same question: _What does the exponent apply to?_ Circles of Evaluation make the answer visible, because the base is always the first input inside the `expt` Circle.
+- Negative values are saved for the last two sections. If your students haven't worked with negative numbers yet, you can stop before them.
+|===
+
+== Expressions with Exponents and One Operation
+@objective{expressions-exponents}
+
+=== Overview
+Students use Circles of Evaluation, words, and arithmetic to visualize the structure of expressions with exponents and one operation.
+
+=== Launch
+@slidebreak{Launch}
+
+[.embedded, cols="^.^1,^.^1", grid="none", stripes="none", frame="none"]
+|===
+| @show{(coe '(scale (* 2 (expt 2 2)) butterfly))}
+| @show{(coe '(scale (expt (* 2 2) 2) butterfly))}
+|===
+
+@QandA{
+@Q{What do you Notice about these two Circles of Evaluation? What do you Wonder?}
+@A{Possible Noticings:
+  * Both of them `scale` the butterfly.
+  * Both of them use multiplication, `expt`, and three 2s.
+  * In the first one, `expt` is inside the multiplication. In the second one, the multiplication is inside `expt`.
+}
+@A{Possible Wonderings:
+  * Will they produce identical images?
+  * Which butterfly will be bigger?
+}
+}
+
+@slidebreak{Launch-DN}
+
+@lesson-instruction{
+- Make a prediction: Will these two Circles of Evaluation produce identical images? If not, which butterfly will be bigger?
+- Open the @starter-file{exponents} and click "Run".
+- Translate each Circle of Evaluation into code, and test your prediction.
+- What single scale factor matches each butterfly?
+}
+
+@slidebreak{Launch}
+
+@QandA{
+@Q{What single scale factor matched each butterfly?}
+@A{@show{(code '(scale (* 2 (expt 2 2)) butterfly))} matches a scale factor of 8.}
+@A{@show{(code '(scale (expt (* 2 2) 2) butterfly))} matches a scale factor of 16.}
+
+@Q{They're made from the same numbers and functions. Why are the results different?}
+@A{In the first one, we square 2 and _then_ multiply by 2: @math{2 \times 4 = 8}}
+@A{In the second one, we multiply first and then square the _whole product_: @math{4^2 = 16}}
+}
+
+@lesson-point{An exponent only applies to its base: the first input inside the `expt` Circle.}
+
+@slidebreak{Launch}
+
+@QandA{
+
+[.embedded, cols="^.^1,^.^1,^.^1,^.^1", grid="none", stripes="none" frame="none"]
+|===
+
+||@show{(coe  '(* 9 (expt 3 2)))}		| @show{(coe  '(expt (* 9 3) 2))}|
+|===
+
+@Q{How would you translate each of these Circles of Evaluation (above) into verbal expressions? Why are their translations different?}
+@A{The Circle of Evaluation on the left is "nine multiplied by three squared," while the Circle of Evaluation on the right is "find the product of nine and three, then square it." Their translations differ because the Circles of Evaluation are organized differently.}
+
+@Q{How would you translate each of these Circles of Evaluation into mathematical expressions?}
+@A{The Circle of Evaluation on the left is @math{9 \times 3^2} while the Circle of Evaluation on the right is @math{(9 \times 3)^2}.}
+
+@Q{Ada translates the first Circle of Evaluation into this mathematical expression: @math{9 \times 3^2}. Sam translates it like this: @math{9 \times (3^2)}. Who is correct?}
+@A{Both students are correct.}
+}
+
+@slidebreak{Launch}
+
+While it is acceptable to enclose a base and its exponent in parentheses, expressions with exponents are often written _without_ the parentheses.
+
+@lesson-point{In an expression with no grouping symbols, we evaluate the exponent before the other operations.}
+
+=== Investigate
+@slidebreak{Investigate}
+
+@lesson-instruction{
+- Try the @printable-exercise{matching-expressions-to-circles.adoc} to practice matching Circles of Evaluation with their corresponding mathematical expressions.
+- Translate between Circles of Evaluation, mathematical expressions, and words on @printable-exercise{translating-exponent-expressions.adoc}
+- In @printable-exercise{which-not-equivalent.adoc}, determine which Circles of Evaluation do not belong.
+}
+
+@teacher{
+The first two pages above do not involve _any_ computation; rather, students think about the structure of expressions with exponents and one operation. The third page in the set involves some computation; students who consider structure in addition to computation will complete the activity more efficiently.
+}
+
+@slidebreak{Investigate}
+
+We've seen that @math{9 \times 3^2} and @math{(9 \times 3)^2} are _not_ equivalent. Transforming each one shows us why!
+
+[cols="^.^3a,^.^3a,^.^4a", options="header", stripes="none"]
+|===
+| @math{9 \times 3^2}
+| @math{(9 \times 3)^2}
+| Proven Equivalent by...
+
+| @math{9 \times (1 \times 3 \times 3)}
+| @math{1 \times (9 \times 3) \times (9 \times 3)}
+| Definition of Exponents
+
+| @math{9 \times 3 \times 3}
+| @math{9 \times 3 \times 9 \times 3}
+| Identity and Associative Properties
+
+|
+| @math{9 \times 9 \times 3 \times 3}
+| Commutative Property
+
+|
+| @math{9^2 \times 3^2}
+| Definition of Exponents
+|===
+
+@QandA{
+@Q{What do you Notice? What do you Wonder?}
+@A{Possible responses: There's only one 9 in the first column, but there are two 9s in the second. When the whole product is the base, _both_ numbers get squared! I wonder if this works for other numbers, or for adding.}
+
+@Q{Write an expression that is equivalent to @math{(2 \times 5)^3}, but doesn't use parentheses.}
+@A{@math{2^3 \times 5^3}}
+}
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+@QandA{
+@Q{Is @math{2 + (6^2)} equivalent to @math{2 + 6^2}? Why or why not?}
+@A{Yes, these expressions are equivalent. Applying an exponent is a function separate from addition, regardless of whether we put it in parentheses or not.}
+
+@Q{Is @math{2 + 6^2} equivalent to @math{(2 + 6)^2}? Why or why not?}
+@A{No, these expressions are not equivalent. For the first expression, we apply the exponent and then add. For the second expression, we add and then apply the exponent.}
+}
+
+
+== Expressions with Exponents and Variables
+@objective{expressions-exponents-variables}
+=== Overview
+
+Students use Circles of Evaluation to parse and evaluate exponential expressions with variables.
+
+=== Launch
+@slidebreak{Launch}
+
+Ms. Brenneman asked her class to draw Circles of Evaluation to represent  @big{@math{4m^2}}. +
+Four students produced four different Circles of Evaluation (below).
+
+[.embedded, cols="^.^1,^.^1,^.^1,^.^1", grid="none", stripes="none", frame="none"]
+|===
+|| Keke: @show{(coe  '(* 4 (expt 2 m)))} | Jayla: @show{(coe  '(* 4 (expt m 2)))} |
+|| Joe: @show{(coe  '(+ 4 (expt m 2)))}  | Aaron: @show{(coe  '(expt (* 4 m) 2))} |
+|===
+
+@slidebreak{Launch}
+
+@QandA{
+@Q{Which Circle of Evaluation do you think matches the expression @math{4m^2}? +
+@hspace{1em}If you're not sure, are there any that you can rule out right away?}
+@A{Sample response: Jayla's Circle of Evaluation is correct. I know that Keke's response is incorrect because we cannot change the order of the base and the exponent. Joe's Circle of Evaluation doesn't work because he added rather than finding a product. Aaron squared @math{4m}, rather than just squaring @math{m}.}
+}
+
+@ifslide{
+[.embedded, cols="^.^1,^.^1,^.^1,^.^1", grid="none", stripes="none", frame="none"]
+|===
+|| Keke: @show{(coe  '(* 4 (expt 2 m)))} | Jayla: @show{(coe  '(* 4 (expt m 2)))} |
+|| Joe: @show{(coe  '(+ 4 (expt m 2)))}  | Aaron: @show{(coe  '(expt (* 4 m) 2))} |
+|===
+}
+
+@teacher{Lead a discussion where students explain which Circle of Evaluation they chose and why.}
+
+@slidebreak{Launch}
+
+When we _evaluate_ an @vocab{algebraic expression}, we substitute in a given value for the variable and then simplify the expression to a single number. Circles of Evaluation can help us avoid common pitfalls when evaluating algebraic expressions by helping us to see the structure of each expression!
+
+@slidebreak{Launch}
+@ifslide{
+[.embedded, cols="^.^1,^.^1,^.^1,^.^1", grid="none", stripes="none", frame="none"]
+|===
+|| Keke: @show{(coe  '(* 4 (expt 2 m)))} | Jayla: @show{(coe  '(* 4 (expt m 2)))} |
+|| Joe: @show{(coe  '(+ 4 (expt m 2)))}  | Aaron: @show{(coe  '(expt (* 4 m) 2))} |
+|===
+}
+
+@QandA{
+@Q{Evaluate the Circles of Evaluation made by Keke, Jayla, Joe, and Aaron using @math{m = 5}.}
+@A{Depending on your students' level of comfort evaluating algebraic expressions, you may want to complete one or more of the expressions as a class. Try simply replacing the @math{m} in each Circle of Evaluation with @math{5}.}
+
+@Q{Do any of the expressions produce the same outcome? Why or why not?}
+@A{Each Circle of Evaluation has a different result because they all have different structures; one Circle of Evaluation even uses addition rather than multiplication. Jayla's evaluates to 100; Keke's evaluates to 128; Joe's evaluates to 29; and Aaron's evaluates to 400.}
+}
+
+We always apply the exponent _before_ applying other operations (unless the parentheses indicate otherwise!).
+
+=== Investigate
+@slidebreak{Investigate}
+
+@lesson-instruction{
+- Turn to the first section of @printable-exercise{exponents-variables-table.adoc}. Draw a Circle of Evaluation to represent each expression that is provided in the left-hand column. The first one is done for you.
+- Once you have completely filled in the Circle of Evaluation column, move to the Evaluate column, where you will evaluate each expression by substituting in the given value.
+}
+
+=== Common Misconceptions
+
+Students who are new to expressions like @math{4m^2} may misinterpret them. Explain that this notation represents multiplication -- not that the 4 and @math{m} are contiguous digits.
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+@QandA{
+@Q{Jayla says that she likes to imagine an "invisible parentheses" enclosing every base and exponent. What is she describing? Do you find this helpful?}
+
+@Q{What was your strategy for evaluating expressions with variables and exponents?}
+}
+
+
+== Exponential Expressions with Negatives
+@objective{expressions-negative-exponents}
+
+=== Overview
+Students use Circles of Evaluation to visualize expressions with @vocab{exponents} and negatives.
+
+=== Launch
+@slidebreak{Launch}
+
+@QandA{
+@Q{What do you Notice about the two Circles of Evaluation below? What do you Wonder?}
+
+[.embedded, cols="^.^1,^.^1", grid="none", stripes="none", frame="none"]
+|===
+| @math{-(3^2)}
+| @math{(-3)^2}
+| @show{(coe  '(negate (expt 3 2)))}
+| @show{(coe  '(expt (negate 3) 2))}
+|===
+
+@A{Possible Noticings: One expression is negative, the other is positive. Both expressions have one Circle inside another Circle.}
+@A{Possible Wonderings: Will I always get a negative outcome if there are no parentheses? Will I always get a positive outcome if there are parentheses?}
+
+@Q{@math{-3^2} has the *same* Circle of Evaluation as one of the expressions, above. Which expression do you think is equivalent to @math{-3^2}?}
+@A{Student responses will vary. The Circle of Evaluation on the left is equivalent. In an expression like the one above, we apply the exponent before we negate. Negating can be viewed as multiplying by @math{-1}. Exponentiation precedes multiplication.}
+
+@Q{How is this like comparing @math{9 \times 3^2} and @math{(9 \times 3)^2}?}
+@A{Both times, we're asking whether the other operation happens inside the `expt` Circle or outside of it. In @math{-3^2} the base is 3, but in @math{(-3)^2} the base is -3.}
+}
+
+@strategy{Is Negation Part of the Order of Operations?!}{
+"Negation" is not a part of the PEMDAS acronym that we so commonly associate with the Order of Operations. Negating, however, can be viewed as multiplying by negative one. That means that when a student claims that @math{-3^2=9}, the error is in fact attributable to Order of Operations! The student has multiplied and _then_ applied the exponent; that's the wrong order!
+
+In @citation{glidden-2008, "a study conducted by Glidden (2008)"}, five multiple choice problems were presented to a group of 381 prospective teachers. The teachers self-reported that they were relatively able mathematically and confident in their ability. Interestingly, 78.5% of subjects used the incorrect Order of Operations to compute @math{-3^2}. This was a stark contrast to the other problems (@math{ 2 \times 3 + 5; 3 + 4 \times 2; 9 - 4 + 3; 24 \div 2 \times 3}), where most prospective teachers were able to arrive at the correct solution.
+
+The takeaway? We urge you to spend lots of time drawing and discussing the Circles of Evaluation in this lesson. Misconceptions run rampant when it comes to exponentiation on a negative base.
+}
+
+=== Investigate
+@slidebreak{Investigate}
+
+Today, we are going to apply exponents in two different contexts:
+
+- Sometimes, we apply an exponent to a _negative value_.
+- Sometimes, we apply an exponent... and _then_ we negate the outcome.
+
+Circles of Evaluation will help us visualize the difference between these two scenarios.
+
+@lesson-instruction{
+- On @printable-exercise{equivalent-or-not.adoc}, draw two Circles of Evaluation to represent each equation. Then, use your Circles of Evaluation to determine if the equation is true or false. The first one is done for you.
+- When you're finished, look over your work to see what patterns you notice and then respond to the questions at the bottom of the page.
+}
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+@QandA{
+@Q{An exponent expression has a negative base _inside_ parentheses. Which do we apply first: `expt` or `negate`?}
+@A{First, we apply `negate`, then `expt`.}
+
+@Q{An exponent expression has a negative base and no grouping symbols. Which do we apply first: `expt` or `negate`?}
+@A{First, we apply `expt`, then `negate`.}
+
+@Q{Use the Definition of Exponents to transform @math{-3^2} and @math{(-3)^2}. How do the results show that they aren't equivalent?}
+@A{@math{-3^2} transforms into @math{-(1 \times 3 \times 3)}, which is negative.}
+@A{@math{(-3)^2} transforms into @math{1 \times -3 \times -3}, which is positive.}
+
+@Q{Why were _some_ of the equations on the page true, but not all of them?}
+@A{Possible response: Exponent expressions with negatives but no grouping symbols were always negative, because the negation came last. Exponent expressions with grouping symbols were sometimes negative and sometimes positive, depending on how many times we multiplied by the base.}
+}
+
+
+== Variable Exponential Expressions with Negatives
+@objective{expressions-negative-exponents-variables}
+
+=== Overview
+Students extend their knowledge of Circles of Evaluation to evaluate expressions with @vocab{variables}, exponents, and negatives.
+
+=== Launch
+@slidebreak{Launch}
+
+Invite students to consider the role of variables in expressions with negatives and exponents by facilitating a discussion using the prompts below.
+
+@QandA{
+@Q{Is @math{-m} sometimes, never, or always negative? Explain your response.}
+@A{If the value of @math{m} is negative, then @math{-m} is positive. If the value of @math{m} is positive, then @math{-m} is negative. So, @math{-m} can be positive, negative, or zero.}
+
+@Q{Is @math{-m^2} sometimes, never, or always negative? Explain your response.}
+@A{First we apply the exponent, then we negate. The outcome is always negative (unless @math{m} is zero).}
+}
+
+=== Investigate
+@slidebreak{Investigate}
+
+@QandA{
+@Q{What do you Notice and what do you Wonder about the three Circles of Evaluation below?}
+
+[.embedded, cols="^.^1,^.^1,^.^1", grid="none",stripes="none" frame="none"]
+|===
+|@show{(coe '(expt x 2))}
+|@show{(coe '(negate (expt x 2)))}
+|@show{(coe '(expt (negate x) 2))}
+|===
+
+@A{Possible responses: They all include @math{x} and @math{2}. Two of the three Circles of Evaluation include nested Circles. The functions used are `expt` and `negate`. I wonder if they are equivalent or not.}
+
+@Q{Write an algebraic expression to correspond with each Circle of Evaluation.}
+@A{Circle 1: @math{x^2}}
+@A{Circle 2: @math{-x^2}}
+@A{Circle 3: @math{(-x)^2}}
+@A{Debrief with students to confirm that they can represent exponent expressions with Circles of Evaluation before moving on to the next activity, where students will apply this understanding.}
+}
+
+@slidebreak{Investigate}
+
+@lesson-instruction{
+- On @printable-exercise{evaluate-twice.adoc}, create a Circle of Evaluation for each expression provided. Once you have drawn a Circle of Evaluation, use it to help you evaluate the expression _twice_ -- once for @math{x=5} and once for @math{x=−5}.
+- When you're done, complete the second section of @printable-exercise{exponents-variables-table.adoc}. Draw a Circle of Evaluation to represent the expression, then evaluate using the assigned value.
+}
+
+@QandA{
+@Q{On @printable-exercise{evaluate-twice.adoc}, when did the expressions produce the same outcome for both @math{x=5} and @math{x=-5}?}
+@A{The expressions produced the same outcome for 1 and 2, the expressions that involved squaring rather than cubing.}
+}
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+@QandA{
+@Q{Was it more challenging to work with _algebraic_ exponent expressions (with variables) than it was to work with numeric exponent expressions? Why or why not?}
+}
