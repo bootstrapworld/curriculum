@@ -1,0 +1,64 @@
+= Do It, Then Undo It
+
+++++
+<style>
+#content td {padding: 0em 0px !important}
+#preamble_disabled { flex-grow: 0 !important; }
+td .studentAnswerShort, td .studentAnswerMedium { min-width: 5em !important; width: 5em !important; }
+#content { --blank-height: calc(0.5em + 1em); }
+</style>
+++++
+
+@link-instructions{Open the @starter-file{additive-inverse} and click "Run".}
+
+== Flip
+
+@n In the Interactions Area (right), try out @show{(code '(flip-vertical dog))}, then try @show{(code '(flip-horizontal dog))}. What happened? @fitb{}{} +
+@fitb{}{@ifsoln{`flip-vertical` flips the dog upside down. `flip-horizontal` flips the dog to face right instead of left.}}
+
+@n With your partner, predict which expressions are equivalent to `dog` and place a checkmark in front of them.
+
+[cols="1,15,15", grid="none", frame="none", stripes="none"]
+|===
+|
+| @fitb{1em}{} @show{(code '(flip-vertical (flip-horizontal dog)))}
+| @fitb{1em}{} @show{(code '(flip-horizontal (flip-vertical dog)))}
+
+|
+| @fitb{1em}{@ifsoln{&#x2705;}} @show{(code '(flip-vertical (flip-vertical dog)))}
+| @fitb{1em}{@ifsoln{&#x2705;}} @show{(code '(flip-horizontal (flip-horizontal dog)))}
+|===
+
+@n Test each line of code in the starter file and circle the ones that are equivalent to `dog`.
+
+@n What did you discover about which flips produce an identical image? @fitb{}{@ifsoln{Two flips of the same type}} +
+@fitb{}{@ifsoln{bring the dog back to where it started, because the second flip undoes the first.}}
+
+@n Does a _single_ flip ever produce an image identical to `dog`? @fitb{}{@ifsoln{No. One flip always changes the dog. It takes a second flip to undo it.}}
+
+== Undo It!
+
+@n Each expression below starts by changing the `dog`. Fill in the blank with a number that will *undo* the change, then test your code.
+
+[.FillVerticalSpace, cols="^.^2a,^.^3a", options="header", stripes="none"]
+|===
+| What changed?
+| Undo it!
+
+| Rotated by 90 degrees
+| @show{(code '(rotate (?ANS -90) (rotate 90 dog)))}
+
+| Rotated by -45 degrees
+| @show{(code '(rotate (?ANS 45) (rotate -45 dog)))}
+
+| Scaled by 2
+| @show{(code '(scale (?ANS 1/2) (scale 2 dog)))}
+|===
+
+@teacher{Any rotation that brings the total to a multiple of 360 will also work. For example, rotating by 270 undoes a rotation of 90.}
+
+@n What do you notice about the pairs of numbers that undo each other when we `rotate`? @fitb{}{@ifsoln{They're opposites. They add up to 0.}}
+
+@n Rotating by 0 does nothing. Rotating by -90 undoes something. What's the difference between _doing nothing_ and _undoing something_? +
+@fitb{}{@ifsoln{Doing nothing never changes the image in the first place. Undoing puts the image back}} +
+@fitb{}{@ifsoln{after something else has changed it.}}

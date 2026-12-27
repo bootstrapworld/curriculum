@@ -3,6 +3,7 @@
 ++++
 <style>
 #content td {padding: 0em 0px !important}
+#preamble_disabled { flex-grow: 0 !important; }
 #content th { text-align: center !important; }
 #content { --blank-height: calc(0.5em + 1em); }
 div#body.workbookpage .autonum {
@@ -72,31 +73,3 @@ Use the @starter-file{identity} to respond to the questions below.
 @n Write an expression using `rotate` and `cat` that will produce an image identical to `cat`. @fitb{}{@ifsoln{@show{(code '(rotate 360 cat))}}}
 
 @teacher{There are multiple correct solutions.}
-
-== Flip
-
-@n In the Interactions Area (right), try out @show{(code '(flip-vertical dog))}, then try @show{(code '(flip-horizontal dog))}. What happened? @fitb{}{} +
-@fitb{}{@ifsoln{`flip-vertical` flips the dog upside down. `flip-horizontal` flips the dog to face right instead of left.}} 
-
-@n With your partner, predict which expressions are equivalent to `dog` and place a checkmark in front of them.
-[.table3, cols="1,15,15", grid="none", frame="none", stripes="none"]
-|===
-|
-| @fitb{1em}{} @show{(code '(flip-vertical (flip-horizontal dog)))}
-| @fitb{1em}{} @show{(code '(flip-horizontal (flip-vertical dog)))}
-
-|
-| @fitb{1em}{@ifsoln{&#x2705;}} @show{(code '(flip-vertical (flip-vertical dog)))}
-| @fitb{1em}{@ifsoln{&#x2705;}}  @show{(code '(flip-horizontal (flip-horizontal dog)))}
-|===
-
-@n Test each line of code in the starter-file and circle the ones that are equivalent to `dog`.
-
-@n What did you discover about which flips produce an identical image? @fitb{}{@ifsoln{A pair of either flip type will complete the flip}} +
-@fitb{}{@ifsoln{so that the dog goes all the way around back to where it started.}} 
-
-@n Write an expression using one or more "flip functions" and `cat` that will produce an image identical to `cat`. +
-@fitb{}{@ifsoln{@show{(code '(flip-horizontal (flip-horizontal cat)))}}}
-
-@teacher{There are multiple correct solutions.}
-

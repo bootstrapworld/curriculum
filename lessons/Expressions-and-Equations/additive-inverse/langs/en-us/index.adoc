@@ -1,6 +1,6 @@
 = The Additive Inverse Property
 
-@description{Students explore inverted images as a springboard for thinking about the inverse relationship between addition and subtraction.}
+@description{Students explore flipped and inverted images as a springboard for thinking about the inverse relationship between addition and subtraction.}
 
 @lesson-prereqs{associative-property}
 
@@ -34,6 +34,68 @@
 - Embrace an open mind and expect the same of your students, and be attentive to their emotional response as the lesson progresses. If students are getting anxious, they will not be able to concentrate and focus on the content.
 - There is no expectation that students will master operations with integers. Rather, the lesson is designed to get students thinking about how every number has an additive inverse.
 |===
+
+== Programming Exploration: Do It, Then Undo It
+
+=== Overview
+Students flip, rotate and scale images to see that some transformations can be _undone_ by another transformation.
+
+=== Launch
+@slidebreak{Launch}
+
+In @lesson-link{identity-property}, we looked for code that _does nothing_. Today we'll look for code that _undoes_ something!
+
+@QandA{
+@Q{What image will we get if we take an image of a dog, flip it vertically, and then flip it vertically _again?_}
+@A{The same image we started with!}
+
+@Q{Is flipping an image a "do-nothing" transformation, like scaling by 1? Why or why not?}
+@A{No. A single flip _does_ change the image. We only get back to where we started because the second flip _undoes_ the first.}
+
+@Q{What other changes could you make to an image, and then undo?}
+@A{Sample responses:
+  * slide it some distance, then slide it back
+  * rotate it clockwise, then rotate it the same amount counter-clockwise
+  * make it twice as big, then make it half as big
+}
+}
+
+=== Investigate
+@slidebreak{Investigate-DN}
+
+@lesson-instruction{
+- Open the @starter-file{additive-inverse} and click "Run".
+- Turn to @printable-exercise{undo-it.adoc} and complete it with your partner.
+- Be sure to make predictions about the code before testing it out!
+}
+
+@slidebreak{Investigate}
+
+@QandA{
+@Q{Were you able to produce identical images using `flip-vertical` or `flip-horizontal`?}
+@A{If we use `flip-vertical` it ends up upside down, but if we `flip-vertical` a second time it puts it back where it started.}
+@A{Applying `flip-horizontal` twice also puts the image back where it started.}
+@A{We can apply either of the transformations an even number of times because
+  * each pair of `flip-vertical` undo each other
+  * each pair of `flip-horizontal` undo each other
+}
+
+@Q{How did you decide which number would undo a rotation?}
+@A{We rotated by the same amount in the opposite direction. The two numbers add up to 0!}
+}
+
+@lesson-point{An identity does nothing. An inverse undoes something!}
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+@QandA{
+@Q{Why does flipping twice give us the same result as doing nothing at all?}
+@A{The second flip is the inverse of the first, so they cancel each other out.}
+
+@Q{Can you think of a change to an image that _can't_ be undone?}
+@A{Answers will vary. For example, scaling an image by 0 makes it disappear, and there's nothing we can scale by to get it back!}
+}
 
 == Programming Exploration: Blending Images
 

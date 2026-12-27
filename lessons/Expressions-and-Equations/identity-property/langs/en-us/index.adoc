@@ -42,15 +42,15 @@ Students explore @proglang expression that transform an image to produce an imag
 @slidebreak{Launch}
 
 @QandA{
-@Q{What image will we get if we take this image of a dog, flip it vertically, and then flip it vertically _again?_}
+@Q{What image will we get if we take this image of a dog, and rotate it 360 degrees?}
 @A{The same image!}
 @Q{Can you think of any other transformations that will take this image of a dog, and turn it into the *exact same image*?}
-@A{Solicit student responses and record them on the board. If students do not volunteer answers, consider sharing one or two of the following possible response (but don't give them all away!):
-  * flip it horizontally twice
-  * rotate it 360 degrees clockwise
-  * rotate it 360 counter-clockwise
+@A{Solicit student responses and record them on the board. (If a student suggests a _pair_ of transformations that undo each other, like flipping twice, let them know that we will explore those in @lesson-link{additive-inverse}!) If students do not volunteer answers, consider sharing one or two of the following possible response (but don't give them all away!):
+  * rotate it 360 degrees in the other direction
+  * rotate it 720 degrees
   * scale it by 1
-  * slide it some distance and then return it to its original position
+  * slide it 0 pixels
+  * overlay a transparent image on top of it
   }
 }
 
@@ -82,14 +82,6 @@ What did you discover?
 
 @Q{For what values did `rotate` produce identical images of the dog?}
 @A{Rotating by 360, -360, or any other multiple of 360}
-
-@Q{Were you able to produce identical images using `flip-vertical` or `flip-horizontal`?}
-@A{If we use `flip-vertical` it ends up upside down, but if we `flip-vertical` a second time it puts it back where it started.}
-@A{Applying `flip-horizontal` twice also puts the image back where it started.}
-@A{We can apply either of the transformations an even number of times because
-  * each pair of `flip-vertical` undo each other
-  * each pair of `flip-horizontal` undo each other
-}
 }
 
 @slidebreak{Investigate}
@@ -136,9 +128,9 @@ What did you discover?
 @Q{Why might it be useful to know which transformations "do nothing"?}
 @A{Answers will vary.}
 @A{If we know that scaling by 1 doesn't change the image's size, we also know that scaling by more than 1 will make it bigger and less than 1 will make it smaller.}
-@A{If we know that flipping a shape twice will get us back to where we started, we 
-  * probably won't bother to flip it twice
-  * can simplify the code if we see it flipping an image twice
+@A{If we know that rotating by 360 degrees gets us back to where we started, we
+  * probably won't bother to rotate by 360
+  * can simplify the code if we see it rotating an image by 360
 }
 
 @Q{Why might it be useful to be able to expand an expression without changing it?}
