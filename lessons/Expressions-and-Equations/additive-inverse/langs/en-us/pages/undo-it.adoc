@@ -2,10 +2,8 @@
 
 ++++
 <style>
-#content td {padding: 0em 0px !important}
 #preamble_disabled { flex-grow: 0 !important; }
 td .studentAnswerShort, td .studentAnswerMedium { min-width: 5em !important; width: 5em !important; }
-#content { --blank-height: calc(0.5em + 1em); }
 </style>
 ++++
 
@@ -14,7 +12,9 @@ td .studentAnswerShort, td .studentAnswerMedium { min-width: 5em !important; wid
 == Flip
 
 @n In the Interactions Area (right), try out @show{(code '(flip-vertical dog))}, then try @show{(code '(flip-horizontal dog))}. What happened? @fitb{}{} +
-@fitb{}{@ifsoln{`flip-vertical` flips the dog upside down. `flip-horizontal` flips the dog to face right instead of left.}}
+@blanklines{2}{
+@ifsoln{`flip-vertical` flips the dog upside down. `flip-horizontal` flips the dog to face right instead of left.}
+}
 
 @n With your partner, predict which expressions are equivalent to `dog` and place a checkmark in front of them.
 
@@ -32,7 +32,9 @@ td .studentAnswerShort, td .studentAnswerMedium { min-width: 5em !important; wid
 @n Test each line of code in the starter file and circle the ones that are equivalent to `dog`.
 
 @n What did you discover about which flips produce an identical image? @fitb{}{@ifsoln{Two flips of the same type}} +
-@fitb{}{@ifsoln{bring the dog back to where it started, because the second flip undoes the first.}}
+@blanklines{2}{
+@ifsoln{bring the dog back to where it started, because the second flip undoes the first.}
+}
 
 @n Does a _single_ flip ever produce an image identical to `dog`? @fitb{}{@ifsoln{No. One flip always changes the dog. It takes a second flip to undo it.}}
 
@@ -57,8 +59,10 @@ td .studentAnswerShort, td .studentAnswerMedium { min-width: 5em !important; wid
 
 @teacher{Any rotation that brings the total to a multiple of 360 will also work. For example, rotating by 270 undoes a rotation of 90.}
 
-@n What do you notice about the pairs of numbers that undo each other when we `rotate`? @fitb{}{@ifsoln{They're opposites. They add up to 0.}}
+@n What do you notice about the pairs of numbers that undo each other when we `rotate`? @fitb{}{@ifsoln{They're opposites. They add up to 0.}} +
+@fitb{}{}
 
 @n Rotating by 0 does nothing. Rotating by -90 undoes something. What's the difference between _doing nothing_ and _undoing something_? +
-@fitb{}{@ifsoln{Doing nothing never changes the image in the first place. Undoing puts the image back}} +
-@fitb{}{@ifsoln{after something else has changed it.}}
+@blanklines{3}{
+@ifsoln{Doing nothing never changes the image in the first place. Undoing puts the image back after something else has changed it.}
+}
