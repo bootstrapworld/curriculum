@@ -17,7 +17,8 @@ td.tableblock code { line-height: 1.2 !important; }
 @n Type `butterfly` into the Interactions Area, then try @show{(code '(scale 2 (scale 2 butterfly)))}. What happened to the butterfly? +
 @fitb{}{@ifsoln{It got twice as big, and then _that_ butterfly got twice as big.}}
 
-@n What _single_ scale factor would make a butterfly that is exactly the same size? @fitb{5em}{@ifsoln{4}} Test it out!
+@n Evaluate @show{(code '(scale 4 butterfly))}. What happened to the butterfly? Why? @fitb{}{@ifsoln{It returned a butterfly the same size}} +
+@fitb{}{@ifsoln{as the one we got from @show{(code '(scale 2 (scale 2 butterfly)))} because when we doubled the doubled butterfly it was 4x as big as the original.}}
 
 @n Complete the table. For each row, *predict* the single scale factor before you test it.
 
@@ -29,11 +30,11 @@ td.tableblock code { line-height: 1.2 !important; }
 
 | 0
 | `butterfly`
-| @show{(code '(scale (?ANS 1) butterfly))}
+| @show{(code '(scale 1 butterfly))}
 
 | 1
 | @show{(code '(scale 2 butterfly))}
-| @show{(code '(scale (?ANS 2) butterfly))}
+| @show{(code '(scale 2 butterfly))}
 
 | 2
 | @show{(code '(scale 2 (scale 2 butterfly)))}
@@ -44,7 +45,7 @@ td.tableblock code { line-height: 1.2 !important; }
 | @show{(code '(scale (?ANS 8) butterfly))}
 
 | 4
-| @showsoln{(code '(scale 2 (scale 2 (scale 2 (scale 2 butterfly)))))}
+| @show{(code '(scale 2 (scale 2 (scale 2 (scale 2 butterfly)))))}
 | @show{(code '(scale (?ANS 16) butterfly))}
 |===
 
@@ -63,11 +64,11 @@ td.tableblock code { line-height: 1.2 !important; }
 | Scaling just once
 
 | 0
-| @ifsoln{`butterfly`}
+| `butterfly`
 | @show{(code '(scale (?ANS 1) butterfly))}
 
 | 1
-| @showsoln{(code '(scale 3 butterfly))}
+| @show{(code '(scale 3 butterfly))}
 | @show{(code '(scale (?ANS 3) butterfly))}
 
 | 2
@@ -75,7 +76,7 @@ td.tableblock code { line-height: 1.2 !important; }
 | @show{(code '(scale (?ANS 9) butterfly))}
 
 | 3
-| @showsoln{(code '(scale 3 (scale 3 (scale 3 butterfly))))}
+| @show{(code '(scale 3 (scale 3 (scale 3 butterfly))))}
 | @show{(code '(scale (?ANS 27) butterfly))}
 |===
 

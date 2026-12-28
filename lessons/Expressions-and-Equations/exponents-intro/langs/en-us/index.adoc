@@ -12,7 +12,7 @@
 | Students will be able to...
 @objectives
 @objective{exponents-single-scale-factor}
-@objective{exponents-recursive-multiplication}
+@objective{exponents-repeated-multiplication}
 @objective{exponents-expanded-notation}
 
 | Student-facing Lesson Goals
@@ -27,7 +27,7 @@
 
 | Key Points For The Facilitator
 |
-- This lesson treats exponentiation as _recursive multiplication_: we start with 1 and multiply by the base again and again, with each step building on the result of the step before it.
+- This lesson treats exponentiation as _repeated multiplication_: we start with 1 and multiply by the base again and again, with each step building on the result of the step before it.
 - Starting with 1 may be new, even to students who have worked with exponents before. It gives @math{b^0 = 1} a meaning, instead of making it one more rule to memorize.
 - Give students time to _predict_ before they test. The predictions are where the pattern comes to light!
 - Ensure that students are comfortable evaluating exponents before moving on to @lesson-link{exponents-expressions}, where they'll combine exponents with other operations, variables, and negative values.
@@ -108,7 +108,7 @@ Question 7 asks students to predict _without_ testing. If students try scaling b
 @A{Five times: 2, 4, 8, 16, 32.}
 }
 
-== Exponentiation is Recursive Multiplication
+== Exponentiation is Repeated Multiplication
 @objective{expressions-exponents}
 
 === Overview
@@ -138,7 +138,7 @@ Students see that the structure of repeated scaling is also the structure of rep
   * What does the second circle evaluate to?
 }
 
-@Q{Why does it make sense to replace `butterfly` with 1?}
+@Q{How is the 1 connected to the `butterfly`?}
 @A{The original butterfly is what we get with a scale factor of 1. It's where we start, before we've done any scaling.}
 @A{This is the @vocab{Identity Property} at work: Starting with 1 doesn't change our answer, just like scaling by 1 doesn't change our image.}
 
@@ -168,9 +168,9 @@ Multiplying by the same number again and again is so useful that mathematicians 
 
 @slidebreak{Launch}
 
-@lesson-point{Exponentiation is recursive multiplication: Start with 1, then multiply by the base again and again.}
+@lesson-point{Exponentiation is repeated multiplication: &nbsp; Start with 1, then multiply by the base again and again.}
 
-_Recursive_ means that each step builds on the result of the step before it. To find @math{2^4}, we don't need to start over. We can take the value of @math{2^3}, and multiply by 2 one more time!
+Each step builds on the result of the step before it. To find @math{2^4}, we don't need to start over. We can take the value of @math{2^3}, and multiply by 2 one more time!
 
 @teacher{
 Students who have worked with exponents before may write @math{2^3} as @math{2 \times 2 \times 2}, without the 1. They're right! Multiplying by 1 doesn't change the value, so the two expressions are equivalent. Starting with 1 is helpful because:
@@ -188,7 +188,7 @@ Students who have worked with exponents before may write @math{2^3} as @math{2 \
 @right{@image{images/square.png, 100}}
 
 @Q{What does it mean to _square_ a number? Why do you think we use that word?}
-@A{We start with 1, and multiply by that number two times.}
+@A{It means to multiply a number times itself.}
 @A{It's also how we compute the area of a square with that side length! The square on the right has a side length of 2, and an area of @math{2^2 = 4}.}
 }
 
@@ -201,7 +201,7 @@ Students who have worked with exponents before may write @math{2^3} as @math{2 \
 @right{@image{images/cube.png, 150}}
 
 @Q{What does it mean to _cube_ a number? Why do you think we use that word?}
-@A{We start with 1, and multiply by that number three times.}
+@A{It means to multiply a number times itself and then times itself again - the product of three of a number.}
 @A{It's also how we compute the volume of a cube with that side length! The cube on the right has a side length of 2, and a volume of @math{2^3 = 8}.}
 }
 
@@ -243,7 +243,10 @@ Students who have worked with exponents before may write @math{2^3} as @math{2 \
 }
 
 @teacher{
-If students look this up, they may read that @math{0^0} is "undefined" or "indeterminate". Mathematicians choose a definition to suit the work they're doing. In algebra and in most programming languages @math{0^0 = 1}, which fits the "start with 1" pattern. In calculus, it's often left undefined.
+If students look this up, they may read that @math{0^0} is "undefined" or "indeterminate". Mathematicians choose a definition to suit the work they're doing. 
+
+- In algebra and in most programming languages @math{0^0 = 1}, which fits the "start with 1" pattern. 
+- In calculus, @math{0^0} is often left undefined because the value of @math{f(x,y)=x^y} as both @math{x} and @math{y} approach @math{0} can lead to different results based on the limiting process and no value for @math{0^0} will make the function @math{f(x,y)=x^y} continuous.
 }
 
 @slidebreak{Investigate}
@@ -328,12 +331,19 @@ Here is Jayla's thinking, one transformation at a time. Each expression is equiv
 @A{@show{(code '(scale (expt 2 4) butterfly))} and @show{(code '(scale (expt 4 2) butterfly))} should produce identical images. Scaling by 2 four times is the same as scaling by 4 two times.}
 }
 
-@lesson-point{We can use the Definition of Exponents to transform an expression, just like we use the Properties.}
-
 @teacher{
 - In the last step, writing @math{4 \times 4} as @math{4^2} uses the Identity Property, too: @math{4^2} means @math{1 \times 4 \times 4}. Once students are comfortable with starting at 1, it's fine to take both steps at once.
 - There's no need to teach "exponent rules" here. Students who can move between exponents and repeated multiplication can work out those rules for themselves!
 }
+
+@QandA{
+@Q{Why doesn't Jayla's discovery also tell us that @math{2^3} will be equivalent to @math{3^2}?}
+@A{@math{2} and @math{4} are a special case with common factors.}
+@A{@math{2} and @math{3} don't share any factors, so @math{2 \times 2 \times 2 = 8} has nothing to do with @math{3 \times 3 = 2}}
+}
+
+@lesson-point{We can use the Definition of Exponents to transform an expression, just like we use the Properties.}
+
 
 === Investigate
 @slidebreak{Investigate}
@@ -352,7 +362,7 @@ Here is Jayla's thinking, one transformation at a time. Each expression is equiv
 |===
 
 @QandA{
-@Q{Angela says the Circles of Evaluation above are equivalent because of the @vocab{Commutative Property}. Do you agree with Angela?}
+@Q{Angela says the expressions above are equivalent because of the @vocab{Commutative Property}. Do you agree with Angela?}
 @A{Angela is incorrect. The first expression evaluates to 25, while the second expression evaluates to 32. We cannot switch the order of the exponent and the base, as we could when adding or multiplying values.}
 @A{Scaling a butterfly by 5 two times is not the same as scaling it by 2 five times!}
 }
