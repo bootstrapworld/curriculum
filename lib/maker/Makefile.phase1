@@ -139,9 +139,28 @@ distribution/$(NATLANG)/lib/bilingual-glossary.adoc: lib/glossary-terms.json | i
 ###############################################################################
 # formerly bootstraplesson.js, now split into graph-pages.js (graph/standards/
 # printing) and page-render.js (mathjax/codemirror/tables/blanklines)
+# With `make CURRICULUM_EXPAND_SECTIONS=1`, this is appended to graph-pages.js so that every
+# collapsible lesson section starts expanded (as if the user had shift-clicked a header).
+# The typeof guard is because check-graph.sh loads graph-pages.js under node.
+ifdef CURRICULUM_EXPAND_SECTIONS
+define EXPAND_SECTIONS_JS
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll(".LessonPlan h2, .TeacherResources .sect1 h2").forEach(h => {
+      h.classList.add("active");
+      if (h.nextElementSibling) h.nextElementSibling.style.maxHeight = "100%";
+    });
+  });
+}
+endef
+export EXPAND_SECTIONS_JS
+endif
 bootstraplessonjs: distribution/$(NATLANG)/lib/graph-pages.js distribution/$(NATLANG)/lib/page-render.js
 distribution/$(NATLANG)/lib/graph-pages.js: lib/graph-pages.js
 	@cat $< | $(SED) -e 's/^const proglangs.*/const proglangs = "$(ALL_PROGLANGS)".split(new RegExp(" \\+"));/' > $@
+ifdef CURRICULUM_EXPAND_SECTIONS
+	@printf '%s\n' "$$EXPAND_SECTIONS_JS" >> $@
+endif
 distribution/$(NATLANG)/lib/page-render.js: lib/page-render.js
 	@cat $< > $@
 ###############################################################################
