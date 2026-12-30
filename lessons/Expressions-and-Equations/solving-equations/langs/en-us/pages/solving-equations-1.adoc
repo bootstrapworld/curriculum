@@ -19,7 +19,7 @@ div#body .big { font-size: 2em !important; }
   grid-template-columns:repeat(4, max-content);
   gap:                  3em 0.75em; /* Row gap, Column gap */
   justify-content:      center;
-  align-items:          center;
+  align-items:          top;
   counter-reset:        eq-counter; /* Initialize the counter */
 }
 
@@ -40,6 +40,12 @@ div#body .big { font-size: 2em !important; }
 #content .equation-grid p *:nth-child(4n + 3) { text-align: left;   }
 
 #content .tableblock { margin-bottom: 0 !important; }
+
+/* add a dotted border around specialized directions */
+.myCustomClass { 
+  border: dotted 1px black; 
+  p {margin-left: .25em !important; }
+}
 </style>
 ++++
 
@@ -73,9 +79,17 @@ Property of Equality
 | @n
 |
 [.equation-grid]
+--
 @math{-15 + n}      @math{=} @math{-9}      @span{.stepNum}{Original Equation}
 @math{15 + -15 + n} @math{=} @math{15 + -9} @span{.stepNum}{}
 @math{n}            @math{=} @math{6}      @span{.stepNum}{Solution}
+--
+
+[.myCustomClass]
+&nbsp;__Check:__ &nbsp; __@math{-15 +}__ @math{\class{showWork}{6}} @math{=} &nbsp; __@math{-9}__ +
+@hspace{5em} &nbsp;&nbsp; __@math{-9}__ @math{=} __@math{-9}__ ✓
+
+
 |
 @hspace{1em}We want to @fitb{15em}{cancel out the -15} on the @fitbruby{}{}{left / right} +
 @hspace{1em}so we need to @fitb{11em}{add 15 } on @fitbruby{}{}{the L / the R / both sides} +
