@@ -1,0 +1,41 @@
+= Expressions with Exponents
+
+== Exponents and Other Operations
+
+An exponent only applies to its base: the first input inside the `expt` Circle.
+
+In multi-step exponent expressions with no grouping symbols, we evaluate the exponent before the other operations. The two expressions below are *not* equivalent because the parentheses influence the order in which we evaluate.
+
+[.embedded, cols="^.^5,^.^5", grid="none", stripes="none" frame="none"]
+|===
+| @math{7 \times 5^2}
+| @math{(7 \times 5)^2}
+
+| @show{(coe '(* 7 (expt 5 2)))}
+| @show{(coe '(expt (* 7 5) 2))}
+|===
+
+== Exponents and Variables
+
+The same rule applies when the base is a variable. In @math{4m^2} only the @math{m} is squared, but in @math{(4m)^2} we square the whole product.
+
+[.embedded, cols="^.^5,^.^5", grid="none", stripes="none" frame="none"]
+|===
+| @math{4m^2}
+| @math{(4m)^2}
+
+| @show{(coe '(* 4 (expt m 2)))}
+| @show{(coe '(expt (* 4 m) 2))}
+|===
+
+== Exponents and Negatives
+
+Circles of Evaluation can help us to visualize expressions with exponents and negatives and then determine if their value is positive or negative. Below, the Circles of Evaluation can help us visualize why @math{-(3^2)} has a negative value, while @math{(-3)^2} has a positive value.
+
+[.embedded, cols="^.^1,^.^1", grid="none", stripes="none", frame="none"]
+|===
+| @math{-(3^2)}
+| @math{(-3)^2}
+| @show{(coe  '(negate (expt 3 2)))}
+| @show{(coe  '(expt (negate 3) 2))}
+|===

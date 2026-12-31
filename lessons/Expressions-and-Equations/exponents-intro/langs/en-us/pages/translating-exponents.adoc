@@ -1,0 +1,57 @@
+= Translating Exponentiation Expressions
+++++
+<style>
+  table { grid-template-rows: 1fr 3fr !important; height: 1.8in !important; }
+  .circleevalsexp .value,
+  .circleevalsexp .studentBlockAnswerFilled { margin: 5px 6px; line-height: 1; }
+</style>
+++++
+
+*"Two to the fourth power"*
+
+[.FillVerticalSpace,cols="^.^4a,^.^4a",stripes="none"]
+|===
+| _@math{2^4}_
+| _@math{1 \times 2 \times 2 \times 2 \times 2}_
+| @show{(coe '(expt 2 4))}
+| @show{(coe '(* (* (* (* 1 2) 2) 2) 2))}
+|===
+
+
+*Following the example above...*
+
+- On the left, translate the verbal expression into a _numeric_ expression, and a Circle of Evaluation.
+- On the right, write the equivalent expanded numeric expression (starting with 1!) and the corresponding Circle of Evaluation.
+
+@vspace{1ex}
+
+@n *"Ten squared"*
+
+[.FillVerticalSpace,cols="^.^4a,^.^4a",stripes="none"]
+|===
+| @ifsoln{@math{10^2}}
+| @ifsoln{@math{1 \times 10 \times 10}}
+| @showsoln{(coe '(expt 10 2))}
+| @showsoln{(coe '(* (* 1 10) 10))}
+|===
+
+@n *"Six cubed"*
+
+[.FillVerticalSpace,cols="^.^4a,^.^4a",stripes="none"]
+|===
+| @ifsoln{@math{6^3}}
+| @ifsoln{@math{1 \times 6 \times 6 \times 6}}
+| @showsoln{(coe '(expt 6 3))}
+| @showsoln{(coe '(* (* (* 1 6) 6) 6))}
+|===
+
+
+@n *"The square of 1/2"*
+
+[.FillVerticalSpace,cols="^.^4a,^.^4a",stripes="none"]
+|===
+| @ifsoln{@math{(\frac{1}{2})^2}}
+| @ifsoln{@math{1 \times \frac{1}{2} \times \frac{1}{2}}}
+| @showsoln{(coe '(expt 1/2 2))}
+| @showsoln{(coe '(* (* 1 1/2) 1/2))}
+|===
