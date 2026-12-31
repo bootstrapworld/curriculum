@@ -1,0 +1,268 @@
+= Linearizing Logarithmic Data
+
+@description{Students investigate logarithmic relationships in data about countries of the world, using an inquiry-based model involving hypothesizing, experimental and computational modeling, and sense-making.}
+
+@lesson-prereqs{logarithmic3-changing-scale}
+
+@keywords{logarithm, base}
+
+@add-to-lang{log-base, build-column}
+
+[@lesson-intro-table]
+|===
+| Lesson Goals
+| Students will be able to...
+@objectives
+
+| Student-facing Lesson Goals
+|
+- Let's use Pyret to compute logarithmic models for our data.
+
+| Materials
+|[.materials-links]
+@material-links
+
+| Supplemental Materials
+|[.materials-links]
+@opt-material-links
+
+| Preparation
+| 
+@preparation{
+- The exploration in the optional Motown section of this lesson hinges on the same custom-built interactive Desmos activity we introduced in @lesson-link{logarithmic1-exploring-wealth-health}.
+ * Set the pacing so that students are paced to slides 9 and 10, which correspond to the lesson section they'll be working on.
+ * Decide how you will share the link or code with students and, if you are using our Google Slides, add the appropriate link to the slide deck.
+ * If you don't already have a code, or you want to share a new one, you will first want to:
+ *** Open @starter-file{modeling-log-desmos}.
+ *** Make a link or code to share with your students.
+- _If you're a first-time Desmos user, fear not!_ @dist-link{pages/desmos-instructions-modeling.adoc, _Here's what you need to do._}
+}
+|===
+
+== Fitting by Transforming Data
+@objective{model-fit-function}
+@objective{linearize-inverse}
+
+=== Overview
+Having discovered that changing the scale of a graph allows us to _see_ logarithmic growth as linear, but still doesn't allow us to _treat_ it as linear, students learn to *transform the data* by applying a function to each row and building a new column that can be fit with a linear model.
+
+Note: This also opens the door for teaching inverse functions!
+
+=== Launch
+@slidebreak{Launch}
+
+We've seen that changing the scale on the x-axis from linear to logarithmic cancels out the logarithmic behavior by _shrinking the x-axis_ to have intervals that grow exponentially and squishing the points so we *perceive* them as linear.
+
+@slidebreak{Launch}
+
+Instead of plotting `pc-gdp` on a _logarithmic_ x-axis, we could *transform the x-coordinates themselves* and plot `log(pc-gdp)` on a _linear_ x-axis.  This would allow us to be able to use linear regression to obtain an optimal linear model!
+
+@slidebreak{Launch-DN}
+
+@lesson-instruction{
+- Open the @starter-file{modeling-countries}, and turn to @printable-exercise{logarithmic-models.adoc}.
+- Complete the first part ("Transforming: From Logarithmic Plots to Linear Ones"), then pause for class discussion.
+}
+
+
+@slidebreak{Launch}
+@QandA{
+@Q{What kind of data does the function `g` consume?}
+@A{A Row}
+
+@Q{Given a Row, what does `g` do to its input?}
+@A{It extracts the `pc-gdp`, and produces the log of the value}
+
+@Q{What does `countries-transformed = build-column(countries-table, "log(pc-gdp)", g)` do?}
+@A{It defines a new table called `countries-transformed`, which is the same as the original table but with a new column called `log(pc-gdp)` added on the right. This column is built using the function `g`, and contains the log of each country's `pc-gdp`}
+
+@Q{Compare the slope and y-intercept of the optimal linear model you made from `lr-plot` to the slope and y-intercept you estimated for `logarithmic2` on @printable-exercise{logarithmic3-changing-scale/pages/fitting-logarithmic-models.adoc}}.
+@A{They are both very similar!}
+}
+
+@slidebreak{Launch}
+@lesson-point{
+The @vocab{slope} in the transformed, linear model is the same as the @vocab{log coefficient} in the __un__-transformed logarithmic model.
+}
+
+@lesson-point{
+The @vocab{vertical shift} in the transformed, linear model is the same as the @vocab{vertical shift} in the __un__-transformed logarithmic model
+}
+
+@slidebreak{Launch}
+
+We transformed the data in three steps:
+
+1. Defined the transformation function @math{g} to produce the log of the `pc-gdp` column.
+2. Built a new column `log(pc-gdp)` by applying @math{g(r)} to transform each of our original x-values.
+3. Used the new column as the @vocab{explanatory variable} on the x-axis for our scatter plot.
+
+@teacher{Address any student questions about `build-column`, the Pyret function they've just discovered. Make sure that students have recorded the slope and vertical shift for their regression line. Then, emphasize the following key ideas.}
+
+@slidebreak{LaunchR}
+
+@right{@image{images/lr-plot-transformed.png, 350}}Transforming the `pc-gdp` column with a log function produces a scatter plot showing a linear pattern in the data!
+
+Pyret's `lr-plot` tool computes the optimal (best possible) linear model for our transformed data:
+
+@indented{@math{y = 11.9012x + ~24.2636}}
+
+Our @math{S} has dropped to 4.48, showing a much better correlation than before.
+
+@clear
+
+
+=== Investigate
+@slidebreak{Investigate}
+
+- At each point in our optimized @vocab{linear model}, @math{y} is the _predicted median lifespan_, and @math{x} is the _log of per-capita gdp in dollars_.
+- We want @math{x} to represent the *original, untransformed* value, simply using _per-capita gdp in thousands_ as-is...
+
+@slidebreak{Investigate}
+
+@lesson-instruction{
+- Now let's find our optimized @vocab{logarithmic model}.
+- Complete the second part ("Inverting: From Linear Models to Logarithmic Ones") of @printable-exercise{logarithmic-models.adoc}.
+}
+
+
+@slidebreak{InvestigateR}
+
+@right{@image{images/logarithmic-model.png, 350}}The model settings used in the transformed, linear model are the same ones used in the logarithmic, __un__-transformed model, but one of them changes its meaning:
+
+@center{@math{linear(x) = 11.9012x + 24.2636}}
+@center{@math{logarithmic3(x) = 11.9012 \log_{10}(x) + 24.2636}}
+
+The resulting logarithmic model can be fit to our original scatter plot, showing a much better fit than our 2-point-derived estimates.
+
+- How do you interpret this model?
+
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+@QandA{
+@Q{Why is the @vocab{S-value} for our logarithmic model the same as the @vocab{S-value} for our linear model after transforming?}
+@Q{Why were our model settings for linear and logarithmic models the same, even though they were for different terms?}
+@Q{Why do you think the relationship between wealth and median lifespan is logarithmic?}
+@Q{Suppose all the tech companies in the Bay Area (Google, Apple, Facebook, etc.) decided to secede and form their own country with a `pc-gdp` far, far beyond the range of the rest of the data. Would it be appropriate to use our model to predict the `median-lifespan` for their employees? Why or why not?}
+}
+
+@slidebreak{Synthesize}
+
+@QandA{
+@Q{Is it possible for someone to live to their 6000th birthday?}
+@Q{According to our model, is there a `pc-gdp` that would allow someone to live to 6000 years old?}
+@A{YES! It's logarithmic so we're talking an unimaginable `pc-gdp`, but a logarithm will keep rising forever.}
+@Q{If so, should we throw away the model?}
+@A{NO! When building a model from data, a Data Scientist's job is to find the model that _best fits the data_. In this case, the best-fit model happens to be logarithmic -- even if it's biologically impossible!}
+}
+
+@opt-section
+== Modeling Motown Hits
+
+=== Overview
+Students have opportunity to apply what they've learned about building logarithmic models to build models for a new dataset about Motown Record's 50 longest-running hits.
+
+=== Launch
+@slidebreak{Launch}
+
+@QandA{
+@Q{What do you think of when you hear the word Motown?}
+@A{Answers will vary, and students might not have any context, but some ideas might include:
+  * Music, Soul Music, Detroit, the Jackson 5, Marvin Gaye, Dancing in the Street...
+  }
+} 
+
+@teacher{
+Depending on how familiar your class seems to be with Motown Music, you might want to offer some context by @link{https://youtube.com/playlist?list=PLvbHNYy-1JCCh8Qcm9Xf03YfijaCYELBI&si=Wijdyj-hYeBnnwh5, playing them some of Motown's most impactful songs} or taking a few minutes to watch a short documentary like @link{https://www.youtube.com/watch?v=-Ya8uFlshMM, Motown Minute #1 - The History of Motown} or @link{https://www.youtube.com/watch?v=nNx7i-H_qFU, 
+How Motown affected American Civil Rights - BBC}
+}
+
+@slidebreak{Launch}
+
+When Berry Gordy, Jr. founded Motown Records in Detroit in 1959, he named it for Motor City (Detroit's Nickname for all the cars that were produced there). Pretty quickly, this Black-owned business grew to be just as important for Detroit's identity as the car industry. As the most successful soul music label, it played a vital role in the racial integration of popular music. 
+
+@slidebreak{Launch}
+
+@lesson-instruction{
+Let's take a look at what we can learn from some data about 50 of Motown Record's longest running hits.
+
+- Open the @starter-file{modeling-motown} and click "Run".
+- Take a few minutes to explore the dataset and complete @printable-exercise{motown-dataset-explore.adoc}.
+}
+
+@slidebreak{Launch}
+
+@QandA{
+@Q{What did you learn about the dataset that was most interesting to you?}
+}
+
+=== Investigate
+@slidebreak{Investigate}
+
+@teacher{
+Pace students to __Slides 9 through 10 of @starter-file{modeling-log-desmos}__.
+}
+
+The songs in this dataset are the 50 that spent the most time on the charts. Let's investigate whether knowing if a song was ranked 10th or 40th for longest running hit might let us approximate how many weeks it spent on the chart.
+
+@lesson-instruction{
+- Complete the first two sections of @printable-exercise{fitting-logarithmic-models-motown.adoc} using @starter-file{modeling-motown}.
+- To complete the last two sections, return to the *Fitting Wealth-v-Health and Exploring Logarithmic Models Desmos file*. You should now have access to *Slide 9: Motown Hits (Exponential Model)* and *Slide 10: Motown Hits (Logarithmic Model)*. 
+- When you're done, turn to @printable-exercise{motown-logarithmic-models.adoc}.
+}
+
+@slidebreak{Investigate}
+@QandA{
+@Q{Of the models you built, which was the best fit for the data?}
+@A{}
+
+@Q{How much better did it fit the data than the next best model?}
+
+@Q{Would you trust predictions made with this model? Why or Why not?}
+}
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+@QandA{
+@Q{Do we know that we found the best possible model or the data?}
+@A{No. We found the best possible linear model and the best possible logarithmic model, but there may be other types of models that would fit better.}
+
+@Q{Why was a logarithmic model the best choice of the model types we tried?}
+@A{The number of weeks decreased a long a curve, rapidly at first and then flattening out.}
+
+@Q{How was the logarithmic model for this dataset different from the logarithmic model you fit to the wealth v. health dataset?}
+@A{This model was logarithmic decay. The other model was logarithmic growth.}
+}
+
+== Additional Exercises
+@slidebreak{Supplemental}
+
+For more practice transforming data and programming with filters: 
+
+- @opt-printable-exercise{transforming-wealth-practice.adoc} is a guided activity that repeats the Data Science and @vocab{Linearization} techniques used here, but with the idea of exploring the relationship of universal healthcare with respect to wealth and median lifespan.
+
+- Rather than log-scaling the `pc-gdp`, students can transform the `median-lifespan` column using an exponential scale. _Note: Since this relationship has a nonzero y-intercept, the graph will need to be translated to properly take the inverse!_
+
+- Students can also return to the dataset from @lesson-link{exponential1-exploring-covid} and log-scale the `positive` column to linearize that dataset and apply linear regression. _Note: Since that relationship has a nonzero y-intercept, the graph will need to be translated down!_ Students can also transform the `days` column using an exponential scale.
+
+@teacher{
+We are working on collecting more datasets that can be modeled with logarithmic functions so that we can offer students more practice with using linear regression to build logarithmic models.
+}
+
+@vspace{1em}
+
+@ifnotslide{
+@strategy{Optional Activity: Guess the Model!}{
+
+1. Divide students into small groups (2-4), and have each team come up with a logarithmic, real-world scenario, then have them write down a logarithmic function that fits this scenario on a sticky note. Make sure no one else can see the function!
+2. On the board or some flip-chart paper, have each team draw a _scatter plot_ for which their logarithmic function is best fit. They should only draw the point cloud -- _not the function itself!_ Finally, students title their scatter plot to describe their real-world scenario (e.g. "Age of a Person from Birth to 16 vs. Number of Cells in their Body").
+3. Have teams rotate, so that each team is in front of another team's scatter plot. Have them figure out the original function, write their best guess on a sticky note, and stick it next to the plot.
+4. Have teams return to their original scatter plot, and look at the model their colleagues guessed. How close were they? What strategies did the class use to figure out the model?
+
+- The model settings can be constrained to make the activity easier or harder. For example, limiting these model settings to whole numbers, positive numbers, etc.
+- To extend the activity, have the teams continue rotating so that each group adds their sticky note for the best-guess model. Then do a gallery walk so that students can reflect: were the models all pretty close? All over the place? Were the guesses for one model setting grouped more tightly than the guesses for another?
+}
+}

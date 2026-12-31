@@ -1,0 +1,88 @@
+= Quadratic Models for Covid in Massachusetts
+
+++++
+<style>
+#content .autonum { padding-top: 0.8em !important; }
+  
+/* Absolutely-positioned content takes up no space, so give each cell an explicit
+   height (260px-wide image is ~252px tall) to push the rest of the page below the table */
+#content .FillVerticalSpace td { position: relative; height: 2.4in; }
+
+/* Position mathjax and scatterplot image in table cells at the top */
+#content  td p { position: absolute; top: 0.2in; left: 0.2in; background: rgba(255,255,255,0.55); }
+#content  td .mathunicode { min-width: 25px !important; font-weight: bold !important; }
+</style>
+++++
+
+== Fitting the Model Visually @math{f(x) = a(x-h)^2 + k}
+
+@link-instructions{
+For this section, you'll need to have *Slide 1: Quadratic Model for MA* of *Modeling Covid Spread - MA(Desmos)* open on your computer.
+}
+
+@n Try changing the values of @math{a}, @math{h} and @math{k} to find three promising quadratic models, graphing each one and labeling your values on the grids below.
+
+[.FillVerticalSpace, cols="1,1,1", frame="none"]
+|===
+| @image{../images/covid-scatterplot-MA.png, 260}
+
+@math{a=}@fitb{1em}{} +
+@math{h=}@fitb{1em}{} +
+@math{k=}@fitb{1em}{}
+
+| @image{../images/covid-scatterplot-MA.png, 260}
+
+@math{a=}@fitb{1em}{} +
+@math{h=}@fitb{1em}{} +
+@math{k=}@fitb{1em}{}
+
+| @image{../images/covid-scatterplot-MA.png, 260}
+
+@math{a=}@fitb{1em}{} +
+@math{h=}@fitb{1em}{} +
+@math{k=}@fitb{1em}{}
+|===
+
+@n Do your quadratic models open up or down? @fitb{5em}{@ifsoln{Up}}. What does that tell us about @math{a}? @fitb{}{@ifsoln{It's positive}}.
+
+@n Describe one of your models: Where is the vertex? (@fitbruby{2em}{}{x}, @fitbruby{2em}{}{y}) What is the horizontal shift? @fitbruby{3em}{}{@math{h}} The vertical shift? @fitbruby{3em}{}{@math{k}}
+
+@n Which quadratic form would be the easiest to fit to this data? @hspace{3em} standard &#9744; @hspace{3em}
+factored &#9744; @hspace{3em}  @ifsoln-choice{vertex}@ifnotsoln{&#9744;}
+
+== Fitting the Model Programmatically  @math{f(x) = a(x-h)^2 + k}
+_For this section, open your copy of the @opt-starter-file{modeling-covid-new-england}._
+
+@n In the space below, define `quadratic1-ma` to be the first model you fit in Desmos.
+
+@ifsoln{Answers for eye-balled, best-guess models will vary. One of many options might be @math{a=14}, @math{h=70} and @math{k=88000}, which you would get the following:}
+
+`fun quadratic1-ma(x): (` @fitbruby{10em}{@ifsoln{14}}{a} `* (sqr( x -` @fitbruby{10em}{@ifsoln{70}}{h} `))) +` @fitbruby{10em}{@ifsoln{88000}}{k} `end`
+
+@n Return to @opt-starter-file{modeling-covid-new-england} and update the definitions for `quadratic1-ma`, `quadratic2-ma`,`quadratic3-ma`. Then click "Run" to load your updated definitions.
+
+@n Use `fit-model` to determine the @math{S}-value of each model using the `MA-table`.
+[.indentedpara]
+_Hint: If you forgot the contract for `fit-model`, look it up in the @dist-link{Contracts.shtml, Contracts Pages}!_
+
+@math{S} for `quadratic1-ma`: @fitb{4em}{@ifsoln{varies}} @hspace{1em} @math{S} for `quadratic2-ma`: @fitb{4em}{@ifsoln{varies}} @hspace{1em} @math{S} for `quadratic3-ma`: @fitb{4em}{@ifsoln{varies}} @hspace{1em} @math{S} for `linear`: @fitb{}{@ifsoln{31800}}
+
+== What does this model actually mean?
+
+@teacher{Numerical values below will vary!}
+
+After experimenting, the best quadratic model I came up with for this dataset shows that @fitbruby{5em}{@ifsoln{days}}{x-variable} are correlated to @fitbruby{}{@ifsoln{positive COVID cases}}{y-variable} +
+The vertex is a @fitbruby{10em}{@ifsoln{minima}}{minima or maxima?} at about @fitbruby{8em}{@ifsoln{(70, 88000)}}{(x, y)}, which predicts that @fitb{}{}
+@fitb{}{@ifsoln{the lowest number of cases would be 88,000 at day 70}} +
+The error in the model is described by an @vocab{S-value} of about @fitbruby{5em}{@ifsoln{22,109}}{S}@fitbruby{11em}{@ifsoln{positive COVID cases}}{units}.  I
+@fitbruby{18em}{@ifsoln{disagree}}{strongly agree / agree / disagree / strongly disagree} that this model is a good fit considering that
+@fitbruby{10em}{@ifsoln{positive cases}}{y-variable} in this dataset range from @fitbruby{9em}{@ifsoln{104156}}{lowest y-value} to @fitbruby{9em}{@ifsoln{341925}}{highest y-value}.
+
+[.no-flex-section]
+== Are Quadratic Models a Good Fit for This Data?
+
+@n Would you feel good about making predictions based on these models? Why or why not? @fitb{}{@ifsoln{Sample response:}}
+
+@blanklines{1}{
+@ifsoln{I don't love the idea that this model dips to have a minima 70 days in...what I'm observing is that it just keeps growing.}
+}

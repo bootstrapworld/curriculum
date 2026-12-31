@@ -1,0 +1,199 @@
+= Fitting Periodic Models
+
+@description{Having deciphered the patterns in a dataset with perfect periodic (sinusoidal) behavior, students build and work with a model for data about Carbon Dioxide that has more variability.}
+
+@lesson-prereqs{periodic2-building-models}
+
+@keywords{periodic, period, amplitude, frequency}
+
+[@lesson-intro-table]
+|===
+| Lesson Goals
+| Students will be able to...
+@objectives
+
+| Student-facing Lesson Goals
+|
+- Let's use Pyret to model periodic relationships in data with more variability.
+
+| Materials
+|[.materials-links]
+@material-links
+|===
+
+== Fitting Periodic Models
+@objective{model-explore}
+
+=== Overview
+Students explore the @math{\text{CO}_2} dataset, which tracks the recorded quantity of carbon dioxide in the atmosphere from the Mauna Loa observatory in Hawaii beginning in 1974.
+
+=== Launch
+@slidebreak{LaunchR}
+@right{@image{images/ferris-wheel-scatter-plot-w-curve.png, 250}}
+The Ferris wheel dataset lined up perfectly with a periodic model because it had almost no variability:
+the wheel didn't change size or speed and there aren't any other variables influencing the data.
+
+The real world is never this simple! Now that we've started to understand how periodic models work, it's time to add them to our toolkit and look at a more realistic -- and messy! -- dataset.
+
+@slidebreak{Launch}
+
+Carbon Dioxide (@math{\text{CO}_2}) is:
+
+- the gas inside the bubbles in a can of soda
+- what we breathe out when we exhale
+- dry ice (in solid form)
+- known as a "greenhouse gas", because, when enough of it is in the atmosphere, it traps heat and contributes to global warming
+
+@slidebreak{Launch}
+
+Because scientists are concerned about how much carbon dioxide is in the atmosphere, they take frequent measurements from multiple locations around the globe in _parts-per-million_ (abbreviated as _ppm_). There are many things that can influence the amount of @math{\text{CO}_2} in any one location over the course of time. Some of these factors include:
+
+- temperature and air pressure
+- proximity to carbon-dioxide-producing sources or carbon-dioxide-consuming features
+- global trends like the burning of fossil fuels
+
+But is there a pattern? Let's see try fitting a periodic model to the data.
+
+@slidebreak{Launch-DN}
+
+@lesson-instruction{
+- Open the @starter-file{modeling-co2}.
+- Save a copy that's just for you, and click "Run".
+}
+
+@QandA{
+@Q{What is the name of the table here?}
+@A{co2-table}
+@Q{What are the names of the columns?}
+@A{year, month, data, co2}
+@Q{Type `co2-table` into the Interactions Area, and look at the table. +
+What do the `year`, `month`, and `co2` columns mean?}
+@A{`year` is pretty self-explanatory, e.g. 1974 in the first row indicates that the first measurement was recorded in the year 1974.}
+@A{`month` is a number from 1 to 12. The 5 in the first row corresponds to May.}
+@A{`co2` is the carbon dioxide level in parts per million as measured at the Mauna Loa Observatory in Hawaii. In May of 1974 they recorded 333.18 ppm of @math{\text{CO}_2}.}
+@Q{The numbers in the `date` column look pretty different from dates we are used to seeing. What do you think they tell us?}
+@A{(Students answers will vary -- see explanation below)}
+}
+
+@slidebreak{Launch}
+
+The `date` column provides us with something known as the *decimal year*. When reading a *decimal year*, we see the year followed by the decimal that results when the @math{n}th day of the year is divided by 365.
+
+@teacher{For inquiring students, you may need to know that during a leap year, the decimal year is calculated by dividing by 366. (1974 was not a leap year. The next leap year was 1976.)}
+
+@QandA{
+The first date is `1974.375`, meaning the sample was taken `0.375` of the way through 1974.
+@Q{How could we compute which day of the year that is?}
+@A{There are 365 days in the year, so we could multiply 365 by `0.375` to see the number of days into the calendar.}
+@A{@math{365 \times 0.375 = 136.875}, or roughly day 137}
+@Q{Does that day correspond to the "month-number" in the `month` column for the first row?}
+@A{Yes. The "month-number" is 5 for May. And the 137th day of a non-leap year is May 17th.}
+}
+
+
+@slidebreak{Launch}
+
+@lesson-instruction{
+- Now that we know what each of the columns mean, take another look at the dataset.
+- What do you *Notice*?
+- What do you *Wonder*?
+}
+
+@slidebreak{Launch}
+
+Let's turn our attention back to the Definitions Area. Find the function `is-recent`.
+
+@QandA{
+@Q{What does `is-recent` do?}
+@A{It takes in a row, and checks to see if the decimal date is between 2022.083 and 2023.7917.}
+@Q{What is defined on the line of code that follows?}
+@A{A table, which contains only the rows for which the filter function produces `true`. In other words, a table that contains just the rows between those dates.}
+}
+
+@slidebreak{Launch}
+
+The `recent-table` includes just the rows from valley-to-valley for the years 2022-2023. It defines a *single period*.
+
+=== Investigate
+@slidebreak{Investigate-DN}
+@lesson-instruction{
+- Complete @printable-exercise{modeling-recent-co2.adoc}.
+- Be ready to share your answers!
+}
+
+@slidebreak{Investigate}
+
+@QandA{
+@Q{What was the highest @math{\text{CO}_2} value in the table? The lowest?}
+@A{424 and 415.74 parts per million.}
+@Q{What did you get for @vocab{amplitude} @math{a}?}
+@A{4.13, because the distance between the high and low readings is 8.26.}
+@Q{What did you get for the @vocab{vertical shift} @math{k}?}
+@A{Adding the amplitude (4.13) to the lowest value (415.74) gives us 419.87.}
+@Q{What did you estimate for the @vocab{phase shift} @math{d}?}
+@A{Answers will vary, but should be close to 2023.1}
+@Q{How many years make up one @vocab{period}?}
+@A{One year (this makes sense, since the seasonal cycle repeats every year!)}
+@Q{What did you get for @vocab{frequency} @math{b}?}
+@A{@math{2\pi}, because the period is 1 year and @math{{2\pi \over 1} = 2\pi}.}
+}
+
+@teacher{
+As we know, @vocab{frequency} can be calculated from the @vocab{period} and vice-versa. While the model is built using the frequency, the period will be a much more intuitive measure for students in making sense of what we expect the data to do.
+}
+
+@slidebreak{Investigate}
+
+We can make a @vocab{periodic model} using sine or cosine (each one is a @vocab{horizontal shift} away from the other, so they are interchangeable!). For now, let's work with periodic models that use `sin`.
+
+@lesson-instruction{
+- Let's use these values to construct our `sine` model, and then fit our model to the data in Pyret!
+- With your partner, complete @printable-exercise{modeling-recent-co2-2.adoc}.
+}
+
+@slidebreak{Investigate}
+
+@QandA{
+@Q{When you look at the `sine` model graphed on the `recent-table` scatter plot, do you think it makes sense to use a periodic model for this data? Why or why not?}
+@A{Yes. The data points move up and down along either side of the curve.}
+@Q{How does this model for the @math{\text{CO}_2} data compare to the model we saw for the ferris wheel data?}
+@A{All of the points for the ferris wheel data fell on the curve.}
+@A{Our @math{\text{CO}_2} data falls near the curve, but not on it.}
+@Q{Samuel says that the `sine` model is a good fit for the data in the `recent-table`. +
+Would you strongly agree, agree, disagree, or strongly disagree with that statement? Justify your decision based both on what you see in the model and using the @vocab{S-value}.}
+@A{Agree. While none of the points are on the curve, they don't stray very far from it.}
+@A{Also, the data in the `recent-table` ranges from 415.91 to 424 and the @math{\text{S-value}} tells us to expect an error of about 1.2 ppm of @math{\text{CO}_2} in predictions made with the model.}
+@Q{Linear regression allows us to find the *computationally optimal model*, not just a model that "fit really well." Do we know whether or not our model is the _best possible model_?}
+@A{We don't know!}
+}
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+We just built a model from a sample for predicting @math{\text{CO}_2} levels.
+
+@QandA{
+@Q{Why might data scientists build a model from a sample?}
+@A{In the real world it is pretty rare to have access to every piece of data we can imagine wanting to work with, so sometimes all we have is a sample.}
+
+@Q{What limitations are there to building a model from a sample?}
+@A{The predictions a model will make will be most accurate for the range of data it is built on. Data beyond that range might exhibit other trends.}
+@A{The pattern we find in a sample could be unrepresentative of the patterns in the whole.}
+
+@Q{Why did it make more sense to model this dataset using a periodic model than a linear, quadratic, exponential or logarithmic model?}
+@A{The y-values decreased, then increased, then decreased again!}
+@A{The other models we've learned about either had one turning point, always increased as the explanatory variable increased, or always decreased as the explanatory variable increased.}
+}
+
+@ifnotslide{
+@strategy{Optional Activity: Guess the Model!}{
+
+1. Divide students into small groups (2-4), and have each team come up with a periodic, real-world scenario, then have them write down a periodic function that fits this scenario on a sticky note. Make sure no one else can see the function!
+2. On the board or some flip-chart paper, have each team draw a _scatter plot_ for which their periodic function is best fit. They should only draw the point cloud -- _not the function itself!_ Finally, students title their scatter plot to describe their real-world scenario (e.g. "Water depth at a beach vs. Time of Day").
+3. Have teams rotate so that each team is in front of another team's scatter plot. Have them figure out the original function, write their best guess on a sticky note, and stick it next to the plot.
+4. Have teams return to their original scatter plot, and look at the model their colleagues guessed. How close were they? What strategies did the class use to figure out the model?
+
+- The model settings can be constrained to make the activity easier or harder. For example, limiting these model settings to whole numbers, positive numbers, etc.
+- To extend the activity, have the teams continue rotating so that each group adds their sticky note for the best-guess model. Then do a gallery walk so that students can reflect: were the models all pretty close? All over the place? Were the guesses for one model setting grouped more tightly than the guesses for another?
+}
+}

@@ -1,0 +1,266 @@
+= Exploring the Spread of Disease
+
+@description{Students investigate relationships in data about the spread of Covid in 2020, discovering that the shape of the relationship is neither linear nor quadratic!}
+
+@lesson-prereqs{fitting-models}
+
+@keywords{exponential, quadratic, square}
+
+@add-to-lang{filter}
+
+[@lesson-intro-table]
+|===
+| Lesson Goals
+| Students will be able to...
+@objectives
+
+| Student-facing Lesson Goals
+|
+- Let's explore the rate at which a pandemic spreads in a real population.
+- Let's find out how linear and quadratic models fit the spread of disease.
+
+| Materials
+|[.materials-links]
+@material-links
+
+| Supplemental Materials
+|[.materials-links]
+@opt-material-links
+
+| Preparation
+| 
+@preparation{
+- Much of the exploration in this lesson hinges on a custom-built interactive Desmos activity. + 
+You will want to:
+ * Open @starter-file{modeling-covid-mi-desmos}.
+ * Make a link or code to share with your students.
+ * Decide how you will share the link or code with students and, if you are using our Google Slides, add the appropriate link to the slide deck.
+ * Set the pacing so that students are synced to you and only able to interact with the slide for the lesson section you are working on.
+- _If you're a first-time Desmos user, fear not!_ @dist-link{pages/desmos-instructions-modeling.adoc, _Here's what you need to do._}
+}
+|===
+
+== Exploring the Data
+@objective{model-explore}
+
+=== Overview
+Students explore the Covid dataset, focusing on the growth in positive test cases for the state of Michigan (they can explore other states later on, as well).
+
+=== Launch
+@slidebreak{Launch}
+
+In late 2019, COVID-19 began to spread across the globe. Most of us heard terms like "flatten the curve" and "infection rate" in videos and on the news.
+
+Even in the Spring of 2020, very few people understood the impact Covid would have on the world. But Data Scientists who were looking at the data knew differently. Let's take a look at some of that data!
+
+=== Investigate
+@slidebreak{Investigate-DN}
+
+@lesson-instruction{
+- We're going to look at the daily total of confirmed, positive cases for a handful states – California, Michigan, Illinois, Wisconsin, and Minnesota - during 2020 (January 1st, 2020 through January 1st, 2021).
+- Open the @starter-file{modeling-covid-mi}, select "Save a Copy", and click "Run."
+- Working in pairs or small groups, complete @printable-exercise{exploring-covid.adoc}.
+}
+
+@strategy{Why just 2020?!?}{
+
+This dataset is @link{https://docs.google.com/spreadsheets/d/1GFWesAyYshYXDDSTxoHYmFrPVDTQd12rEVR-ZGn11hg/, available for all 50 states (and Washington, D.C!)}, but for pedagogical purposes we've pulled out just a handful of states for the 365 days of January 1st, 2020 to January 1st, 2021.
+
+We've made this choice in order to showcase the most purely-exponential behavior of the infection curve, for the sake of this lessons' math learning goals.
+
+For students who are comfortable with polynomial functions involving a mix of exponential, quadratic/cubic/etc, and linear terms, we recommend showing them _all_ the data and letting them choose a state to explore. The first portion of the infection curve shows a gradual, linear growth pattern at the start of 2020, before exploding a few months later. A purely exponential function will under-predict the growth during this time period, adding significant friction to the exponential modeling goal of this unit!
+
+(The functions necessary to model this kind of growth have multiple terms showing different kinds of growth, and are just out of reach for students right now. Students can _return_ to this unit once they've learned about @lesson-link{periodic4-hybrid-models, hybrid models} in later lessons.)
+
+Based on the strength of your students, we encourage you to choose the data that best fits your learning goals.
+
+To use all available data, open the @starter-file{modeling-covid-mi} and change the source sheet on line 12 from `"CA, MN, MI, WI, IL, and OH in 2020"` to `"All"`.
+}
+
+=== Synthesize
+@slidebreak{SynthesizeR}
+
+@lesson-instruction{
+@center{@image{images/multiple-models.png, 600}}
+Discuss in groups or pairs, and prepare to share out to the class:
+
+- Based on the look of the scatter plot you just made, do you think there's a strong relationship here?
+- If we fit a curve or straight line to this data, do you think it would fit the scatter plot well?
+}
+
+@teacher{
+Review student answers to confirm that students have made a number of observations:
+
+- There appears to be _more than one_ relationship in this dataset.
+- Every relationship appears to be extremely strong.
+- Most/all of these relationships appear to be nonlinear.
+}
+
+== Fitting Linear Models
+@objective{model-fit-function}
+
+=== Overview
+Students use Pyret to perform linear regression on the data from Michigan and discuss whether or not the optimal linear model is a good fit for the data.
+
+=== Launch
+@slidebreak{Launch}
+Let's start out by looking at _just one state_. We'll use Michigan for this investigation, but you can do your own investigation about any of the other states after finishing this one!
+
+=== Investigate
+@slidebreak{Investigate}
+
+@lesson-instruction{
+- Turn to @printable-exercise{linear-models-MI.adoc}, and complete the first two questions.
+- In the Definitions Area, find the definition of `is-MI` underneath the comment `# Define some helper functions`
+- With your partner, come up with an explanation of what you think this function does.
+- A few lines farther down, find the definitions of `MI-table`. What do you think is happening here?
+- Don't be afraid to experiment by changing the code!
+}
+
+@slidebreak{Investigate}
+
+- The first part of this code defines a _new function_ called `is-MI`, which tests a single Row to see if `state == "MI"`.
+
+@ifnotslide{
+@indented{
+```
+# is-MI :: Row -> Boolean
+# consumes a Row, and checks if state == "MI"
+fun is-MI(r): r["state"] == "MI" end
+```
+}
+}
+
+@ifslide{
+[cols="1a", frame="none", width=50%]
+|===
+|
+```
+# is-MI :: Row -> Boolean
+# consumes a Row, and checks if state == "MI"
+fun is-MI(r): r["state"] == "MI" end
+```
+|===
+}
+
+- The second part uses Pyret's `filter` function. This function consumes a table (in out example, `covid-table`) and a _function_ (`is-MI`), and produces a new table containing only _rows for which that function returns `true`._ This new table -- containing only rows in Michigan -- is given the name `MI-table`.
+
+@ifnotslide{
+@indented{
+```
+MI-table = filter(covid-table, is-MI)
+```
+}	
+}
+
+@ifslide{
+[cols="1a", frame="none", width=50%]
+|===
+|
+```
+MI-table = filter(covid-table, is-MI)
+```
+|===
+}
+
+@slidebreak{Investigate}
+
+@lesson-instruction{
+- Complete @printable-exercise{linear-models-MI.adoc}.
+}
+
+The definition @show{(code '(define MI-table (filter covid-table is-MI)))} _filters_ our dataset, keeping only the rows for which `state = "MI"`. We could create other helper functions like `is-MI`, and use them with the `filter` function to get datasets for any state we want!
+
+@slidebreak{Investigate}
+
+@QandA{
+@Q{Did you see a @vocab{correlation} between date and the total number of confirmed, positive cases in this dataset?}
+@A{Yes}
+@Q{Describe it.}
+@A{The points are tightly clustered along a curve that grows slowly at first and then faster and faster.}
+@A{It appears to be a strong nonlinear relationship.}
+}
+
+@slidebreak{Investigate}
+
+@vocab{Linear models} capture _straight-line relationships_, where one quantity varies proportionally based on another. In linear models, we expect the @vocab{response variable} to grow by equal amounts over equal intervals in the @vocab{explanatory variable}.
+
+@QandA{
+@Q{Are linear models a good fit for this data?}
+@Q{Why or why not?}
+}
+
+@slidebreak{InvestigateR}
+
+@right{@image{images/MI-covid-linear.png, 300}}If we make the line go from the start to the peak of the curve (top line), almost all of the points bulge out below our @vocab{line of best fit}. +
+If we make the line hit the _bottom_ of the curve, all the points fall above it (bottom line).
+
+@slidebreak{InvestigateR}
+
+@ifslide{@right{@image{images/MI-covid-linear.png, 300}}}Splitting the difference (orange line) is better than both of those options, and we might even get a halfway decent @math{S}! +
+But ultimately, straight-line, linear models just don't behave like this curve, and we'll never get the _best-possible fit_ with them. +
+*The number of positive cases is growing too fast to be fit with a linear model that grows at a constant rate!*
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+- Would a linear model fit just the first few months of the data?
+- If we _only_ knew about first few weeks, would it be ok to use a linear model? Why or why not?
+
+
+== Fitting Quadratic Models
+@objective{model-fit-function}
+
+=== Overview
+Students try to fit a quadratic model to this data. This section makes heavy use of interactive slider activities we've built in Desmos to support open-ended experimentation. The ultimate goal is that students discover the need for models beyond linear and quadratic functions.
+
+=== Launch
+@slidebreak{Launch-DN}
+
+Let's see whether we can find a quadratic model that fits the data better than our linear one.
+
+@teacher{
+Make sure you've:
+
+- Clicked on "pacing" and set your teacher dashboard of @starter-file{modeling-covid-mi-desmos} to the first slide so that students are looking at the "Quadratic Models" screen
+- Generated your own link in Desmos for sharing the file with your students
+}
+
+=== Investigate
+@lesson-instruction{
+- Open the *Desmos* link I shared with you to the *Modeling Covid Spread* file. 
+- You should be on Slide 1 (Quadratic Models).
+- Using the file, complete @printable-exercise{quadratic-models-MI.adoc}
+}
+
+@teacher{Have students share their resulting models. Which one fits best?}
+
+@slidebreak{Investigate}
+
+In @vocab{quadratic models}, one quantity varies based on the _square_ of another. Unlike linear models that grow evenly, we expect the response variable to grow by different amounts over equal intervals in the explanatory variable.
+
+@QandA{
+@Q{Does your quadratic model fit the data better than your linear model?}
+@A{Yes}
+
+@Q{Would you feel good about making predictions based on your quadratic model? Why or why not?}
+}
+
+@slidebreak{InvestigateR}
+
+@right{@image{images/MA-covid-quadratic.png, 300}}Quadratic models change their rate of growth over time, which definitely makes them a better fit for this data than linear ones. It's very likely we could find a quadratic model with a lower @vocab{S-value} than our linear model! +
+@vspace{1em} +
+But this data starts out almost flat and then suddenly takes off like a rocket -- quadratic models just don't have that kind of explosive growth, so our model will never be as good as it _could_ be.
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+- This data grows very slowly in the beginning and then grows very quickly. Can you think of any other situations in real life that act like this?
+- Can you think of any graphs that might act like this?
+
+== Additional Exercises
+
+Earlier versions of this lesson provided scaffolded materials for Massachusetts using @opt-starter-file{modeling-covid-new-england} and @opt-starter-file{modeling-covid-ma-desmos}. You can still access:
+
+- @opt-printable-exercise{linear-models-MA.adoc} 
+- @opt-printable-exercise{quadratic-models-MA.adoc}

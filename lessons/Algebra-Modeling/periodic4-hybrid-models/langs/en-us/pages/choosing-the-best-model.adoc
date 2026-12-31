@@ -1,0 +1,138 @@
+[.landscape]
+= Choosing the Best Model for the Data
+
+++++
+<style>
+td { padding: 0 !important; }
+</style>
+++++
+
+[.no-flex-section]
+== Deconstructing a Model
+
+@n The four functions below are defined in the @starter-file{modeling-co2-hybrid}. Use `fit-model` to fit `cosine` and `cosine-composed` to the `recent-table` data.
+
+
+@indented{
+
+[cols="2a,1a", grid="none", frame="none"]
+|===
+|
+
+```
+fun cosine(x): (4.13 * cos(6.28 * (x - 2023.35))) + 419.87 end 
+fun wave-cos(x):     (4.13 * cos(6.28 * (x - 2023.35)))          end 
+fun midline-cos(x):                                       419.87 end 
+fun cosine-composed(x):     wave-cos(x)      +      midline-cos(x) end
+```
+|
+
+@vocab{S-value} for `cosine`: @fitb{8em}{@ifsoln{~1.1561476}}
+
+@vocab{S-value} for `cosine-composed`: @fitb{8em}{@ifsoln{~1.1561476}}
+
+|===
+}
+
+@n Read these 4 functions carefully, and explain why `cosine-composed` will produce the _same graph_ as `cosine`. @fitb{}{} 
+
+@blanklines{2}{@ifsoln{`cosine-composed` is composed of two functions called `midline-cos` and `wave-cos`. `midline-cos` is just the vertical shift of the `cosine` function. `wave-cos` is all of the parts of the `cosine` function except for that vertical shift.}}
+
+++++
+<style>
+/* Remove default table padding */
+.graph { table-layout: 	fixed; }
+.listingblock, .listingblock pre { 
+  margin: 0; padding: 0.5em !important; 
+}
+.autonum { padding-top: 1em !important; }
+#content { --blank-height: calc(1.1em + 1em); }
+
+.graph tr:first-child td, .graph td:first-child { 
+	background:  	rgb(235,235,235) !important;
+  width:        auto !important; 
+  padding:      0.1em !important;
+}
+.graph tr:first-child td *, .graph td:first-child * { 
+	font-weight: 	bold;
+  line-height:  unset !important;
+  width:        unset !important;
+}
+.graph td:first-child p {
+  writing-mode: vertical-rl;
+  transform:    rotate(180deg);
+  margin:       5px 0;
+}
+
+td:last-child { padding: 0 !important; }
+
+/*
+  "Graph" tables provide a pure-CSS solution for all coordinate planes.
+
+  They rely on a set up CSS variables, with reasonable defaults:
+    --width and --height determine the size of plane. Defaults to 3in x 3x.
+    --min-gap determines the minimum space between graphs. Defaults to 20px.
+
+    --top_pct and --left_pct determine the origin's position (btw 0 and 1). Defaults to (0.5, 0.5).
+    --minors determines how many "minor axes" (incl the one behind major). Defaults to 7.
+
+    --x_label defaults to 'x'
+    --y_label defaults to 'y'
+*/
+.graph {
+  --width:    2.35in;
+  --height:   1.0in;
+  --top_pct:  .85; /* (85%) */
+  --left_pct: .10; /* (10%) */
+  --min-gap:  0px; /* No gap between cells */
+  --x_label:  '';  /* No label on x-axis */
+  --y_label:  '';  /* No label on y-axis */
+  --minors:		0; /* No "thin" gridlines */
+}
+
+.graph tr:last-child td, .graph tr:first-child td { 
+  height: 100% !important; background-image: none !important; 
+}
+.graph tr:last-child td::before, .graph tr:last-child td::after{ 
+  content: none;
+} 
+
+/* Override the VERY specific rule that prevents 
+   .graph cells from having a border
+*/
+div#body.workbookpage table.graph td {
+	border-right:  1px solid lightgray !important;
+  border-bottom: 1px solid lightgray !important; 
+}
+
+div#body.workbookpage table.FillVerticalSpace > tbody > tr:nth-of-type(even) > td { background-color: transparent; }
+</style>
+++++
+
+== Review: Other Models We've Seen
+
+[.topTable.FillVerticalSpace.graph, cols="^.^1a, ^6a, ^6a, ^6a, ^6a", frame="none"]
+|===
+|                    | Linear  | Quadratic | Exponential | Logarithmic
+| Sketch             |         |           |             |
+| Key Characteristics|         |           |             |
+|===
+
+[.no-flex-section]
+== What kind of model?
+
+[cols="^.^3a,10a", grid="none", frame="none"]
+|===
+|@image{../images/modern-co2-scatter.png, 200}
+|
+
+@n What do you Notice about this scatter plot? What do you Wonder? 
+@fitb{}{} +
+@fitb{}{}
+
+
+@n Which of the other models you described above would make the most sense to fit to this scatter plot? Why?
+@fitb{}{@ifsoln{Linear. Because the points rise.}} +
+@fitb{}{}  +
+@fitb{}{}
+|===

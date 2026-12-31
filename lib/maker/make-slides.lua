@@ -48,8 +48,8 @@ end
 local allowed_slide_layouts = {
   "AI Title Slide",
   "AI Title and Body",
-  "Algebra 2 Title Slide",
-  "Algebra 2 Title and Body",
+  "Modeling Title Slide",
+  "Modeling Title and Body",
   "E+E Title Slide",
   "E+E Title and Body",
   "Core Title Slide",
@@ -484,8 +484,8 @@ function make_slides_file(lesson_dir)
     course_string = 'DS'
   elseif lesson_superdir == 'Algebra' then
     course_string = 'Math'
-  elseif lesson_superdir == 'Algebra2' then
-    course_string = 'Algebra 2'
+  elseif lesson_superdir == 'Algebra-Modeling' then
+    course_string = 'Modeling'
   elseif lesson_superdir == 'Reactive' then
     course_string = 'R'
   elseif lesson_superdir == 'AI' then

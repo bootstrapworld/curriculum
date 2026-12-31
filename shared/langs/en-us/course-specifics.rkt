@@ -31,7 +31,7 @@
     ("algebra-pyret"    "https://www.lulu.com/shop/flannery-denny-and-kathi-fisler-and-shriram-krishnamurthi-and-ben-lerner/bootstrapalgebra-pyret-2026/paperback/product-m2g8vr5.html")
     ("data-science"     "https://www.lulu.com/shop/emmanuel-schanzer-and-flannery-denny-and-kathi-fisler-and-shriram-krishnamurthi/bootstrapdata-science-pyret-2026/paperback/product-456pmwm.html")
     ("data-literacy"    "https://www.lulu.com/shop/flannery-denny-and-kathi-fisler-and-shriram-krishnamurthi-and-ben-lerner/bootstrapdata-literacy-pyret-2025/paperback/product-dyddw7q.html")
-    ("algebra-2"        "https://www.lulu.com/shop/flannery-denny-and-kathi-fisler-and-shriram-krishnamurthi-and-ben-lerner/bootstrapalgebra-2-pyret-2026/paperback/product-je6pknj.html")
+    ("algebra-modeling" "https://www.lulu.com/shop/flannery-denny-and-kathi-fisler-and-shriram-krishnamurthi-and-ben-lerner/bootstrapalgebra-2-pyret-2026/paperback/product-je6pknj.html")
     ("reactive"         "https://www.lulu.com/shop/ben-lerner-and-joe-politz-and-dorai-sitaram-and-rachel-tabak/bootstrap-reactive-pyret-2024/paperback/product-p6k2eme.html")
     ("ai"               "https://www.lulu.com/shop/emmanuel-schanzer-and-flannery-denny-and-kathi-fisler-and-shriram-krishnamurthi/bootstrapai-2026/paperback/product-yve5r8n.html")
     ("expressions-and-equations" "https://www.lulu.com/shop/emmanuel-schanzer-and-flannery-denny-and-kathi-fisler-and-shriram-krishnamurthi/bootstrapexpressions-and-equations-pyret-2026/paperback/product-w4grpqw.html")

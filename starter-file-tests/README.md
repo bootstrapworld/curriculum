@@ -45,7 +45,7 @@ records the rest:
 { "expectations": {
   "bug-hunting": { "expect": "error", "errorContains": "didn't understand", "reason": "…" },
   "pulsing-star": { "expect": "interactive" },
-  "alg2-cheerios": { "expect": "interactive" }
+  "modeling-cheerios": { "expect": "interactive" }
 } }
 ```
 

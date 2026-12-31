@@ -1,0 +1,341 @@
+= Fitting Exponential Models
+
+@description{Students use a custom-built Desmos slider activity to visually fit an exponential model to the data, compute its fit in Pyret, and interpret the results. They also discuss the challenges of using a computer to work with the very large or very small numbers that show up when dealing with exponential functions, and the trade-offs Data Scientists have to make.}
+
+@lesson-prereqs{exponential2-building-models}
+
+@keywords{exponential, quadratic, square}
+
+@add-to-lang{expt}
+
+[@lesson-intro-table]
+|===
+| Lesson Goals
+| Students will be able to...
+@objectives
+
+| Student-facing Lesson Goals
+|
+- Let's use Pyret to fit exponential models to our dataset.
+- Let's think about optimizing our models for _speed_ v. _accuracy._
+
+| Materials
+|[.materials-links]
+@material-links
+
+| Supplemental Materials
+|[.materials-links]
+@opt-material-links
+
+| Preparation
+| 
+@preparation{
+- Much of the exploration in this lesson hinges on the same custom-built interactive Desmos activity we introduced in @lesson-link{exponential1-exploring-covid}.
+ * Set the pacing so that students are synced to you and only able to interact with the slide for the lesson section you are working on.
+ * Decide how you will share the link or code with students and, if you are using our Google Slides, add the appropriate link to the slide deck.
+ * If you don't already have a code, or you want to share a new one, you will first want to:
+ *** Open @starter-file{modeling-covid-mi-desmos}.
+ *** Make a link or code to share with your students.
+- _If you're a first-time Desmos user, fear not!_ @dist-link{pages/desmos-instructions-modeling.adoc, _Here's what you need to do._}
+}
+
+| Relevant Resources
+| You and/or your students might enjoy Hank Green's @link{https://www.youtube.com/watch?v=kSgDdHRs_xY, a Masterclass in Manipulation}. It's a 30-minute response to the graphs presented in Reason Magazine's Video on Climate Change Alarmism.
+|===
+
+== Modeling in Desmos
+@objective{exponentials-model-settings}
+
+=== Overview
+Students extend their sampling techniques to exponential relationships, experimenting in Desmos to come up with plausible models.
+
+=== Launch
+@slidebreak{Launch-DN}
+
+Now that you're familiar with @vocab{exponential functions}, let's build an exponential model for our Covid data!
+
+@lesson-instruction{
+- Open @starter-file{program-list}, find your saved copy of the @starter-file{modeling-covid-mi} and click "Run".
+- Make a scatter plot showing the change in `positive` Covid cases over time (i.e. `day`) for `MI-table`.
+}
+
+@teacher{Project the questions on the next slide to guide small group discussion.}
+
+@slidebreak{Launch}
+
+@QandA{
+Before we find the best possible model settings, let's think about what value ranges would make sense for the shape of our data.
+
+@Q{Would @vocab{exponential growth} or @vocab{exponential decay} be a better fit for this data? How do you know?}
+@A{The scatter plot shows exponential growth. The "hockey stick" is pointing up, meaning that positive cases are increasing.}
+
+@Q{What do we know must be true about the value of @math{b}? Explain.}
+@A{Because we see exponential _growth_, we know that @math{b} must be greater than one.}
+
+@Q{What do we know must be true about the value of @math{k}? Explain.}
+@A{Responses will vary. The horizontal asymptote is positive and appears to be at around roughly 90,000 positive cases.}
+
+@Q{What do you know must be true about the value of @math{a}? Explain.}
+@A{@math{a} must be positive, because the curve is consistently above @math{k}.}
+}
+
+=== Investigate
+@slidebreak{Investigate-DN}
+
+@teacher{Make sure your students have a link to  @starter-file{modeling-covid-mi-desmos} and you've advanced your teacher dashboard of to the fourth slide ("Exponential Model for MI") so that students are looking at the correct screen.
+
+In the next activity, students will use our custom slider activity to find promising exponential models, which they will later fit programmatically in Pyret!
+}
+
+@lesson-instruction{
+- Let's return to the *Modeling Covid Spread Desmos file*.
+- You should now be on the *Slide 4: Exponential Model for MI*.
+- Use it to complete @printable-exercise{exponential-models-MI.adoc}.
+}
+
+@teacher{Crowdsource the various values for each model setting, writing 4-5 examples of each on the board.}
+
+@QandA{
+Look at all the lists of values we came up with for @math{a}, @math{b}, and @math{k}.
+
+@Q{What do you notice? 
+  * Are they clustered around a particular value, or completely spread out?  
+  * Are there any values that are really far from the others?
+}
+@Q{Is an exponential model a good fit for this data?}
+@A{Hopefully students can agree that it's a better fit than linear or quadratic models.}
+}
+
+@slidebreak{InvestigateR}
+@ifslide{@right{@image{images/confused-robot.png, 150}}}
+
+When it comes to fitting exponential models to data, can you out-model an AI?
+
+@lesson-instruction{
+- Turn to @printable-exercise{grading-ai.adoc} and consider how well the models fit the datasets.
+- Record what the AI got right and what it got wrong!
+}
+
+@teacher{Heads up: The final problem on @printable-exercise{grading-ai.adoc} is starred as a challenge, because it involves horizontal shift.}
+
+@slidebreak{Investigate}
+
+@lesson-instruction{
+In the *first section* of @printable-exercise{predicting-exponential-growth.adoc}. Define `exponential` using the model settings from the best model you identified on @printable-exercise{exponential-models-MI.adoc}.
+}
+
+@slidebreak{Investigate}
+@lesson-instruction{
+- We're going to use our model to do some ESTIMATING. The point of this is NOT to get the most perfect answer. The point is to record how our brains make sense of exponential models.
+	* *without zooming out* on the graph... 
+	* *without using a calculator*, mouse, or keyboard... 
+	* using only your eyes and mental math...
+	* *ESTIMATE* the number of covid cases predicted by the model you identified as the best one 
+- Record your estimates in the *second section* of @printable-exercise{predicting-exponential-growth.adoc}.
+}
+
+@teacher{Have students share their predictions for each of the time-spans in this section.}
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+@QandA{
+@Q{Linear regression allows us to find the _computationally optimal model_, not just a model that "fit really well."
+  * Do we know whether or not your `exponential` model is the _best?_ 
+}
+@A{We don't know!}
+@A{This fitting process was purely about adjusting sliders and seeing if @math{S} goes down. It was all trial-and-error, with no guarantee that there's no better model out there.}
+
+@Q{What was easier for your brain: mental math with the model definition or looking at the model on the graph?}
+
+@Q{Were you more confident about your predictions for 50 days or 450 days? Why?}
+@A{Hopefully students acknowledge that since 450 was off the graph it was harder to estimate!}
+
+@Q{Would you expect our model to make more accurate predictions about the number of covid cases in Michigan after 50 days or 450 days? Why?}
+@A{Our model is most reliable for predictions that fall within the range of the data. 450 days is outside of that range.}
+}
+
+
+== Limits of Computational Modeling
+@objective{model-fit-function}
+@objective{computing-with-roughnums}
+
+=== Overview
+Students take their Desmos-derived model settings back to Pyret, to formalize their understanding. They are also exposed to computational limitations, which arise when dealing with extremely small or extremely large numbers.
+
+=== Launch
+@slidebreak{LaunchR}
+@right{@image{images/neutrino-detector.jpg, 250}}
+Scientists send satellites to far-away planets and reason about the mass of tiny particles, like the neutrinos we see in this image. The numbers involved in these calculations are *very big* or *very small*, and can involve hundreds or even _thousands_ of digits.
+
+In math, this isn't a problem: numbers can be infinitely large or small, and have any number of digits or decimal places! But computers are _finite_, and some numbers get too big to fit in their memory. 
+
+@QandA{
+@Q{So what could computers do, to make math work when numbers have too many digits?}
+@A{Solicit ideas from the class...}
+}
+
+@slidebreak{LaunchR}
+
+@right{@image{images/satellite-neptune.jpg, 250}}
+*Almost every programming language uses _approximations_ of long numbers*, in the same way a model approximates real data. If you’ve ever asked a calculator to compute @math{1 \div 3}, you’ve probably seen it displayed as @math{0.333333} instead of @math{ 0.\overline{3}}. This is an example of approximation at work!
+
+@slidebreak{LaunchR}
+@ifslide{@right{@image{images/satellite-neptune.jpg, 250}}}
+The number "one octillion" is a 28-digit number: one followed by _27 zeros_. A computer can just store the one at the front and remember that there are 27 zeroes. That's 3 digits, rather than 28! Numbers like a "one octillion and four" get approximated as "roughly one octillion".
+
+@slidebreak{Launch}
+
+@lesson-instruction{
+- Turn to the first section of @printable-exercise{computational-limits.adoc}.
+- With your partner, brainstorm some possible benefits and downsides to approximating long numbers.
+}
+
+@QandA{
+@Q{What are some possible *benefits* to chopping off digits like this?}
+@A{Tornadoes can form very quickly, so it's more important to get a warning out *fast*, even if that warning is off by a few minutes or miles.}
+@Q{What are some possible *downsides*?}
+@A{A satellite whose launch angle is off by just 0.0001° will miss Neptune by 5,000 miles!}
+@A{The mass of a neutrino is so small that chopping off the 100th decimal place might mean missing it entirely!}
+}
+
+=== Investigate
+@slidebreak{Investigate-DN}
+
+Pyret's function @show{(code 'expt)} is the function that we use for exponents. It takes in two numbers: the base and the power. @show{(code '(expt 10 2))}, for example will produce @math{10^2}.
+
+@lesson-instruction{
+- As you know, exponents get big quickly! Try computing a large number like @show{(code '(expt 10 100))}.
+- In the @starter-file{modeling-covid-mi}, use @show{(code 'expt)} to calculate three different exponents.
+- Be prepared to discuss what you observed.
+}
+
+@slidebreak{Investigate-DN}
+
+Pyret has a special kind of Number, called a _RoughNum_, which chops off digits for faster calculation. But unlike other languages, Pyret wants to put the programmer in control. It will never drop digits _unless you tell it to!_
+ 
+@vspace{1em}
+
+To turn a number into a RoughNum, we use the approximation symbol `~`. For example, the RoughNum `~3`, is "roughly three." This tells Pyret to round off the calculation, prioritizing *speed* over *accuracy* to get a result that is "roughly accurate". 
+
+@lesson-instruction{
+- Use @starter-file{modeling-covid-mi} to complete the *second section* of @printable-exercise{computational-limits.adoc}.
+- Be prepared to discuss what you observed.
+}
+
+@slidebreak{Investigate}
+
+@QandA{
+@Q{Why do you think Pyret won't let us compare two RoughNums?}
+@A{Because it knows that two different Numbers can both round to the same RoughNum, which means comparisons are not reliable!}
+@A{A Number takes up exactly one point on the number line. A RoughNum, on the other hand, takes up a _range_ of points on the number line (in this case, all the ones that are "roughly 3"). That makes precise equality tests impossible!}
+}
+
+@slidebreak{Investigate}
+
+Any computations performed on a RoughNum will also produce RoughNums.
+
+@QandA{
+@Q{In Pyret, try multiplying `~2 * 2`. What do you get?}
+@A{`~4`, or "Roughly four"}
+
+@Q{Why did Pyret turn the answer into a RoughNum?}
+@A{Pyret is trying to show us that the result was based on an estimate, and therefore is also an estimate.}
+}
+
+@slidebreak{Investigate-DN}
+
+Exponential growth and decay can create enormously large and enormously small numbers, which can slow down computation. When we try to fit our exponential models to the data, it could take a VERY long time to compute!
+
+To speed up computations in @starter-file{modeling-covid-mi, our starter files}, we use `~1 * x` to tell Pyret to work with an approximate value of x rather than the really long decimal version: +
+@indented{`fun exponential(x):  (... * expt(..., (~1 * x))) + ... end`}
+
+@QandA{
+@Q{Why does multiplying `x` by `~1` convert `x` into an approximation of itself?}
+@A{Any number times a RoughNum will result in a RoughNum}
+@A{1 is the multiplicative identity, so we can multiply anything by 1 without changing its value.}
+}
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+@QandA{
+@Q{Is it always okay for Data Scientists to round off their numbers to speed up computation? Why or why not?}
+@A{No! Sometimes approximations put lives at risk and it's worth taking the time to maximize precision.}
+}
+
+
+== Reasoning about Exponential Growth
+
+=== Overview
+Students apply mental math to their models, and discover that it's very hard to reason about exponential growth.
+
+=== Launch
+@slidebreak{Launch}
+
+@lesson-instruction{
+- Open @starter-file{modeling-covid-mi} and find the function template for `exponential`.
+- Find the function definition you wrote for `exponential` at the top of @printable-exercise{predicting-exponential-growth.adoc}. 
+- Remind yourself why the model in Pyret needs to multiply `(x * ~1)`. 
+- Then use your `exponential` definition to complete the function template in the starter file and click "Run".
+}
+
+@QandA{
+@Q{What could you type into the Interactions Area to find out how many covid cases your `exponential` model predicts after 50 days?}
+@A{`exponential(50)`}
+}
+
+@slidebreak{Launch}
+@lesson-instruction{
+- Complete the *third section* of @printable-exercise{predicting-exponential-growth.adoc} by using Pyret to compute the number of covid cases your model predicts and comparing them to your previous estimates.
+- Then use `fit-model` to compute the S-value for your model and complete the interpretation stems in the last section of @printable-exercise{predicting-exponential-growth.adoc}.
+}
+
+=== Investigate
+@slidebreak{Investigate}
+
+@QandA{
+@Q{How accurate were your "guesstimates" for your models' predictions after 50 days? (Very accurate? Not accurate at all?)}
+@Q{How accurate were your "guesstimates" after 250 days?}
+@Q{How accurate were your "guesstimates" after 450 days?}
+}
+
+Chances are, the error in your guesses grew _exponentially_ as the number of days increased!
+
+@slidebreak{Investigate}
+
+Models are helpful because they give us an easy way to make predictions about complex data. Oftentimes, we can just use mental arithmetic to do a quick calculation! 
+
+*Why was it so much harder to guesstimate the farther out we got, when the number of days was always increasing by a fixed amount?*
+
+Humans evolved in nature, so our brains evolved to be really good at working with quantities that commonly show up in nature. It's normal to see groups of 2, 5, or even 10 or 100, and we have a pretty good intuition for comparing group sizes as long as they're small. But our brains lose track of differences when two numbers get really enormous. When numbers grow really, really, _really_ fast...we get lost! 
+
+@strategy{Human Brains Process Growth the Opposite of Exponential}{
+We know that the integer number line is made of infinite, equal-sized intervals... *but our brains don't process it that way at all!*. Your students haven't gotten to logarithmic models yet, but @link{https://www.scientificamerican.com/article/a-natural-log/, check out this interesting study!}
+}
+
+@slidebreak{Investigate}
+
+@QandA{
+@Q{When would you expect mental arithmetic to be an effective strategy for reasoning about the world?}
+@A{With smallish numbers.} 
+@A{With constant growth, rather than exponential growth.}	
+
+@Q{Even when epidemiologists came up with exponential models for Covid spread, policymakers who were genuinely worried failed to understand how quickly the virus would spread. Why?}
+@A{Humans' inability to reason about exponential growth may have played a role in the sluggish response of many countries to the covid pandemic, and the loss of life and decrease in public health that followed.}
+}
+
+@teacher{If answers get political, steer the conversation back to focusing on the math: Those who took the threat of Covid seriously underestimated how quickly it would spread. Why?}
+
+=== Synthesize
+@slidebreak{Synthesize}
+
+@QandA{
+@Q{What makes exponential models different from the linear and quadratic models you've seen before?}
+@A{They don't have constant growth like linear models.}
+@A{Unlike quadratic models, they only grow or decay in one direction. The growth rate also changes much more quickly.}
+@A{They numbers get big so quickly that they are harder for our brains to reason about.}
+}
+
+== Additional Exercises
+Earlier versions of this lesson provided scaffolded materials for Massachusetts using @opt-starter-file{modeling-covid-new-england} and @opt-starter-file{modeling-covid-ma-desmos}. You can still access @opt-printable-exercise{exponential-models-MA.adoc}.
