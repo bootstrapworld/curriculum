@@ -2,15 +2,10 @@
 
 ++++
 <style>
-div#body .big { font-size: 2em !important; }
-.fitb{ min-width: unset !important; }
-
-/* Blanks where students just write a check (in a table) should be short */
-#content table table { --fitb-height: 1.5em; margin-bottom: 0.5em !important; }
-#content table table td { padding: 0 !important; }
-
-.FillVerticalSpace { row-gap: 20px; }
-.FillVerticalSpace td { border-bottom: 0 !important; }
+#content .FillVerticalSpace {
+  row-gap: 20px;
+  td { border-bottom: 0 !important; }
+}
 
 /* equation grid styling */
 #content .equation-grid p {
@@ -19,27 +14,23 @@ div#body .big { font-size: 2em !important; }
   grid-template-columns:repeat(4, max-content);
   gap:                  2em 0.75em; /* Row gap, Column gap */
   justify-content:      center;
-  align-items:          center;
+  align-items:          baseline;
   counter-reset:        eq-counter; /* Initialize the counter */
+  margin-left:          .25em !important;
+
+  /* Unset line-height, and align math elts around their equals signs */
+  .mathunicode, .MathJax { line-height: unset !important; }
+  > *:nth-child(4n + 1) { text-align: right;  }
+  > *:nth-child(4n + 2) { text-align: center; }
+  > *:nth-child(4n + 3) { text-align: left;   }
+
+  .stepNum {
+    text-align: left; line-height: 0.5;
+    counter-increment: eq-counter;
+    padding-left: 2em; /* Extra breathing room between equation and number */
+    color: #666;
+  }
 }
-
-/* Make the first row in our grid (the OG equation) bold */
-#content .equation-grid p > :nth-child(-n + 4) { font-weight: bold !important; }
-
-#content .equation-grid p .stepNum {
-  counter-increment: eq-counter;
-  padding-left: 2em; /* Extra breathing room between equation and number */
-  color: #666;
-}
-/*#content .equation-grid p .stepNum::before { content: counter(eq-counter) ". "; }*/
-#content .equation-grid p .stepNum { text-align: left; }
-
-.equation-grid p .mathunicode, .equation-grid p .MathJax { line-height: unset !important; }
-#content .equation-grid p *:nth-child(4n + 1) { text-align: right;  }
-#content .equation-grid p *:nth-child(4n + 2) { text-align: center; }
-#content .equation-grid p *:nth-child(4n + 3) { text-align: left;   }
-
-#content .tableblock { margin-bottom: 0 !important; }
 </style>
 ++++
 
@@ -68,7 +59,7 @@ Property of Equality
 
 *Solve each equation on this page by choosing the best moves from the possible moves above.* _(Stuck? Try drawing a Circle of Evaluation!)_
 
-[.FillVerticalSpace, cols=".^1a,.^11a,.^13a", frame="none", stripes="none"]
+[.FillVerticalSpace, cols=".^1a,.<11a,.<13a", frame="none", stripes="none"]
 |===
 | @n
 |
@@ -76,7 +67,7 @@ Property of Equality
 @math{{{2}\over{3}}x}                                           @math{=}                 @math{8}                                           @span{.stepNum}{Original Equation}
 @span{}{@ifsoln{@math{{{3}\over{2}} \times {{2}\over{3}}x}}}    @ifsoln{@math{=}}        @span{}{@ifsoln{@math{8 \times {{3}\over{2}}}}}    @span{.stepNum}{}
 @span{}{@ifsoln{@math{x}}}                                      @ifsoln{@math{=}}        @span{}{@ifsoln{@math{{{24}\over{2}}}}}            @span{.stepNum}{}
-@span{}{@ifsoln{@math{x}}}                                      @ifsoln{@math{=}}        @span{}{@ifsoln{@math{12}}}                        @span{.stepNum}{}
+@span{}{@ifsoln{@math{x}}}                                      @ifsoln{@math{=}}        @span{}{@ifsoln{@math{12}}}                        @span{.stepNum}{@ifsoln{Solution}}
 |
 @hspace{1em}We want to @fitb{15em}{@ifsoln{cancel out the @math{\frac{2}{3}}}} on the @fitbruby{}{@ifsoln{left}}{left / right} +
 @hspace{1em}so we need to @fitb{11em}{@ifsoln{multiply by @math{{{3}\over{2}}}}} on @fitbruby{}{@ifsoln{both sides}}{the L / the R / both sides} +
