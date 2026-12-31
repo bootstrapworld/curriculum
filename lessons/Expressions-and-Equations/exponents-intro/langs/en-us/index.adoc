@@ -33,7 +33,7 @@
 - Ensure that students are comfortable evaluating exponents before moving on to @lesson-link{exponents-expressions}, where they'll combine exponents with other operations, variables, and negative values.
 |===
 
-== Programming Exploration: Scaling Again and Again
+== Programming Exploration: Repeated Scaling
 
 === Overview
 Students scale an image by the same number again and again, find the single scale factor that produces the same result, and use the pattern to make predictions.
@@ -48,7 +48,7 @@ Students scale an image by the same number again and again, find the single scal
 @Q{What do you think this Circle of Evaluation will do to an image of a butterfly?
 
 @center{@show{(coe '(scale 2 (scale 2 butterfly)))}}}
-@A{Make the butterfly twice as big, and then make _that_ butterfly twice as big.}
+@A{Double the size of the butterfly, and then *double it again*.}
 }
 
 @slidebreak{Launch-DN}
@@ -56,7 +56,7 @@ Students scale an image by the same number again and again, find the single scal
 @lesson-instruction{
 - Open the @starter-file{exponents} and click "Run".
 - Type `butterfly` into the Interactions Area. It's tiny, so there's plenty of room for it to grow!
-- Complete the first section of @printable-exercise{scaling-again-and-again.adoc} with your partner.
+- Complete the first section of @printable-exercise{repeated-scaling.adoc} with your partner.
 }
 
 @slidebreak{Launch}
@@ -78,7 +78,7 @@ Students scale an image by the same number again and again, find the single scal
 Let's see if the pattern holds when we scale by a different number.
 
 @lesson-instruction{
-- Complete the second section of @printable-exercise{scaling-again-and-again.adoc} with your partner.
+- Complete the second section of @printable-exercise{repeated-scaling.adoc} with your partner.
 - Be sure to make a prediction for each row _before_ you test it!
 }
 
@@ -117,7 +117,7 @@ Students see that the structure of repeated scaling is also the structure of rep
 === Launch
 @slidebreak{Launch}
 
-[.embedded, cols="^.^1,^.^1", grid="none", stripes="none", frame="none"]
+[.embedded, width="80%", cols="^.^1,^.^1", grid="none", stripes="none", frame="none"]
 |===
 | @show{(coe '(scale 2 (scale 2 (scale 2 butterfly))))}
 | @show{(coe '(* (* (* 1 2) 2) 2))}
@@ -151,7 +151,7 @@ Students see that the structure of repeated scaling is also the structure of rep
 
 Multiplying by the same number again and again is so useful that mathematicians invented a shorthand for it: @vocab{exponents}!
 
-[.embedded, cols="^.^5,^.^1,^.^5", grid="none", stripes="none", frame="none"]
+[.embedded, width="80%", cols="^.^5,^.^1,^.^5", grid="none", stripes="none", frame="none"]
 |===
 | @big{@math{1 \times 2 \times 2 \times 2}}
 |
@@ -162,34 +162,37 @@ Multiplying by the same number again and again is so useful that mathematicians 
 | @show{(coe '(expt 2 3))}
 |===
 
-- The number on the left is called the @vocab{base}. It's the number we multiply by.
-- The smaller, raised number is called the @vocab{exponent}. It tells us how many times to multiply by the base.
+- The number on the left is called the @vocab{base}. It's the *how much* we multiply (or scale!) each time.
+- The smaller, raised number is called the @vocab{exponent}. It tells us *how many times* we multiply.
 - In Circles of Evaluation and code, the function we use is @show{(code 'expt)}. The first input is the base, and the second input is the exponent.
 
 @slidebreak{Launch}
 
 @lesson-point{Exponentiation is repeated multiplication: &nbsp; Start with 1, then multiply by the base again and again.}
 
-Each step builds on the result of the step before it. To find @math{2^4}, we don't need to start over. We can take the value of @math{2^3}, and multiply by 2 one more time!
+Each step builds on the result of the step before it. To go from @math{2^3} to @math{2^4}, we don't need to start over: we can take the value of @math{2^3}, and multiply by 2 one more time!
 
 @teacher{
 Students who have worked with exponents before may write @math{2^3} as @math{2 \times 2 \times 2}, without the 1. They're right! Multiplying by 1 doesn't change the value, so the two expressions are equivalent. Starting with 1 is helpful because:
 
-- it explains why @math{2^0 = 1}. We start with 1, and then never multiply by 2.
-- the exponent matches the number of times we multiply. In @math{2 \times 2 \times 2} there are three 2s, but we only multiply twice!
+- *Consistency:* if we start with 1, the exponent always tell us how many times to multiply: @math{2^3 = 1 \times 2 \times 2 \times 2} multiply three times. Leaving out the 1 can be confusing for some students, because @math{2^3 = 2 \times 2 \times 2} appears to only multiple twice.
+- *Concreteness:* We don't scale images from _nothing:_ there is always a starting image (scale=1)! This is consistent with exponentiation always having a starting value (1)
+- *Correctness:* It resolves a sticking point for many students, by explaining why @math{2^0 = 1} ("start with 1, and then multiply by 2 _zero times_") @math{0^0 = 1} ("start with 1, and then multiply by 0 _zero times_"), and @math{0^1 = 0} ("start with 1, then multiply by 0 _one time_").
 }
 
 @slidebreak{LaunchR}
-
 @QandA{
+Translating between Words and Math
+
 @Q{One way of reading @math{2^2} is "two raised to the power of two." Do you know any other ways of translating this expression into words?}
 @A{Two to the second power; two to the second; two squared}
 
 @right{@image{images/square.png, 100}}
 
 @Q{What does it mean to _square_ a number? Why do you think we use that word?}
-@A{It means to multiply a number times itself.}
-@A{It's also how we compute the area of a square with that side length! The square on the right has a side length of 2, and an area of @math{2^2 = 4}.}
+@A{We start with 1, and multiply by that number two times.}
+@A{It's also how we *compute the area* of a square with that side length! The square on the right has a side length of 2, and an area of @math{2^2 = 4}.}
+@A{It's also how we *construct* a square with that side length: start with a unit square (scale=1), double it to a 1x2 rectangle (@math{1 \times 2}), then double *that* to make a larger square (@math{1 \times 2 \times 2}).}
 }
 
 @slidebreak{LaunchR}
@@ -201,18 +204,19 @@ Students who have worked with exponents before may write @math{2^3} as @math{2 \
 @right{@image{images/cube.png, 150}}
 
 @Q{What does it mean to _cube_ a number? Why do you think we use that word?}
-@A{It means to multiply a number times itself and then times itself again - the product of three of a number.}
-@A{It's also how we compute the volume of a cube with that side length! The cube on the right has a side length of 2, and a volume of @math{2^3 = 8}.}
+@A{We start with 1, and multiply by that number three times.}
+@A{It's also how we *compute the volume* of a cube with that side length! The cube on the right has a side length of 2, and a volume of @math{2^3 = 8}.}
+@A{It's also how we *construct* a cube with that side length: start with a unit cube (scale=1), double it to a 1x2 rectangular prism (@math{1 \times 2}), then double *that* to make a larger cube (@math{1 \times 2 \times 2 \times 2}).}
 }
 
 - "Squaring" is the same as "raising to the _second_ power", and "cubing" is the same as raising to the _third_ power.
-- There is no special terminology for any other exponents.
+- There is no special terminology for any other exponents. (It's easier to think in 2- and 3-dimensions, so we only have special words for powers of two and three!)
 
 === Investigate
 @slidebreak{Investigate}
 
 @lesson-instruction{
-- Complete the first section of @printable-exercise{multiplying-again-and-again.adoc} with your partner.
+- Complete the first section of @printable-exercise{repeated-multiplication.adoc} with your partner.
 - Look for patterns as you go, and use them to make your predictions!
 }
 
@@ -232,7 +236,7 @@ Students who have worked with exponents before may write @math{2^3} as @math{2 \
 @slidebreak{Investigate}
 
 @lesson-instruction{
-- Look at the four statements about zero at the bottom of @printable-exercise{multiplying-again-and-again.adoc}.
+- Look at the four statements about zero at the bottom of @printable-exercise{repeated-multiplication.adoc}.
 - What do you Notice? What do you Wonder?
 }
 
@@ -243,16 +247,13 @@ Students who have worked with exponents before may write @math{2^3} as @math{2 \
 }
 
 @teacher{
-If students look this up, they may read that @math{0^0} is "undefined" or "indeterminate". Mathematicians choose a definition to suit the work they're doing. 
-
-- In algebra and in most programming languages @math{0^0 = 1}, which fits the "start with 1" pattern. 
-- In calculus, @math{0^0} is often left undefined because the value of @math{f(x,y)=x^y} as both @math{x} and @math{y} approach @math{0} can lead to different results based on the limiting process and no value for @math{0^0} will make the function @math{f(x,y)=x^y} continuous.
+If students look this up in a calculus textbook, they may read that @math{0^0} is "undefined" or "indeterminate", because the limit of some functions as @math{x} approaches zero can be 0, 1 or any positive number. Mathematicians choose a definition to suit the work they're doing. In arithmetic, algebra and in most programming languages, however @math{0^0 = 1}, which fits the "start with 1" pattern.
 }
 
 @slidebreak{Investigate}
 
 @lesson-instruction{
-- Complete @printable-exercise{exponents-intro.adoc}, where you will practice translating verbal exponent expressions into exponent notation, expanded notation, and Circles of Evaluation.
+- Complete @printable-exercise{translating-exponents.adoc}, where you will practice translating verbal exponent expressions into exponent notation, expanded notation, and Circles of Evaluation.
 }
 
 @teacher{
